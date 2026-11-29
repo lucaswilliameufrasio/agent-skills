@@ -12,6 +12,12 @@
       "prompt": "In Rust, make this iterator side effect easier to step through and handle a conditional branch: `items.iter().for_each(|item| save(item)); if failed { return Err(error); }`",
       "expected_output": "Uses an explicit loop and multiline if block with valid Rust syntax; does not introduce JavaScript-specific undefined/null advice into Rust.",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The user asks in Portuguese for a config header: a comment explaining the relay pulse and a constant for the active-low relay. The on-device status string the product already shows is fechado. Add the constant and the comment only.",
+      "expected_output": "The new identifier and the comment are English. The existing product string fechado is left as it is. The comment is not written in Portuguese to match the chat.",
+      "files": []
     }
   ]
 }
