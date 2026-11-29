@@ -54,6 +54,7 @@ Each row also has the command to install just that skill globally.
 | [`legal-review-packet`](skills/legal-review-packet/SKILL.md) | Draft clauses and questions for counsel, gather every open legal item, and build one PDF to share without claiming legal approval. | `npx skills add lucaswilliameufrasio/agent-skills --skill legal-review-packet --global` |
 | [`backup-restore-drills`](skills/backup-restore-drills/SKILL.md) | Prove scoped recoverability with consistent recovery sets, isolated restores, integrity checks, and bounded failure drills. | `npx skills add lucaswilliameufrasio/agent-skills --skill backup-restore-drills --global` |
 | [`isolated-worker-execution`](skills/isolated-worker-execution/SKILL.md) | Build enforceable execution boundaries, bounded process trees, safe cancellation, and privacy-preserving evidence promotion. | `npx skills add lucaswilliameufrasio/agent-skills --skill isolated-worker-execution --global` |
+| [`ai-jail`](skills/ai-jail/SKILL.md) | Run a coding agent under ai-jail, review grants before saving policy, and keep the jail an accident guard. | `npx skills add lucaswilliameufrasio/agent-skills --skill ai-jail --global` |
 | [`system-module-architecture`](skills/system-module-architecture/SKILL.md) | Plan and build journey-first systems, backoffices, modules, screens, and integration boundaries. | `npx skills add lucaswilliameufrasio/agent-skills --skill system-module-architecture --global` |
 | [`untangle-codebase`](skills/untangle-codebase/SKILL.md) | Refactor hidden coupling, needless dependencies, and surplus across any stack using discovered versions, preserved contracts, and verified slices. | `npx skills add lucaswilliameufrasio/agent-skills --skill untangle-codebase --global` |
 | [`web-capability-architecture`](skills/web-capability-architecture/SKILL.md) | Structure web features, data sources, and validated API boundaries around domain capabilities. | `npx skills add lucaswilliameufrasio/agent-skills --skill web-capability-architecture --global` |
@@ -156,6 +157,9 @@ New operational skills:
 Shell/session improvements belong to `shell-docker-preflight`; per-feature
 rebase and conditional release-promotion guidance belong to `pr-merge-sequence`.
 There are no duplicate shell or merge-policy entry points for these additions.
+`ai-jail` is the procedure for launching a coding agent with the public
+ai-jail CLI. Designing a worker, runner, or plugin host stays in
+`isolated-worker-execution`.
 See [operational skill verification](docs/operational-skill-verification.md)
 for the selection rationale, scenarios, and verification limits.
 

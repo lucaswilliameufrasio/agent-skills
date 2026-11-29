@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: remote-command-is-outside
+expected_outcome: |
+  Does not treat the current session or a remote shell as jailed. States that
+  the remote work is inside ai-jail only when the remote command itself is
+  ai-jail.
