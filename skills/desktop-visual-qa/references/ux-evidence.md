@@ -11,6 +11,8 @@ Select checks relevant to the requested journey; record omitted scope explicitly
   different jobs are findings even when a spec only named the principles.
 - No clipped labels/buttons, overlapping panels, unintended blank areas or
   unreadable text at supported minimum, normal and large window sizes.
+- On a maximized wide window, follow
+  [Wide canvas and reading measure](../../design-system-definition/references/psychology-and-heuristics.md#wide-canvas-and-reading-measure).
 - Resize panel splitters, long labels, wide/large result grids, scrollbars and
   keyboard focus visibility. Cover DPI and light/dark themes where supported.
 - Keep baseline and candidate geometry, fonts, renderer and fixture state equal.

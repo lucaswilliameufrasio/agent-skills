@@ -14,7 +14,9 @@ more pleasant and usable than before, without losing features, data, or
 contracts.
 
 A redesign is complete only when every screen and state was changed, checked on
-the real application at the sizes that matter, and the evidence is recorded.
+the real application at the sizes in
+[Wide canvas and reading measure](../design-system-definition/references/psychology-and-heuristics.md#wide-canvas-and-reading-measure),
+and the evidence is recorded.
 A good-looking home page with untouched inner screens is a partial delivery.
 
 ## 1. Establish scope and authorization
@@ -123,12 +125,15 @@ the change was authorized and is documented) or the redesign broke behavior
 - Review each screen against the design document's directives and checklist,
   the usability heuristics, and the hierarchy and craft gates in
   [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md).
-  A capture that fails either gate is not done, even when the design document
-  already names those principles. Fix and recapture. If that file is not
-  installed, read it from the agent-skills collection before approving the
-  screen. Typical findings: a failed hierarchy or craft gate, text over translucent
-  bars, clipped titles, overlays covering controls, duplicated glyphs, focus
-  rings hidden, layout shift on load, unstyled first paint.
+  On a wide canvas, also apply the reading measure in that file.
+  A capture that fails a gate, or that measure when the canvas is wide, is not
+  done, even when the design document already names those principles. Fix and
+  recapture. If that file is not installed, read it from the agent-skills
+  collection before approving the screen. Typical findings: a failed hierarchy
+  or craft gate, a text or form column stuck to the leading edge of a wide
+  canvas with a dead side, text over translucent bars, clipped titles, overlays
+  covering controls, duplicated glyphs, focus rings hidden, layout shift on
+  load, unstyled first paint.
 - Drive the main user journeys end to end. If the repository has no repeatable
   verification path, create or update one with `create-verification-skill` (or
   an equivalent project-local procedure) and run it; record the result.

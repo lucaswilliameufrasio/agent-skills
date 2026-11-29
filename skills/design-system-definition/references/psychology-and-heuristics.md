@@ -5,9 +5,9 @@ next to the decision they justify. Each engagement pattern needs an ethical
 boundary written beside it.
 
 Citing a principle is not applying it. A screen is done only when its rendered
-capture passes the screen hierarchy gate and the craft gate below. This is the
-check for every design skill in this collection. Do not wait for the owner to
-ask.
+capture passes the screen hierarchy gate and the craft gate below. On a wide
+canvas, also pass the reading measure below. This is the check for every
+design skill in this collection. Do not wait for the owner to ask.
 
 ## Perception and trust
 
@@ -58,9 +58,10 @@ ask.
 
 ## Screen hierarchy gate
 
-Look at the capture, at the narrow size and the wide size. If it fails, fix
-the screen and recapture. On a terminal, size becomes bold, dim, or reverse,
-and a column becomes the next region. The same checks hold.
+Look at the capture at every size in
+[Wide canvas and reading measure](#wide-canvas-and-reading-measure). If it
+fails, fix the screen and recapture. On a terminal, size becomes bold, dim, or
+reverse, and a column becomes the next region. The same checks hold.
 
 The dominant element is the user's own primary fact: the total, the work, the
 status. It is never a manufactured goal, a sample, or a decorative hero.
@@ -128,6 +129,39 @@ Do not add anchoring, decoys, artificial scarcity, countdowns, or invented
 social proof to pass this gate. Those push a checkout. They do not make a
 product clearer, and the engagement boundaries above already forbid the
 dishonest forms.
+
+## Wide canvas and reading measure
+
+A text or form column that grows with the viewport, or that is capped and
+stuck to the leading edge with an empty trailing side, fails on a wide canvas.
+A line that spans the width is hard to scan. A comfortable prose line is
+about 45–75 characters (Bringhurst, *The Elements of Typographic Style*). A
+column of text or fields is wider than a prose line and is still capped.
+Record the chosen measure in the design document.
+
+- Place that capped column in the region beside persistent navigation.
+  Navigation stays on the viewport edge and keeps its height. Put the leftover
+  space on the trailing side, or on both sides when the design document
+  centers the column.
+- When the screen has no persistent navigation, place a capped entry
+  composition the same way.
+- A work surface may use the width: a table, a board, a timeline, a map, an
+  editor, or a canvas. Name any other full-bleed region, such as a progress
+  track or a media stage.
+- A phone layout may be a different composition from the desktop, such as a
+  sidebar that becomes a stack. The wide size keeps the desktop composition
+  and the same measure.
+- On a terminal, keep a text block inside the column rules in
+  [platform foundations](platform-foundations.md).
+
+Check web screens at a phone width (320–390 CSS px) and an ordinary desktop
+(about 1280–1440 CSS px). Add a tablet width when the layout changes there.
+Add an ultrawide canvas (about 2560×1080) when the product is used on one.
+At that size a text or form column is capped and is not stuck to the leading
+edge with a dead side. A work surface may fill the width. Check a native
+window at its minimum and its default, and a maximized wide window when the
+product is used that way. Check a terminal at the minimum and wide size in
+[platform foundations](platform-foundations.md).
 
 ## Accessibility as a quality floor
 
