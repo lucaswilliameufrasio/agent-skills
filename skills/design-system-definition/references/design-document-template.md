@@ -69,7 +69,7 @@ What was observed, why it is banned, what to do instead.
 - [ ] Reduced motion respected
 - [ ] Real content only; honest empty states
 - [ ] Capture passes the hierarchy gate and the craft gate: one dominant, the subject as the figure, one material, a scan that names the job
-- [ ] Checked at the documented sizes with screenshots
+- [ ] Screenshots at the sizes in [Wide canvas and reading measure](psychology-and-heuristics.md#wide-canvas-and-reading-measure). A text or form column is capped and is not stuck to the leading edge with a dead side
 
 ## 14. Research sources
 | Source | What it informed | Consulted on |

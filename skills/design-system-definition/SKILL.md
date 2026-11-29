@@ -46,9 +46,9 @@ a sensible default and state it.
 ## 2. Audit the current state before proposing anything
 
 Look at the real product, not only the code. Capture the main screens at the
-sizes that matter (for web: a narrow phone and a wide desktop; for TUI: 80×24 and
-a wide terminal; for desktop: default window and minimum size) using the
-repository's existing tooling or an approved viewer. Then write a short,
+sizes in
+[Wide canvas and reading measure](references/psychology-and-heuristics.md#wide-canvas-and-reading-measure)
+using the repository's existing tooling or an approved viewer. Then write a short,
 specific critique:
 
 - what communicates the purpose well and must be kept;
@@ -118,8 +118,10 @@ Make the decisions in this order, each with a one-line rationale.
    style for data, maximum line length, and how text wraps and truncates.
    Respect platform font loading and user text-size settings.
 5. **Space, layout, shape, depth.** Spacing scale, grid and breakpoints (or
-   terminal column rules), radii, borders, elevation, and when translucency is
-   allowed (rarely over moving content; never where it hurts legibility).
+   terminal column rules), the text and form measure in
+   [Wide canvas and reading measure](references/psychology-and-heuristics.md#wide-canvas-and-reading-measure),
+   radii, borders, elevation, and when translucency is allowed (rarely over
+   moving content; never where it hurts legibility).
 6. **Iconography and imagery.** One icon style and size grid with accessible
    names; no emoji as interface icons. Imagery rules: only real, licensed
    assets; how to handle missing images honestly (initials, neutral placeholders,
@@ -183,11 +185,13 @@ user data, and is not indexed.
 
 - Recompute contrast for every documented pair; fix or flag failures.
 - Apply the definition to one representative screen (prototype, mockup, or a
-  real implementation slice in a branch) and capture it at the relevant sizes,
+  real implementation slice in a branch) and capture it at the sizes in
+  [Wide canvas and reading measure](references/psychology-and-heuristics.md#wide-canvas-and-reading-measure),
   including its empty, single-item, many-item, loading, and error states.
   A definition never shown on a real screen is unproven.
 - Review that screen against each directive, the checklist, and the
-  [hierarchy and craft gates](references/psychology-and-heuristics.md). Naming a
+  [hierarchy and craft gates](references/psychology-and-heuristics.md). On a
+  wide canvas, also apply the reading measure in that file. Naming a
   principle in the document is not passing the gates. If the capture fails, fix
   the screen or the definition and recapture before handing it off. Revise the
   definition where it was ambiguous.

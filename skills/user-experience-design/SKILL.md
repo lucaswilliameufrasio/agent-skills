@@ -161,7 +161,9 @@ slow call as well.
 - Drive each journey end to end on the running app, as the user would,
   including the back button and a reload in the middle.
 - Render every matrix row with a fixture or real data and capture it at the
-  sizes that matter. Look at each capture. Use the project's verification
+  sizes in
+  [Wide canvas and reading measure](../design-system-definition/references/psychology-and-heuristics.md#wide-canvas-and-reading-measure).
+  Look at each capture. Use the project's verification
   path; when there is none, create one with `create-verification-skill`.
   Native desktop apps follow `desktop-visual-qa`.
 - Walk the main journey by keyboard only.
