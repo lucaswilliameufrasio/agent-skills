@@ -22,6 +22,7 @@ Each row also has the command to install just that skill globally.
 
 | Skill | Description | Install individually |
 | --- | --- | --- |
+| [`agent-work-estimation`](skills/agent-work-estimation/SKILL.md) | Estimate coding-agent work in rounds and calibrate against comparable completed tasks. | `npx skills add lucaswilliameufrasio/agent-skills --skill agent-work-estimation --global` |
 | [`context-checkpoint`](skills/context-checkpoint/SKILL.md) | Persist scoped plans in a user-approved active-task store; recover available context from providers such as ai-memory without treating durable wiki pages as transient checkpoints. | `npx skills add lucaswilliameufrasio/agent-skills --skill context-checkpoint --global` |
 | [`task-completion`](skills/task-completion/SKILL.md) | Carry authorized work through execution, verification, and an honest complete/partial/blocked handoff with concrete next actions. | `npx skills add lucaswilliameufrasio/agent-skills --skill task-completion --global` |
 | [`quality-gate`](skills/quality-gate/SKILL.md) | **Deprecated** (removal 2027-02-16, see [deprecations](docs/deprecations.md)); use `testing-standard` and `task-completion`. | `npx skills add lucaswilliameufrasio/agent-skills --skill quality-gate --global` |
