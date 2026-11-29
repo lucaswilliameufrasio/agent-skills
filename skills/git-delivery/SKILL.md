@@ -64,8 +64,9 @@ This does not grant permission for any delivery step.
   long-lived environment branches (`develop`, `staging`) are not working
   branches. Delete a branch once delivered; prefer the repository setting that
   deletes head branches automatically on merge.
-- Follow documented commit language and ticket-reference conventions. Do not
-  invent issue identifiers or infer Git flow solely from a branch name.
+- Follow documented ticket-reference conventions. Do not invent issue
+  identifiers or infer Git flow solely from a branch name. The commit message,
+  including its language, comes from `conventional-commits`.
 - Keep changes focused. Inspect the final diff and stage only intended files.
 - Follow the `conventional-commits` skill for commit messages. Do not commit,
   amend, force-push, or push unless explicitly authorized.

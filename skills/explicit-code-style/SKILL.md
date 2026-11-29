@@ -14,6 +14,17 @@ changing contracts. Follow the current repository's `AGENTS.md` and tool-enforce
 rules when they add stricter constraints; never use that as a reason to weaken
 the API JSON rule below.
 
+## Language
+
+Write identifiers, comments, and configuration in English. Configuration is
+code: keys, comments, and values that name behavior, in headers, environment
+examples, YAML, INI, and the same kind of file.
+
+A string the product shows to a person stays in the language that surface
+already uses. Documentation is not code: the tool or the team sets that
+language. Do not switch names or comments to the language of the chat, and do
+not treat this rule as permission to translate the docs.
+
 ## Multiline control flow
 
 Write `if`, `for`, and `while` statements with braces and a multiline body where
@@ -89,4 +100,6 @@ handlers.
 - In TypeScript, are `any`, unsafe assertions, unused variables, and swallowed
   errors avoided?
 - Is external data validated before entering business logic?
-- Did the change preserve language, API, and repository-specific contracts?
+- Are new identifiers, comments, and configuration written in English, leaving
+  product copy and documentation in the language that surface already uses?
+- Did the change preserve API and repository-specific contracts?

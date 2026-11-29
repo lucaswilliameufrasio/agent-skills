@@ -26,14 +26,24 @@ Use the Conventional Commits structure:
    never use a broad staging command when unrelated changes may be present.
 3. Select the type and optional scope from the actual change and repository
    conventions. Prefer one logical change per commit.
-4. Draft a concise, imperative description after the colon. Keep the subject
-   lowercase unless a proper noun or repository convention requires otherwise;
-   omit the trailing period.
+4. Draft a concise, imperative English description after the colon. Keep the
+   subject lowercase unless a proper noun requires otherwise; omit the trailing
+   period.
 5. Describe why the change was made in the body when the subject is not enough.
    Add issue references and breaking-change footers where relevant.
 6. Show the proposed message and run the repository's required pre-commit
    checks before creating the commit. Do not assume a particular language's
    checklist or skip a project-specific gate.
+
+## Language
+
+Write the subject, body, and footers in English. The language of the chat, the
+issue, or the documentation does not change the commit message.
+
+Documentation, review replies, and other prose a person reads use the language
+the tool requires or the language that team already uses for that surface.
+Identifiers, comments, and configuration are code: follow `explicit-code-style`
+for those, not this message.
 
 ## Common types
 
