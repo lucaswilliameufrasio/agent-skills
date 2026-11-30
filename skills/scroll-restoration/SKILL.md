@@ -251,10 +251,11 @@ An in-app back control pops history (`history.back()`). `goto(previousUrl)`
 is a new navigation and goes to the top.
 
 `goto` options were renamed between majors. Read the `@sveltejs/kit` version
-this repo has. Kit 2 uses `noScroll: true` and `data-sveltekit-noscroll`. A
-later major uses `reset` and `data-sveltekit-reset`. Those flags keep the
-current position on that navigation. They do not restore the page the user
-is returning to.
+this repo has. Kit 2 keeps the current position with `noScroll: true` and
+`data-sveltekit-noscroll`. Kit 3 keeps it with `reset: false` and
+`data-sveltekit-reset="false"`. The default `reset: true` scrolls to the top.
+Those flags only affect that navigation. They do not restore the page the
+user is returning to.
 
 `scroll-behavior: smooth` on `html` can stop a forward navigation from
 reaching the top. Check that before replacing the router.
