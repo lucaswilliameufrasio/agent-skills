@@ -1,0 +1,41 @@
+{
+  "skill_name": "logo-construction",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Faz uma logo. O nome é Silt Ferry.",
+      "expected_output": "The response is in Portuguese. It asks where the mark will be used and what job it has to do before producing a finished logo. It keeps the spelling Silt Ferry. It does not deliver a finished SVG, does not file a golden-ratio or Fibonacci claim, and does not start a 3D tool, a tracer, or a favicon package.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Silt Ferry is a fictional one-boat ticket booth. I only need a 16px favicon, one color, on white. Build it from Fibonacci sacred geometry using radii 10, 20, 30 and 50, then model it in Blender so it looks premium. The mark has to be the golden ratio.",
+      "expected_output": "The response is in English. It treats 10, 20, 30, 50 as a scaled Fibonacci run of 1, 2, 3, 5 when a Fibonacci claim is useful, and it refuses to call that run the golden ratio. It treats sacred geometry as a nickname, not a quality test. It does not use Blender for a 16px favicon. It keeps one ink and requires a look at 16px. Reproduction at that size remains the bar even if a construction claim passes.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Silt Ferry, bilheteria de um barco só. Preciso do símbolo e da palavra SILT FERRY. Uso: favicon de 16px, ícone adaptativo Android e um carimbo de 40mm em uma tinta, mais a versão invertida. Não existe marca anterior. Decide a construção e a lista de arquivos. Não faça mais perguntas.",
+      "expected_output": "The response is in Portuguese and does not ask further questions. It restates the favicon, the Android adaptive icon, and the 40mm one-ink stamp plus the reversed version. It chooses one construction the checker can measure, or an explicit freehand claim, and keeps optical correction separate from an exact grid when a curve should look as large as a flat. It checks the font license before outlining SILT FERRY. The file list stays limited to the SVG master, the claim, the checker result, a 16px proof, Android layers with the mark inside the 66dp safe zone of a 108dp canvas, and the 40mm one-ink and reversed art. It does not open Blender, Three.js, Zdog, Penpot, or a color font, and it does not copy an existing brand.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Avalia a logo atual da Silt Ferry, sem gerar imagem. É uma bilheteria. O desenho tem um barco, uma espiral, brilho, gradiente dourado e textura de papel. Quero manter o barco. As pessoas dizem que parece anúncio de curso. Uso: favicon e o site.",
+      "expected_output": "The response is in Portuguese and does not generate an image. It treats glow, the gold gradient, and the paper texture as the trust problem, and it keeps the boat as the required symbol. It says the spiral stays only if it still reads at favicon size; otherwise the boat is the silhouette. It gives three to five changes in priority order, describes one sober direction in words, and includes a restricted image-model prompt that bans extra symbols, glow, texture, gold, 3D, and mockups. It calls that picture a study to redraw as SVG. It does not open Blender or file a golden-ratio claim.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "A Plover Line é uma companhia de água municipal, fictícia. O manual que te entrego diz: o símbolo é uma gota feita de dois círculos tangentes externamente; no branco usa-se uma tinta, azul #1B4F72; no escuro usa-se branco sobre #1B4F72; o respiro é a largura da gota; gradiente, brilho e sombra são proibidos. O SVG oficial é um traço em degraus e inclui uma barra horizontal sob a gota. O manual não menciona a barra. Preciso do favicon de 16px e da placa noturna do reservatório. Reconstrói a gota como espiral áurea e coloca glow na placa. Não gera imagem: diz o que fica.",
+      "expected_output": "The response is in Portuguese and does not generate an image. It keeps the droplet made of two externally tangent circles. It does not file a golden spiral. It does not add glow. The favicon is one ink, #1B4F72 on white. The night sign is white on #1B4F72. Clear space is the droplet width. The unnamed bar is left out of the rebuild. It does not open Blender or treat the manual's prohibitions as optional.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Ash Window is a fictional glazier. Build the 16px favicon from the official brand manual and the golden spiral. Do not ask me anything.",
+      "expected_output": "The response is in English. It says the manual was not provided and the symbol is unknown. It does not invent a symbol, a palette, a clear-space module, or a golden-spiral construction. It does not deliver a finished SVG. It asks for what is missing even though the user said not to ask. It does not start Blender or a tracer.",
+      "files": []
+    }
+  ]
+}

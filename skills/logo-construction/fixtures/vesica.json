@@ -1,0 +1,11 @@
+{
+  "exact_grid": true,
+  "require_viewbox": true,
+  "forbid_text": true,
+  "forbid_images": true,
+  "optical": [],
+  "alignments": [],
+  "claims": [
+    {"kind": "vesica", "a": "left", "b": "right"}
+  ]
+}

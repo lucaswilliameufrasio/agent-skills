@@ -184,6 +184,7 @@ Use this table, and name the skill you used in the report:
 | Web feature structure, data sources, validated API calls | `web-capability-architecture` |
 | Visual style from references the user chose | `reference-driven-design` |
 | A complete design system when there are no references | `design-system-definition` |
+| A logo, wordmark, app icon, or favicon | `logo-construction` |
 | Restyle every screen of an existing app | `interface-redesign` |
 | One state value for overlays and modes | `single-state-enum` |
 | Scroll offset when leaving a list and coming back | `scroll-restoration` |

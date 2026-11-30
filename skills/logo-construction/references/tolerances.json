@@ -1,0 +1,8 @@
+{
+  "phi_relative": 0.002,
+  "construction_relative": 0.001,
+  "fibonacci_relative": 0.001,
+  "same_line_relative": 0.005,
+  "overshoot_default_min": 0.01,
+  "overshoot_default_max": 0.05
+}

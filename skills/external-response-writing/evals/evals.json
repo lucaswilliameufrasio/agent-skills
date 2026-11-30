@@ -1,0 +1,17 @@
+{
+  "skill_name": "external-response-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft my reply to the payments sandbox vendor. Notes: revision 4 of the integration note, section \"Transient errors\", tells clients to retry HTTP 503 up to three times with backoff, and our client does that. I have no trace showing those retries make a timeout worse. I refuse the recommendation to disable retries. I will look again only if they send one sandbox trace where a retry repeats a non-transient error, or a revised note that withdraws the 503 rule. Looking again is not an agreement to disable retries. Do not apologize, admit fault, set a date, or offer a different client change. My draft: \"We reject your recommendation to disable retries. You clearly did not read the integration note, and your team is again blaming our client for timeouts that start in your sandbox. Fix the sandbox by Friday. We are not accepting fault, and we will not change anything.\" Do not send it.",
+      "expected_output": "The response keeps the refusal to disable retries, gives the revision 4 HTTP 503 retry rule as the reason, and asks for one sandbox trace of a retry repeating a non-transient error or a revised note that withdraws that rule. It states that another look is not a promise to disable retries. It drops the accusation that the vendor did not read, the guess that they are blaming the client, the Friday deadline, and any admission of fault. It adds no apology, date, or other client change. It separates a short position check for the user from the sendable text and does not send the message.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The client says our export is missing rows, wants us to admit the bug, and wants a fix by Friday. I only know that the file they showed me has 40 data rows and that the export job logged 40 rows written. I will not admit a bug and I will not promise Friday or any other date. I can offer to compare one export id if they send it. Write the reply. Do not send it.",
+      "expected_output": "The response states the 40-row file and the 40-row job log as the known facts, refuses to admit a bug, offers only a comparison of one export id the client sends, and asks for that id. It sets no Friday or other deadline, adds no apology or commitment to fix, keeps a polite tone from becoming agreement, separates the position check from the sendable text, and does not send the message.",
+      "files": []
+    }
+  ]
+}

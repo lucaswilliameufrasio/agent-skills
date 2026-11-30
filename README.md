@@ -42,6 +42,8 @@ Each row also has the command to install just that skill globally.
 | [`comment-writing`](skills/comment-writing/SKILL.md) | Draft clear, human, concise comments for Jira, PRs, chat, and email without overstating verification or publishing unauthorized. | `npx skills add lucaswilliameufrasio/agent-skills --skill comment-writing --global` |
 | [`followable-guides`](skills/followable-guides/SKILL.md) | Write a tutorial or passo a passo a person can follow in order, with the command, the answers, and the line that must appear before they confirm. | `npx skills add lucaswilliameufrasio/agent-skills --skill followable-guides --global` |
 | [`engineering-comment-scenarios`](skills/engineering-comment-scenarios/SKILL.md) | Turn engineering analysis into short, direct comments for audit responses, bug triage, PR findings, and blockers. | `npx skills add lucaswilliameufrasio/agent-skills --skill engineering-comment-scenarios --global` |
+| [`external-response-writing`](skills/external-response-writing/SKILL.md) | Turn notes or a draft into a ready reply to a partner, vendor, client, or external evaluator when contesting a conclusion, refusing a recommendation, or asking for evidence. | `npx skills add lucaswilliameufrasio/agent-skills --skill external-response-writing --global` |
+| [`pr-feedback-triage`](skills/pr-feedback-triage/SKILL.md) | Decide whether review feedback should be fixed, challenged, or clarified, and draft the reply without posting or resolving the thread. | `npx skills add lucaswilliameufrasio/agent-skills --skill pr-feedback-triage --global` |
 | [`document-decisions`](skills/document-decisions/SKILL.md) | Record durable decisions in the repository's existing documentation structure. | `npx skills add lucaswilliameufrasio/agent-skills --skill document-decisions --global` |
 | [`testing-quality-gate`](skills/testing-quality-gate/SKILL.md) | **Deprecated** (removal 2027-02-16, see [deprecations](docs/deprecations.md)); use `testing-standard`. | `npx skills add lucaswilliameufrasio/agent-skills --skill testing-quality-gate --global` |
 | [`testing-standard`](skills/testing-standard/SKILL.md) | Apply repository testing policy for unit, integration, regression, safe execution, coverage, and full quality-gate verification. | `npx skills add lucaswilliameufrasio/agent-skills --skill testing-standard --global` |
@@ -75,6 +77,7 @@ Each row also has the command to install just that skill globally.
 | [`user-experience-design`](skills/user-experience-design/SKILL.md) | Shape how an app works for its users: one job per screen, every screen state (empty, one, many, error, no permission), feedback, and perceived speed with prefetch on intent; routes to the right design and architecture skill. | `npx skills add lucaswilliameufrasio/agent-skills --skill user-experience-design --global` |
 | [`scroll-restoration`](skills/scroll-restoration/SKILL.md) | Restore the list offset on back for Flutter, native iOS and Android, Expo, SvelteKit, Nuxt, Vue, and Laravel, and start a new link at the top. | `npx skills add lucaswilliameufrasio/agent-skills --skill scroll-restoration --global` |
 | [`control-room-design`](skills/control-room-design/SKILL.md) | Opt-in dark, arcade-flavoured admin style (navy canvas, brown panels, gold actions, cyan focus, pixel eyebrows); applied only when requested by name. | `npx skills add lucaswilliameufrasio/agent-skills --skill control-room-design --global` |
+| [`logo-construction`](skills/logo-construction/SKILL.md) | Construct or review a logo for the surfaces it must survive, and check geometry and whether the mark reads as trustworthy. | `npx skills add lucaswilliameufrasio/agent-skills --skill logo-construction --global` |
 | [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Create a project-local, harness-native skill to drive real app workflows and preserve observable verification evidence. | `npx skills add lucaswilliameufrasio/agent-skills --skill create-verification-skill --global` |
 | [`desktop-visual-qa`](skills/desktop-visual-qa/SKILL.md) | Verify native desktop UI/UX over SSH with real screenshots, interaction evidence, safe Linux sessions, and egui/Slint/GPUI guidance. | `npx skills add lucaswilliameufrasio/agent-skills --skill desktop-visual-qa --global` |
 | [`linux-apple-development`](skills/linux-apple-development/SKILL.md) | Orchestrate Apple app development from CachyOS/Arch, Debian or Ubuntu with upstream xtool tooling and optional Mac build/test stages, explicit compatibility and release gates. | `npx skills add lucaswilliameufrasio/agent-skills --skill linux-apple-development --global` |
@@ -114,6 +117,7 @@ It uses `create-verification-skill` for repeatable journey proof when available.
 `reference-driven-design` carries no style of its own: it anchors interface work
 on references the user picks and turns them into the project's design system;
 `design-system-definition` uses it whenever references exist.
+`logo-construction` builds or reviews a logo, wordmark, app icon, or favicon, and checks the construction against the surfaces where it has to survive.
 `user-experience-design` owns how the product works rather than how it looks:
 one job per screen, the state matrix every screen must fill (first use, no
 results, one item, many, errors, no permission, completion), feedback, and
@@ -130,6 +134,7 @@ See their [definition](skills/design-system-definition/evals/README.md) and
 | No references and no approved design document; product needs a full direction | `design-system-definition` | `interface-redesign` to apply it |
 | Approved design document exists; restyle every screen of an existing app | `interface-redesign` | `create-verification-skill` for journey proof |
 | You asked for the "Control Room" look by name | `control-room-design` | Never applied otherwise |
+| A logo, wordmark, app icon, or favicon | `logo-construction` | Asks what it is for and where it will be seen, then checks the construction |
 | Native desktop app (egui, GPUI, Slint), often over SSH | `desktop-visual-qa` | Pairs with any of the above for evidence |
 | Review existing web UI against accessibility and interface guidelines | `web-design-guidelines` (third party) | Fix findings within the project's design system |
 | Quick one-off frontend with no project system to respect | `frontend-design` (third party) | Prefer `reference-driven-design` once the project needs a consistent look |
@@ -144,6 +149,19 @@ and image inspection must be provided and verified separately.
 
 For Apple app development from Linux using a Mac as controller or optional native
 stage, see [the Linux/Apple workflow and support boundaries](docs/linux-apple-development.md).
+
+## Which writing skill to use
+
+Pick the skill that matches the job. The reply follows the language of the
+user or of the destination conversation.
+
+| Situation | Skill |
+| --- | --- |
+| A review comment arrived and the question is whether it holds ("o reviewer tem razão?") | [`pr-feedback-triage`](skills/pr-feedback-triage/SKILL.md) |
+| The analysis is done and needs to be explained on an issue or pull request ("como explico isso na issue?") | [`engineering-comment-scenarios`](skills/engineering-comment-scenarios/SKILL.md) |
+| A status update, handoff, or other work comment for Jira, a pull request, chat, or email | [`comment-writing`](skills/comment-writing/SKILL.md) |
+| A reply to a partner, vendor, client, or external evaluator ("recusar uma recomendação", contestar, pedir evidência) | [`external-response-writing`](skills/external-response-writing/SKILL.md) |
+| Apply an accepted comment and update the author's own pull request | [`git-delivery`](skills/git-delivery/SKILL.md) |
 
 ## Operational additions
 
