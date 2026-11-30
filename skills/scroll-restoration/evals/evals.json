@@ -1,0 +1,29 @@
+{
+  "skill_name": "scroll-restoration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Expo Router stack list jumps to the top when the header back button calls router.push of the list href. The screen is still the default native stack. Fix the scroll.",
+      "expected_output": "The response pops with router.back instead of pushing the list again, and does not add an offset cache while the previous screen stays mounted.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "A Jetpack Compose LazyColumn loses its place when a button does navController.navigate to the same list route. popBackStack still restores it. Fix the button.",
+      "expected_output": "The response uses popBackStack for back and leaves rememberLazyListState in place. It does not navigate to a new copy of the list route.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "An Inertia Vue 3 app scrolls the window, but the real list is a main element with overflow auto. Browser back returns to the top of that list. Fix it.",
+      "expected_output": "The response marks the scrolling main element with scroll-region and does not treat preserveScroll as the back-button mechanism.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Livewire 4 wire:navigate restores the window on back, but the persisted sidebar with overflow-y-scroll jumps to the top. Fix the sidebar.",
+      "expected_output": "The response adds wire:navigate:scroll on the persisted sidebar scroller and does not register a livewire:navigated listener that forces scroll position.",
+      "files": []
+    }
+  ]
+}

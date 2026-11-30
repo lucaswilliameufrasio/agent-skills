@@ -175,8 +175,10 @@ NON_SKILL_TOKENS = {
     "aarch64-unknown-linux-gnu", "agent-workspace-linux", "aria-describedby",
     "cargo-zigbuild", "computer-use-linux", "continue-on-error", "data-label",
     "dbus-run-session", "font-display", "kscreen-doctor", "omarchy-apple-dev",
+    "data-sveltekit-noscroll", "data-sveltekit-reset",
     "payment-service", "pending-legal", "pkg-config", "prefers-color-scheme",
-    "prefers-reduced-motion", "wl-copy", "xdg-desktop-portal",
+    "prefers-reduced-motion", "react-native-screens", "scroll-region",
+    "wl-copy", "xdg-desktop-portal",
 }
 SKILL_TOKEN = re.compile(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`")
 

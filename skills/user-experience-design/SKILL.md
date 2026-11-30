@@ -67,7 +67,7 @@ Navigation rules:
 
 - The user can always tell where they are, how they got there, and how to go
   back. Back returns to the previous place with its scroll, filters, and
-  selection intact.
+  selection intact. Implement the offset with `scroll-restoration`.
 - State the user would share or come back to (filters, tab, selected item,
   page) lives in the URL or the platform's equivalent.
 - Mutually exclusive overlays and modes are one state value, not several
@@ -186,6 +186,7 @@ Use this table, and name the skill you used in the report:
 | A complete design system when there are no references | `design-system-definition` |
 | Restyle every screen of an existing app | `interface-redesign` |
 | One state value for overlays and modes | `single-state-enum` |
+| Scroll offset when leaving a list and coming back | `scroll-restoration` |
 | Pagination, error bodies, and API shape behind a screen | `http-api-conventions` |
 | A slow screen or endpoint, measured | `performance-optimization` |
 | A repeatable way to drive the real app and capture evidence | `create-verification-skill` |
