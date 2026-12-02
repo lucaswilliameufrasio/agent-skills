@@ -8,10 +8,9 @@ description: >-
 
 # Redesign a whole application interface
 
-Make every screen of the application follow one design direction so the product
-looks modern, serious, and coherent, communicates its brand and purpose, and is
-more pleasant and usable than before, without losing features, data, or
-contracts.
+Make every screen follow a coherent design direction that fits the product's
+voice and the work each screen supports. Improve the experience while keeping
+features, data, and contracts intact.
 
 A redesign is complete only when every screen and state was changed, checked on
 the real application at the sizes in
@@ -35,10 +34,16 @@ A redesign implements a design system; it does not invent one screen by screen.
 
 - If an approved design document exists, read it fully and follow it.
 - If none exists, or it is outdated, or the owner rejected the current look,
-  run the `design-system-definition` workflow first (understand, audit,
-  research, decide, record, prove on one screen) and get the concept approved.
+  run the `design-system-definition` workflow first. Compare distinct
+  compositions with the same data on one representative screen, and prove
+  the selected direction. Get the direction approved before scaling it
+  across the app unless the owner explicitly delegated that decision.
   If that skill is not installed, follow the same order and record the result in
   the repository's documentation before touching every screen.
+
+If a relative link to a companion skill is missing in a project-local
+installation, load that skill by name and read the reference from its base
+directory.
 
 Do not skip the research and audit to save time; their absence is the most
 common reason a redesign is rejected.
@@ -105,8 +110,8 @@ refactors or feature work into the redesign.
 - Accessibility as you go: semantic roles, accessible names on icon-only
   controls, visible focus, keyboard and screen-reader operation, target sizes,
   contrast measured for every new pair, reduced motion.
-- Interaction feedback within about 100 ms; progress for anything slower than
-  about 400 ms.
+- Acknowledge input promptly. Use progress when the wait is perceptible,
+  and keep useful content and focus in place during refresh.
 - Engagement features follow the design document's ethical limits.
 - Apply the platform-specific rules in
   [platform implementation](references/platform-implementation.md), especially
@@ -122,6 +127,9 @@ the change was authorized and is documented) or the redesign broke behavior
 - Capture **after** evidence for every inventory row and every state in its
   matrix at every documented size, and compare with the before evidence. Look at each image yourself; a capture
   that was never inspected is not evidence.
+- Use [visual comparison](../design-system-definition/references/visual-comparison.md)
+  to distinguish craft critique, task walkthroughs, accessibility, and visual
+  regression. Review first-viewport captures at the intended scale.
 - Review each screen against the design document's directives and checklist,
   the usability heuristics, and the hierarchy and craft gates in
   [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md).
@@ -130,10 +138,9 @@ the change was authorized and is documented) or the redesign broke behavior
   done, even when the design document already names those principles. Fix and
   recapture. If that file is not installed, read it from the agent-skills
   collection before approving the screen. Typical findings: a failed hierarchy
-  or craft gate, a text or form column stuck to the leading edge of a wide
-  canvas with a dead side, text over translucent bars, clipped titles, overlays
-  covering controls, duplicated glyphs, focus rings hidden, layout shift on
-  load, unstyled first paint.
+  or craft gate, a board squeezed into a prose column, text over translucent
+  bars, clipped titles, overlays covering controls, duplicated glyphs, hidden
+  focus rings, layout shift on load, and unstyled first paint.
 - Drive the main user journeys end to end. If the repository has no repeatable
   verification path, create or update one with `create-verification-skill` (or
   an equivalent project-local procedure) and run it; record the result.

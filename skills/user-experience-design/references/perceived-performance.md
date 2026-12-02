@@ -103,9 +103,10 @@ without revalidating first.
 changes, keep the old results visible with a quiet loading cue until the new
 ones arrive. Do not blank the list.
 
-**Skeletons that match the layout.** For a known layout that takes more than
-about a second, show a skeleton with the real structure. A generic skeleton
-that does not match the final layout causes a jump and feels slower.
+**Skeletons that match the layout.** For a perceptible first load with a known
+structure, reserve the actual regions and give a visible, accessible loading
+status. Use a plain status when the shape is unknown, and keep existing data
+in place on refresh. Do not flash a placeholder during quick updates.
 
 **Reserve space.** Give images, embeds, and late content their final size up
 front so nothing shifts under the user's pointer.
@@ -126,6 +127,7 @@ route's code on intent, even when its data cannot be prefetched.
 before searching, cancel the previous request when a new one starts, and never
 let an older response overwrite a newer one.
 
-**Background work with progress.** Move work over about 10 s to a background
-job with visible progress and a notification on completion, so the user can
-leave the screen.
+**Background work with progress.** If the task can outlast a user's attention
+and can safely continue, keep its progress and result reachable after they
+leave the screen. Use determinate progress only when the amount remaining
+is known; notify the user if requested or expected for that task.
