@@ -65,6 +65,11 @@ the lightest container that fits the job:
 Use [screen patterns](../design-system-definition/references/screen-patterns.md)
 for the trade-offs, density, and narrow alternatives. A single job can span
 closely related regions: for example, a run's steps and its recovery action.
+If this or the task-based review guide below is missing locally, load
+`design-system-definition` by name and read the guide from its skill
+directory. If the companion is unavailable, use the table above. Check
+whether the layout still exposes essential facts and actions with sparse
+and dense data, long labels, and a narrow viewport.
 
 Do not over-split either: steps the user always does together, with the same
 data in view, belong on one screen. A wizard for a three-field form is worse
@@ -134,8 +139,10 @@ rendered with representative data and inspected (step 6).
   disable the submit button as the only form validation.
 - Forms: ask only for what the job needs; validate when someone can act on
   the result rather than on the first keystroke. Place errors next to the
-  field and add a linked summary when errors can be scattered. Keep valid
-  input after a failed submit; protect unsaved changes on navigation.
+  field and add a linked summary when errors can be scattered. After a failed
+  submit, keep entered values, including invalid ones the user needs to
+  correct. Clear only fields whose values must not be retained or returned;
+  explain what needs re-entry. Protect unsaved changes on navigation.
 - Move focus on purpose: to the new screen's heading after navigation, into a
   dialog when it opens, back to the trigger when it closes, to the first error
   after a failed submit.
@@ -178,7 +185,10 @@ slow call as well.
 - Walk the main journey by keyboard only.
 - Check whether the screen makes the right question easy to answer using the
   [task-based review](../design-system-definition/references/visual-comparison.md#review-with-a-task).
-  Report the walkthrough separately from observed user behavior.
+  If the guide is unavailable, state a realistic goal without naming where to
+  click, write down the expected result, and walk the task. Record wrong
+  turns and whether the result matched. Report the walkthrough separately
+  from observed user behavior and screenshot regression.
 - For prefetching, show in the network or request log that hovering or focusing
   fetches the target once, that navigation then uses it, and that no request
   with side effects was prefetched.

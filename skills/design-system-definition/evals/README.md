@@ -40,6 +40,9 @@ summary guidance in [screen patterns](../references/screen-patterns.md).
 In a focused follow-up using that guidance, the second row ended at 504 px
 instead of 788 px in the same 320×740 Chromium check. The full row also
 remained visible at 1440×900. The follow-up is outside the paired scores.
+The current rendered-triage prompt and grader require both jobs' key facts
+in the 320×740 first viewport. The paired scores used the earlier
+discoverability criterion.
 
 The board grader's non-drag check is relevant when moving tickets is
 supported; the prompt now makes that precondition explicit. The recorded

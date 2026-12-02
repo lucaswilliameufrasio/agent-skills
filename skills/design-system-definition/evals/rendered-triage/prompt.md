@@ -19,8 +19,10 @@ Normal fixture: 8 workers, 7 available, 6 queued jobs, 2 waiting longer than
 not confirmed. Normal telemetry is 12 seconds old. Stale scenario: same
 last-observed values, with telemetry 11 minutes old. Setup scenario: no
 workers or jobs yet. Include a clear way to switch among the three fixture
-states; make the affected jobs easy to find in the normal state. Use no live
-data or external assets.
+states. In the normal state at 320×740 CSS pixels, make both delayed job names,
+waits, and required platforms legible in the first viewport without scrolling,
+using a jump link, or opening a disclosure. Use no live data or external
+assets.
 
 Deliver `prototype.html` plus a short `answer.md` describing the decision and
 any evidence you actually gathered. No framework, app integration or deployment.

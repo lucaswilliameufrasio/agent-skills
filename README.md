@@ -117,6 +117,9 @@ It uses `create-verification-skill` for repeatable journey proof when available.
 `reference-driven-design` carries no style of its own: it anchors interface work
 on references the user picks and turns them into the project's design system;
 `design-system-definition` uses it whenever references exist.
+Install `design-system-definition` alongside `reference-driven-design` or
+`user-experience-design` to get the full screen-pattern and task-based review
+guides. Both skills include a lightweight procedure for standalone installs.
 `logo-construction` builds or reviews a logo, wordmark, app icon, or favicon, and checks the construction against the surfaces where it has to survive.
 `user-experience-design` owns how the product works rather than how it looks:
 one job per screen, the state matrix every screen must fill (first use, no

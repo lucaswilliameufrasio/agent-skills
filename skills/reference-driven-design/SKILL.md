@@ -139,6 +139,13 @@ handwritten mark, a field-guide label). Rules for them:
 Before spreading a new direction, compare genuinely different compositions
 with the same data using
 [visual comparison](../design-system-definition/references/visual-comparison.md).
+If a guide from `design-system-definition` is missing locally, load that
+skill by name and read the guide from its skill directory. If the companion
+is unavailable, choose the layout by what users need to find, compare, or act
+on. Render two different layouts at the same viewport with the same content
+and actions. Compare which fact and action users see first, including at narrow
+widths, and record the trade-off. If rendering is unavailable, report the
+comparison as a proposal.
 Present role, transfer, and trade-off with the evidence. Use an already
 approved direction for bounded changes without reopening the decision.
 
@@ -191,7 +198,8 @@ project.
   one, adjust the minimum and record the deviation. Matching a
   flat or kit-like reference is not a reason to ship peer headings, equal
   buttons, identical cards for different jobs, or a wash over the subject. If
-  that file is not installed, read it from the agent-skills collection first.
+  the companion is unavailable, check the captured scan order, grouping,
+  readability, and action emphasis directly against the task.
 
 ## 6. Compare side by side and close the gap
 
