@@ -6,15 +6,17 @@ agent reads it fully before every interface task.
 ```markdown
 # Design system
 
-Source of truth for interface work. Every visual decision traces to a token
-below or to a reference on the board. Anything else is a default and is removed.
+Source of truth for interface work. Record what the decision helps users do
+and what evidence supports it; record its implementation in tokens below.
 
 ## Reference board
-| Ref | Source | Role | Consulted |
-| --- | --- | --- | --- |
-| A | <link or file> | <what we take from it> | YYYY-MM-DD |
+| Ref | Source | Role and user benefit | What to adapt or leave out | Consulted |
+| --- | --- | --- | --- | --- |
+| A | <link or file> | <transferable trait and what it improves> | <trade-off or evidence gap> | YYYY-MM-DD |
 
 Conflicts resolved: <trait> — followed <ref> because <role/decision>.
+If the direction was open: <candidate captures, shared data, task, observed
+trade-off, chosen direction>.
 
 ## Identity layer
 Moves that come from the product, not from a reference.
@@ -47,10 +49,10 @@ Implemented in: <path to CSS variables / theme config>
 
 ## Rules
 MUST
-1. <signature move, stated so a reviewer can check it>
+1. <signature move, where it applies and how a reviewer can check it>
 
 MUST NOT
-1. <observed default or slop pattern that no reference shows>
+1. <observed failure pattern and the context in which it causes harm>
 
 ## Surfaces
 | Surface | Carries over | Adapts |
@@ -66,9 +68,9 @@ MUST NOT
 - [ ] Every color, size, radius, and shadow comes from a token.
 - [ ] Signature and identity moves are present, each doing its job.
 - [ ] No MUST NOT pattern appears.
-- [ ] Compared side by side with the relevant reference at the same viewport.
+- [ ] Compared the intended traits side by side at a comparable viewport; recorded deliberate deviations.
 - [ ] Contrast, focus, labels, targets, and reduced motion checked.
-- [ ] Capture passes the hierarchy gate and the craft gate: one dominant, the subject as the figure, one material, a scan that names the job.
+- [ ] The first read supports the task and state; craft, interaction, and accessibility evidence are separate.
 
 ## Change log
 - YYYY-MM-DD: <change and reason>

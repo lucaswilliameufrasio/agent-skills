@@ -9,7 +9,7 @@ collection.
 ```markdown
 ## <Screen or component> — state matrix
 
-| Group | State | What the user sees | Primary action | Status | Evidence |
+| Group | State | What leads the scan | Next action, if any | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | Amount | First use, nothing yet | | | | |
 | Amount | No results for search or filter | | | | |
@@ -18,6 +18,8 @@ collection.
 | Amount | A few items | | | | |
 | Amount | Many items, paged or virtualized | | | | |
 | Amount | More than the layout was drawn for | | | | |
+| Operation | Normal state with nothing requiring action | | | | |
+| Operation | Actionable exception amid normal activity | | | | |
 | Content | Long text (names, titles, numbers) | | | | |
 | Content | Optional fields missing | | | | |
 | Content | Image or media missing | | | | |
@@ -28,6 +30,7 @@ collection.
 | Time | Slow (over a few seconds) | | | | |
 | Time | Offline or connection lost | | | | |
 | Time | Data changed elsewhere or stale | | | | |
+| Time | Partial or disconnected data sources | | | | |
 | Failure | Recoverable error, with retry | | | | |
 | Failure | Fatal or not-found error | | | | |
 | Failure | Validation error | | | | |
@@ -59,6 +62,12 @@ at both ends.
 Decide truncation (with the full text available), wrapping, and what replaces
 a missing field or image. Missing is not zero: show "not set", not "0".
 
+**Operation.** Distinguish never configured, configured and healthy, an
+exception, and unknown health. Put an actionable exception and its scope ahead
+of routine information. Combine states when they change the decision: for
+example, a fresh queue delay with stale worker data should show the delay
+without claiming a verified cause.
+
 **Time.** Each moment the user waits has its own look. First load can use a
 skeleton of the real layout; a refresh keeps existing content and shows a quiet
 indicator; saving keeps the form on screen and prevents double submission;
@@ -76,8 +85,9 @@ and how to get it. Read-only shows the data without dead controls. An expired
 session keeps the user's unsaved work and returns them to the same place after
 sign-in.
 
-**Done.** The finished job has its own state: what was done, where the result
-is, and the next useful action.
+**Done.** Make the result observable: updated data in place for a small
+change, or a lasting confirmation when the result needs to be checked,
+shared, or revisited.
 
 ## Fixtures
 

@@ -1,9 +1,9 @@
 ---
 name: reference-driven-design
 description: >-
-  Build or restyle UI from references the user chose (screenshots, links,
-  component libraries) instead of agent taste, and record them as the design
-  system. Use when UI work has no approved style or looks generic.
+  Extract useful design patterns from screenshots, shipped products, or
+  component references. Use when evaluating references or adapting them to a
+  new or rejected UI direction; compare against the user's task and context.
 ---
 
 # Reference-driven design
@@ -13,20 +13,19 @@ they converge on the same generic product look (centered hero, gradient accent,
 three icon cards, one sans-serif, rounded cards with soft shadows). Generic
 "design skills" that prescribe a style only replace one default with another.
 
-This skill contributes **no taste**. Taste comes from references the user picked.
-The agent's job is to observe them precisely, turn what it sees into explicit
-project rules, build against those rules, and show the result next to the
-references until the gap is closed.
+Assess references by what they make easier to see, understand, or do. Observe
+them precisely, turn transferable choices into project rules, and show how the
+result applies those choices to this product. If the request is only to evaluate
+references, stop at the critique and recommendation.
 
 References alone are not enough: copying one well-made product only produces a
 more polished generic. The result needs two layers — the **reference layer**
 (structure, density, quality bar) and the **identity layer** (a few moves that
 only this product could have, drawn from its name, domain, and voice).
 
-Rule of traceability: **every visual decision in the output must trace to a
-reference, to the product's identity, or to a token in the project's design
-system.** A decision that traces to none of these is a default, and defaults are
-removed or replaced.
+Trace consequential choices to the task, observed reference behavior, the
+product's identity, or an approved design rule. A token records a choice;
+it does not explain why the choice belongs.
 
 ## 1. Find what already governs the look
 
@@ -50,9 +49,11 @@ system does not cover, such as mobile structure. Report where you looked.
 
 ## 2. Get references before choosing anything
 
-If the user has not provided references, ask for them before writing any styled
-UI. Ask for 2–5, for the exact kind of screen being built, and name where to
-find them:
+Start with the job and screen pattern. If an unresolved preference matters,
+ask for references or present a short set of relevant candidates. If direction
+is delegated, select and explain the precedents yourself. When no visual
+reference fits, use `design-system-definition` and distinguish research inputs
+from project decisions. Useful places to look:
 
 | Source | Good for | Caveat |
 | --- | --- | --- |
@@ -63,11 +64,9 @@ find them:
 | Products the user already likes | overall feel | take patterns, not their identity |
 
 Accept anything concrete: screenshots, URLs, a Figma frame, an existing screen
-of the user's own product. If the user asks the agent to find references, search
-those sources, present 4–8 candidates with links and one line each on what they
-offer, and let the user choose. Do not pick on their behalf. Prefer shipped
-products over concept shots: concept galleries are where the generic look comes
-from.
+of the user's own product. Prefer shipped comparables for workflow, density,
+and states. Concept work can be a useful reference for expression, typography,
+or materials; a concept shot alone does not show how the interface behaves.
 
 When the user names a product instead of sending images, get real images of it
 before extracting anything: official product imagery on its site, app store
@@ -76,14 +75,12 @@ Marketing renders may be blurred, cropped, or stylized; use only the sharp parts
 and say which parts were unreadable. Never extract from memory of what the
 product "usually looks like".
 
-If the user explicitly wants to proceed without references, build structure
-only (layout, hierarchy, states) with neutral, unstyled defaults and say the
-visual layer is pending references. Do not invent a "temporary" style; it
-becomes the permanent one.
-
-For each reference, record its **role**: what to take from it. One reference is
-rarely right for everything. Example: "A: density and table layout; B: color and
-type; C: the empty state." Ask when the role is not obvious.
+For each reference, record its **role**, what it makes easier, and what to
+avoid or adapt. A compact board can inform scan density without supplying a
+palette; a workflow detail can inform the sequence state → cause → action
+without supplying a monitoring dashboard. Distinguish visible judgments from
+claims that need interaction, responsive, or accessibility evidence. A single
+strong reference is enough when its role is narrow.
 
 ## 3. Extract measurable traits
 
@@ -115,8 +112,9 @@ adjectives. "Clean and modern" is not an observation; "body 14px/20px, 1px
   lacked it.
 - **Iconography and imagery:** stroke vs. fill, size, weight; photo,
   illustration, or none.
-- **Signature moves:** the 2–4 specific choices that make it look like itself
-  and not like a template. These are what generic output lacks.
+- **Signature moves:** the few specific choices that make it memorable.
+  Identify the mechanic and its purpose; recreate that purpose in the
+  product's own visual language.
 - **Do not take:** logos, illustrations, brand marks, copy, and the overall
   composition that identifies the source product.
 
@@ -128,8 +126,8 @@ not from any reference. Derive them from the product's name, the object or
 ritual in its domain, and its voice (for example a ledger rule, a stamp, a
 handwritten mark, a field-guide label). Rules for them:
 
-- each one has a job (marks current place, confirms an action, labels a
-  section), never pure decoration;
+- each one has a job: mark the current place, confirm an action, express the
+  subject, or set a deliberate tone for the audience;
 - they are used sparingly, so they stay recognizable; one per screen region is
   usually plenty;
 - they must survive the platforms the system will reach (web, mobile, back
@@ -138,10 +136,11 @@ handwritten mark, a field-guide label). Rules for them:
 - if an existing project document contradicts the owner's current request for
   identity, the current request wins; record the change.
 
-Before building, show the user the extracted traits, signature moves, and
-identity moves in a short summary. Misreading a reference is cheaper to fix here
-than in code. If the user already approved the direction and asked to proceed,
-show the summary and continue without waiting.
+Before spreading a new direction, compare genuinely different compositions
+with the same data using
+[visual comparison](../design-system-definition/references/visual-comparison.md).
+Present role, transfer, and trade-off with the evidence. Use an already
+approved direction for bounded changes without reopening the decision.
 
 ## 4. Record it as the project's design system
 
@@ -152,8 +151,8 @@ exists, propose `docs/design-system.md`) using the
 - a reference board: each reference with link or file, role, and date;
 - tokens with values and the reference (or identity) each came from;
 - component rules and states, and each screen's state matrix;
-- the signature and identity moves as MUST rules, and the observed defaults to
-  avoid as MUST NOT rules;
+- testable signature and identity moves with the screens or states they apply
+  to, and what each replaces;
 - how the system maps to the other surfaces it may reach (web app, back office,
   mobile): which tokens and moves carry over unchanged and which adapt;
 - a short checklist for reviewing new screens.
@@ -178,12 +177,13 @@ project.
   screens.
 - When adopting a component from a library such as 21st.dev, check license,
   dependencies, and accessibility first, then restyle it to the tokens.
-- Use real or honestly empty content. Do not fill screens with invented metrics,
-  testimonials, logos, or people to make them resemble a reference.
-- Keep accessibility non-negotiable: text contrast at least 4.5:1 (3:1 for large
-  text and essential UI boundaries), visible focus, labelled controls, usable
-  target sizes, reduced-motion handling. If a reference fails one of these,
-  adjust the value minimally and record the deviation.
+- Use real content, an honest empty state, or realistic fixtures explicitly
+  labeled in prototypes and tests. Do not present invented metrics,
+  testimonials, logos, or people as product evidence.
+- Apply the current accessibility criteria for the target platform: contrast
+  for text and essential cues, visible focus, labeled controls, usable target
+  sizes, and reduced motion. Fix a failure even if it is visible in the
+  reference; record the deviation.
 - Pass the hierarchy gate and the craft gate in
   [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md)
   before calling a screen done. On a wide canvas, also pass the reading measure
@@ -195,11 +195,11 @@ project.
 
 ## 6. Compare side by side and close the gap
 
-Capture the implemented screen at the same viewport as the reference, using the
-repository's tooling or an approved browser/screenshot tool. Put both next to
-each other and review trait by trait from the extraction sheet:
+Capture the implemented screen at a comparable viewport when possible, using
+the repository's tooling or an approved browser/screenshot tool. Put both
+next to each other and review the transferred traits from the extraction sheet:
 
-1. list every visible difference that the reference's role covers;
+1. identify differences that affect the task, the intended effect, or craft;
 2. fix them, or record why the difference is intentional;
 3. recapture and repeat until no unintended difference remains, or report the
    remaining gaps honestly after a reasonable number of rounds.
@@ -215,14 +215,15 @@ Capture the states the reference does not show (empty, one item, many,
 error, loading) with fixtures too, and review them against the same traits.
 A screen that matches the reference only when full is not done.
 
-Screens outside every reference's role (for example a login page when the
-references only cover dashboards) receive the tokens only. Record them as
-uncovered and ask for a reference before redesigning them further.
+For screens outside every reference's role, use the approved system and a
+[pattern suited to the job](../design-system-definition/references/screen-patterns.md).
+If making a broader change, record any additional direction or evidence it
+needs; do not stretch a dashboard reference to cover a sign-in screen.
 
-Then run the slop audit on the result. Each item below is acceptable only if a
-reference shows it; otherwise remove it:
+Inspect the result for these common defaults. Keep an approach only when it
+earns its place in this brief; its appearance in a reference is not enough:
 
-- gradient or purple/indigo accent with no source;
+- gradient or accent that draws attention without purpose;
 - centered hero with a pill badge above the heading and gradient text;
 - a row of three cards with an icon in a rounded square;
 - every container as a rounded card with a soft shadow;

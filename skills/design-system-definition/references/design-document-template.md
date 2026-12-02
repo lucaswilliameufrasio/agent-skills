@@ -17,6 +17,8 @@ What is kept, what is removed, and why the previous direction failed.
 ## 3. Concept and principles
 Concept phrase and why it fits the brand and purpose.
 Principles as testable rules with "so we never …".
+When the direction was open: representative task, shared fixture, candidate
+captures, observed trade-off, and the selected composition.
 
 ## 4. Tokens
 ### Color
@@ -39,7 +41,8 @@ For each: anatomy, variants, sizes, states (default, hover, focus, pressed,
 selected, disabled, loading, empty, error, read-only), accessibility notes.
 
 ## 8. Screen patterns
-Layouts for the main screen types and where each component appears.
+When to use and avoid each main pattern, the first read and available action
+per state, density, and how the composition adapts at narrower widths.
 For each pattern, a state matrix (see user-experience-design
 references/screen-states.md): first use, no results, all done, one, a few,
 many, overflow, long/missing content, first load, refresh, saving, offline,
@@ -68,8 +71,9 @@ What was observed, why it is banned, what to do instead.
 - [ ] Keyboard/focus and accessible names
 - [ ] Reduced motion respected
 - [ ] Real content only; honest empty states
-- [ ] Capture passes the hierarchy gate and the craft gate: one dominant, the subject as the figure, one material, a scan that names the job
-- [ ] Screenshots at the sizes in [Wide canvas and reading measure](psychology-and-heuristics.md#wide-canvas-and-reading-measure). A text or form column is capped and is not stuck to the leading edge with a dead side
+- [ ] First-viewport captures inspected: work leads the scan, peers read as peers, and the relevant action is apparent when one exists
+- [ ] Screenshots at relevant narrow and wide sizes; check reading measure and wide data surfaces separately
+- [ ] Design critique, task walkthrough or observed user results, accessibility, and visual regression labeled separately
 
 ## 14. Research sources
 | Source | What it informed | Consulted on |

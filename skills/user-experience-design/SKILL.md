@@ -26,7 +26,8 @@ or the request:
 
 - who uses it, the one thing they came to do, and how they arrive (link, menu,
   notification, deep link, search);
-- what they need to see to decide, and the one primary action;
+- what they need to see to decide, what they can do next, and which states
+  have no action;
 - what "done" looks like, and where they go next;
 - how often they do it, and what a mistake would cost them.
 
@@ -39,7 +40,7 @@ screen.
 A screen that does everything is the most common failure of generated
 interfaces. Signs:
 
-- several unrelated primary actions, or more than one filled primary button;
+- unrelated actions compete visually without clear scope;
 - create, browse, edit, configure, and delete forms on the same page;
 - tabs or accordions used to hide jobs that should be separate places;
 - settings and destructive actions next to everyday tasks;
@@ -52,12 +53,18 @@ the lightest container that fits the job:
 | Job | Container |
 | --- | --- |
 | Find and pick among many items | list or search screen; filters and sort stay on it |
+| Compare records or act in bulk | table or aligned list; keep comparable values and the identifying field visible |
+| Move work through meaningful stages | board or grouped list; preserve stages and offer an alternative to drag |
 | Look at one item and act on it | detail screen with its own URL or route |
 | Short, interrupting task that returns to the same place (rename, confirm, quick add) | dialog, sheet, or inline edit |
 | Long creation with dependent steps | dedicated page or a stepped flow with saved progress |
 | Rare configuration | settings area, grouped by topic, out of the daily path |
 | Destructive or irreversible action | its own confirmation step, apart from frequent actions |
-| Watching many things at once | dashboard, only when monitoring is the job, with each tile leading to its detail |
+| See what changed and where to investigate | monitor with meaningful exceptions, freshness, and a direct path to affected records |
+
+Use [screen patterns](../design-system-definition/references/screen-patterns.md)
+for the trade-offs, density, and narrow alternatives. A single job can span
+closely related regions: for example, a run's steps and its recovery action.
 
 Do not over-split either: steps the user always does together, with the same
 data in view, belong on one screen. A wizard for a three-field form is worse
@@ -96,22 +103,24 @@ think through:
 - **failure:** a recoverable error with retry, a fatal error, a validation
   error, partial success in a batch;
 - **access:** no permission, read-only, signed out, expired session;
-- **done:** the moment the job finishes is a calm, visible place, not a toast
-  over the same form.
+- **done:** the updated state is visible after a small action; provide a
+  lasting result or receipt if users need it for a later decision.
 
 Each empty state says what is missing and offers the next useful action. The
 first-use empty state, the "no results" state, and the "all done" state are
 three different screens with different copy and actions.
 
-A matrix row is not designed until it has been rendered with a fixture or real
-data and looked at (step 6).
+Model combinations that change the action or first read: for example, setup
+complete with a stalled queue, or stale data while a previously visible
+exception might still matter. A state is verified only after it has been
+rendered with representative data and inspected (step 6).
 
 ## 4. Interaction and feedback
 
-- Acknowledge every action within about 100 ms (pressed state, focus, change
-  of label). Show progress past about 400 ms. Past about 1 s on a known layout,
-  show a skeleton of that layout instead of a spinner. Past about 10 s, show
-  real progress and let the user cancel or leave and come back.
+- Acknowledge input immediately. Show progress when a wait is perceptible.
+  Use a skeleton for a first load when the structure is predictable, existing
+  content for a refresh, and determinate progress when the system knows how
+  much work remains. For long work, let users leave or cancel where supported.
 - Keep the previous content visible while a filter, sort, or page loads;
   replacing a list with a spinner on every keystroke loses the user's place.
 - Reserve space for content that loads late so the layout does not jump.
@@ -123,10 +132,10 @@ data and looked at (step 6).
   confirmation for what cannot be undone, and name what will be lost.
 - A disabled control says why it is disabled and what enables it. Do not
   disable the submit button as the only form validation.
-- Forms: ask only for what the job needs; validate a field when the user leaves
-  it, not while typing the first character; put the error next to the field in
-  words that say how to fix it; keep everything the user typed after a failed
-  submit; protect unsaved changes when the user navigates away.
+- Forms: ask only for what the job needs; validate when someone can act on
+  the result rather than on the first keystroke. Place errors next to the
+  field and add a linked summary when errors can be scattered. Keep valid
+  input after a failed submit; protect unsaved changes on navigation.
 - Move focus on purpose: to the new screen's heading after navigation, into a
   dialog when it opens, back to the trigger when it closes, to the first error
   after a failed submit.
@@ -167,6 +176,9 @@ slow call as well.
   path; when there is none, create one with `create-verification-skill`.
   Native desktop apps follow `desktop-visual-qa`.
 - Walk the main journey by keyboard only.
+- Check whether the screen makes the right question easy to answer using the
+  [task-based review](../design-system-definition/references/visual-comparison.md#review-with-a-task).
+  Report the walkthrough separately from observed user behavior.
 - For prefetching, show in the network or request log that hovering or focusing
   fetches the target once, that navigation then uses it, and that no request
   with side effects was prefetched.
@@ -182,8 +194,8 @@ Use this table, and name the skill you used in the report:
 | --- | --- |
 | Actors, journeys, and modules for a new system or feature area | `system-module-architecture` |
 | Web feature structure, data sources, validated API calls | `web-capability-architecture` |
-| Visual style from references the user chose | `reference-driven-design` |
-| A complete design system when there are no references | `design-system-definition` |
+| Evaluate or adapt reference screens | `reference-driven-design` |
+| Compare directions and define the system, with or without references | `design-system-definition` |
 | A logo, wordmark, app icon, or favicon | `logo-construction` |
 | Restyle every screen of an existing app | `interface-redesign` |
 | One state value for overlays and modes | `single-state-enum` |
