@@ -44,7 +44,7 @@ Implemented in: <path to CSS variables / theme config>
 
 ### <Screen> state matrix
 - Shown by the reference: <states>
-- Designed from the traits: first use, no results, one, many, overflow, long/missing content, loading, refresh, error, no permission, completion (each: designed / not applicable (why) / pending)
+- Designed from the traits: first use, no results, one, many, overflow, long/missing content, loading, refresh, error, no permission, completion (each: verified with evidence / not applicable (why) / pending)
 - From: <ref>
 
 ## Rules

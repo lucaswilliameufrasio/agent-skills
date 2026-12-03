@@ -25,9 +25,11 @@
 2. Hold content, data, task, available actions, scope, viewport, and fidelity
    constant. Use real data that can safely appear in the output, or explicitly
    labeled, representative fixtures. Use the same long names, empty and
-   crowded states, and meaningful exception in each candidate. For a composition
-   test, hold visual styling constant where possible; when several variables
-   change, compare the whole design without crediting one variable alone.
+   crowded states, and meaningful exception in each candidate. If the task
+   depends on a paginated or filtered summary, test a case where another page
+   or scope would change the answer. For a composition test, hold visual styling
+   constant where possible; when several variables change, compare the whole
+   design without crediting one variable alone.
 3. Capture comparable viewports, not just full-page exports that hide the first
    read at actual scale. For each candidate, mark what leads the scan, what
    competes, how far the user goes for the deciding fact and valid action, and
@@ -39,6 +41,15 @@
    Show the captures and state which options lose and why. Fix the most important
    visible issue, recapture, and record why any remaining differences are
    intentional.
+
+If the remaining decision is visual character, keep the usable composition
+and compare distinct visual treatments of it. Use the same task and content.
+Name what each treatment gets from the product (for example, how a print
+program uses its actual artwork or how a stage header keeps work visible).
+Inspect the rendered results with neutral labels when practical. Avoid a
+visual device that only repeats a fact already easy to scan. If both
+treatments meet the task, report the craft trade-off as judgment rather than
+assigning a usability win.
 
 ## Review with a task
 

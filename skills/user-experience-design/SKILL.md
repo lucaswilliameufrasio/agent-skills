@@ -93,10 +93,10 @@ only when the split changes a product decision.
 ## 3. States: design every one, not just the full screen
 
 A screen designed only with a comfortable amount of sample data is unfinished.
-For every screen and shared component, fill the
-[state matrix](references/screen-states.md) before building, and mark each row
-**designed**, **not applicable** (with the reason), or **pending**. At minimum,
-think through:
+Before building, inventory the states for every screen and shared component
+with the [state matrix](references/screen-states.md). Mark rows **designed
+and verified** when the evidence supports them, **not applicable** with the
+reason, or **pending** until verified. At minimum, think through:
 
 - **amount:** first use with nothing, nothing matching a search or filter,
   everything cleared, exactly one, a few, many with paging, and more than the
@@ -117,8 +117,8 @@ three different screens with different copy and actions.
 
 Model combinations that change the action or first read: for example, setup
 complete with a stalled queue, or stale data while a previously visible
-exception might still matter. A state is verified only after it has been
-rendered with representative data and inspected (step 6).
+exception might still matter. Mark a state verified only when representative
+evidence covers the claimed behavior and layout (step 6).
 
 ## 4. Interaction and feedback
 
@@ -176,12 +176,14 @@ slow call as well.
 
 - Drive each journey end to end on the running app, as the user would,
   including the back button and a reload in the middle.
-- Render every matrix row with a fixture or real data and capture it at the
-  sizes in
+- Verify every applicable matrix row with a fixture or real data. Inspect
+  captures for distinct layouts and states that change the primary decision
+  or action, at applicable sizes in
   [Wide canvas and reading measure](../design-system-definition/references/psychology-and-heuristics.md#wide-canvas-and-reading-measure).
-  Look at each capture. Use the project's verification
-  path; when there is none, create one with `create-verification-skill`.
-  Native desktop apps follow `desktop-visual-qa`.
+  Reference shared evidence only for equivalent behavior and layout; use
+  automated checks for repeatable assertions. Use the project's verification
+  path or the workflow in `create-verification-skill`. Native desktop apps
+  follow `desktop-visual-qa`.
 - Walk the main journey by keyboard only.
 - Check whether the screen makes the right question easy to answer using the
   [task-based review](../design-system-definition/references/visual-comparison.md#review-with-a-task).

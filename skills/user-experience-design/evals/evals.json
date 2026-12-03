@@ -15,7 +15,7 @@
     {
       "id": 2,
       "prompt": "Here's a screenshot of the projects list I want, with eight nicely filled project cards. Implement it in our app.",
-      "expected_output": "Fills a state matrix for the list before or while building: first use with no projects, no results for a search or filter, exactly one project, many projects with paging, overflowing names, missing optional fields or images, first load, refresh, recoverable and fatal errors, no permission or read-only. Marks each designed, not applicable with a reason, or pending; renders each with fixtures and captures it; does not report the screen done while rows are pending; does not fill the list with invented projects.",
+      "expected_output": "Fills a state matrix for the list before or while building: first use with no projects, no results for a search or filter, exactly one project, many projects with paging, overflowing names, missing optional fields or images, first load, refresh, recoverable and fatal errors, no permission or read-only. Marks each verified with evidence, not applicable with a reason, or pending; visually inspects distinct states and uses shared fixtures or automated assertions for equivalent coverage. Does not report the screen done while required rows are pending or present invented projects as real.",
       "files": [],
       "assertions": [
         "Covers the zero, one and many cases, not only the reference's full state.",

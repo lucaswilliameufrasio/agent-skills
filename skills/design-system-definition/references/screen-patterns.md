@@ -61,6 +61,8 @@ additional path rather than the only way to act.
   the affected work. A workflow detail can lead with the run name and waiting
   step. Reserve destructive or recovery actions for contexts where they are
   applicable; show why an action is unavailable when knowing that helps.
+  When stale telemetry prevents a current decision, say what is unknown.
+  Label retained observations and their age without implying current status.
 - **Use the scale of the content.** A board can have peer column headings and
   task titles. A detail can use ordinary-sized type with strong placement and
   alignment. A large number earns the space when that number is the decision.
@@ -76,15 +78,22 @@ additional path rather than the only way to act.
 - **Adapt composition to the platform.** Prioritize touch and a manageable
   reading order on narrow screens; use wide space, keyboard focus, and familiar
   shortcuts on desktop where they help. Let data surfaces use width while
-  keeping prose and forms readable. On a terminal, use alignment, weight, and
-  labels that survive no-color mode. Keep any intentional horizontal scrolling
-  inside the data region rather than moving the whole page with it.
+  keeping prose and forms readable. If board labels or visit facts no longer
+  fit together, wrap at word boundaries or change the grid; don't split a
+  stage name mid-word to keep more columns. On a terminal, use alignment,
+  weight, and labels that survive no-color mode. Keep intentional horizontal
+  scrolling inside the data region rather than moving the whole page with it.
 - **Keep summaries proportional to the work.** A lead summary earns space
   when it explains scope, freshness, or a cross-record exception. If it repeats
   names, values, or actions in a short list directly below, put that context
   in the list header or a compact strip. Use a jump link for a real distance
   or accessibility need; it is not a substitute for seeing the start of the
   work at ordinary scale. Check a narrow viewport's height as well as its width.
+- **Name the scope beside the summary.** For paginated or filtered work, say
+  which groups and items the counts, rankings, or exceptions cover. A group total
+  can include items not yet on screen, while “most items” may compare only the
+  groups on this page. If the full scope matters and the data is partial, put
+  the way to see more next to the summary.
 - **Give the product a recognizable detail that helps.** A waiting step
   connected to its recovery action, a clear stage rhythm, or an editorial image
   crop can do more than a decorative gradient. Use motion to explain a change

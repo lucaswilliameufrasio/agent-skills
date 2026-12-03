@@ -47,8 +47,8 @@ For each pattern, a state matrix (see user-experience-design
 references/screen-states.md): first use, no results, all done, one, a few,
 many, overflow, long/missing content, first load, refresh, saving, offline,
 stale, recoverable/fatal/validation errors, partial success, no permission,
-read-only, session expired, completion. Each row: designed, not applicable
-(why), or pending.
+read-only, session expired, completion. Each row: verified with evidence,
+not applicable (why), or pending.
 
 ## 9. Engagement patterns and ethics
 Supported loops with their limits; prohibited patterns.

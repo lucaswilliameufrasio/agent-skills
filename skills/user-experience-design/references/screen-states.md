@@ -1,10 +1,10 @@
 # Screen state matrix
 
-Fill one matrix per screen and per shared component that shows data. Every row
-ends as **designed** (with the capture), **not applicable** (with the reason),
-or **pending**. A row is designed only after it was rendered with a fixture or
-real data and looked at. This matrix is shared by every design skill in this
-collection.
+Fill one matrix per screen and per shared component that shows data. Mark
+applicable rows **designed and verified** only when their evidence supports
+the claim. Cite the direct capture, equivalent shared case, or automated
+assertion. Otherwise mark **pending**, or **not applicable** with the reason.
+Use direct review when layout or the user's decision changes.
 
 ```markdown
 ## <Screen or component> — state matrix
@@ -91,10 +91,11 @@ shared, or revisited.
 
 ## Fixtures
 
-Build one fixture per row (empty list, single item, long-text item, 500 items,
-failing request, permission-denied user) in the project's test or story setup.
-Mark fixtures as fixtures; never ship them as real content. Capture each row at
-the sizes the project's design system names.
+Use fixtures that expose the distinct risks (empty list, long text, many items,
+failed request, permission denied) in the project's test or story setup. One
+fixture can cover several rows if it exercises each behavior and the evidence
+is linked. Mark fixtures as fixtures; never ship them as real content. Test
+sizes where the state changes layout, readability, or available actions.
 
 ## Components
 

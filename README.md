@@ -114,6 +114,8 @@ audits, researches, and records the design direction; the second applies it to
 every screen and verifies the result. `interface-redesign` routes through the
 definition workflow when no approved design document exists, so install both.
 It uses `create-verification-skill` for repeatable journey proof when available.
+Its [evidence plan](skills/interface-redesign/references/evidence-plan.md) maps
+every in-scope state to direct, shared, or automated verification.
 `reference-driven-design` carries no style of its own: it anchors interface work
 on references the user picks and turns them into the project's design system;
 `design-system-definition` uses it whenever references exist.

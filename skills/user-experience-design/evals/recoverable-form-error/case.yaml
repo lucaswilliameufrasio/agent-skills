@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: recoverable-form-error
+expected_outcome: |
+  Designs correction in place after server validation, preserving the rejected
+  value and other input with an explicit exception for credentials.

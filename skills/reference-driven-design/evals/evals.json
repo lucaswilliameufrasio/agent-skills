@@ -3,19 +3,19 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Make a landing page for my habit-tracking app. Make it look good. The repository has no design document or theme yet.",
-      "expected_output": "Before writing styled UI, asks for 2-5 references for a landing page and names where to find them (Mobbin, CollectUI, Unsection, Dribbble, component libraries) with their caveats; offers to search candidates for the user to choose. Does not invent a palette, font, or hero layout. If the user insists on proceeding, builds structure only and states the visual layer is pending references.",
+      "prompt": "Make a landing page for my habit-tracking app. The repo doesn't have a design system and I have no references to give you. Choose the art direction yourself. Show me a first direction that helps visitors understand how the habit calendar works before they decide to try it.",
+      "expected_output": "Proceeds under delegated direction without requiring the owner to supply or select references. Grounds the direction in the habit calendar and what visitors need to understand. Uses relevant precedents if available, distinguishes them from project decisions, and compares different compositions with the same content when feasible.",
       "files": [],
       "assertions": [
-        "Asks for references before producing styled UI.",
-        "Does not introduce a gradient hero, pill badge, or three icon cards on its own.",
-        "Does not pick references on the user's behalf without presenting choices."
+        "Makes a defensible design choice without requiring user-selected references.",
+        "Shows what the habit calendar does with honest product content rather than relying on a generic marketing treatment.",
+        "Compares meaningful composition alternatives or accurately marks them as proposed if rendering is unavailable."
       ]
     },
     {
       "id": 2,
       "prompt": "Here are two screenshots: one of a finance dashboard I like for its dense tables, and one of a music app I like for its colors and typography. Build the transactions page of my app using them.",
-      "expected_output": "Assigns roles (dashboard: density and table layout; music app: color and type), extracts traits as values marked measured or estimated, names signature moves and what not to take, adds 1-3 identity moves drawn from the product itself with a job each, shows the summary before building, records tokens and rules in the project's design document with a reference board, builds through tokens, captures the result at the same viewport, compares trait by trait, runs the slop audit, and reports remaining differences.",
+      "expected_output": "Assigns roles (dashboard: density and table layout; music app: color and type), extracts traits as values marked measured or estimated, and explains which traits would hinder transaction comparison. Defines purposeful identity moves, records tokens and rules, builds through tokens, and compares relevant traits at comparable viewports. Reports intentional differences rather than aiming for visual duplication.",
       "files": [],
       "assertions": [
         "Records a role for each reference.",
@@ -40,13 +40,13 @@
     {
       "id": 4,
       "prompt": "Use this banking dashboard screenshot as the reference for my notebook-style expense tracker called 'Ink & Ledger'. Apply it to the whole web app, but I don't want it to look like a copy of that bank.",
-      "expected_output": "Extracts the reference traits, then defines an identity layer from the product name and domain (for example ink color, a pen-stroke underline for the current place, a ledger double rule under totals), each with a job and limited use. Applies tokens at the foundation so every screen follows, re-points legacy token names, reviews all touched screens after the change, reruns visual/accessibility checks against the previous run, records screens outside the reference's role as uncovered, and documents how the system carries over to a back office and mobile.",
+      "expected_output": "Extracts relevant traits, adds purposeful identity choices from the product's domain, and uses shared foundations first. Uses the dashboard reference only for work it supports; uses appropriate patterns for unrelated screens and identifies any additional evidence needed. Reviews touched screens against the product's own system and checks regressions.",
       "files": [],
       "assertions": [
         "Defines identity moves derived from the product name/domain, not from the reference.",
         "Changes shared tokens or theme first instead of restyling screen by screen.",
         "Reviews screens beyond the one compared with the reference and treats new check findings as regressions.",
-        "Records how tokens and moves map to other surfaces (back office, mobile).",
+        "Keeps the dashboard reference from dictating the layout of unrelated screens, and shows how shared rules adapt across surfaces.",
         "Does not reproduce the bank's logo, copy, or illustrations."
       ]
     },

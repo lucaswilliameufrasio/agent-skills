@@ -12,11 +12,10 @@ Make every screen follow a coherent design direction that fits the product's
 voice and the work each screen supports. Improve the experience while keeping
 features, data, and contracts intact.
 
-A redesign is complete only when every screen and state was changed, checked on
-the real application at the sizes in
-[Wide canvas and reading measure](../design-system-definition/references/psychology-and-heuristics.md#wide-canvas-and-reading-measure),
-and the evidence is recorded.
-A good-looking home page with untouched inner screens is a partial delivery.
+A redesign is complete when every in-scope screen and applicable state has
+evidence that it follows the design system and preserves its contracts. A
+screen that already conforms can stay as it is after verification. A good-looking
+home page with unverified inner screens is a partial delivery.
 
 ## 1. Establish scope and authorization
 
@@ -57,16 +56,20 @@ Build a table from the code and the running app, not from memory:
 For "States to cover", use the
 [state matrix](../user-experience-design/references/screen-states.md): the amount of data (first use, no results, all done, one, a few, many, overflow),
 long or missing content, time (first load, refresh, saving, offline, stale),
-failure, access, and completion. Mark each row designed, not applicable (why),
-or pending.
+failure, access, and completion. Mark each row verified with evidence, not
+applicable (why), or pending.
 
 Include internal and rarely seen views: error and not-found pages, empty states,
 loading and offline states, dialogs, sheets, toasts, onboarding, settings,
 permission prompts, print/export views, help screens, and minimized or
 background modes (for example a mini player).
 
-Capture **before** evidence for each row at the documented sizes using the
-repository's existing tooling (see [platform implementation](references/platform-implementation.md)).
+Before altering foundations, assign each inventory row direct, shared, or
+automated evidence using [the evidence plan](references/evidence-plan.md).
+Capture a **before** baseline on the real app for representative layouts,
+critical journeys, and any distinct layout or interaction the redesign may
+break. Reuse existing captures or checks only if their scope and revision
+match. Record anything you could not establish before the change.
 
 List every contract the redesign must preserve:
 
@@ -102,10 +105,10 @@ refactors or feature work into the redesign.
 - Show real content: real titles, artwork, and data from the product's sources.
   Never fill layouts with invented items, numbers, people, or reviews; design an
   honest empty state instead.
-- Design every state listed in the inventory, including disabled, read-only,
-  loading, error, zero, one, and many items, and long or missing content
-  (wrapping, truncation, absent images). Render each with a fixture or real
-  data.
+- Handle every applicable inventory state, including disabled, read-only,
+  loading, error, zero, one, and many items, and long or missing content.
+  Verify shared states once where equivalent; exercise route-specific
+  variations where they actually render.
 - Keep the accent for actions and current state; let content carry color.
 - Accessibility as you go: semantic roles, accessible names on icon-only
   controls, visible focus, keyboard and screen-reader operation, target sizes,
@@ -124,9 +127,11 @@ the change was authorized and is documented) or the redesign broke behavior
 ## 6. Verify on the real application
 
 - Build and run the full quality gate the repository defines.
-- Capture **after** evidence for every inventory row and every state in its
-  matrix at every documented size, and compare with the before evidence. Look at each image yourself; a capture
-  that was never inspected is not evidence.
+- Verify every inventory row using the assigned evidence, compare against the
+  baseline where applicable, and open every critical journey at its relevant
+  sizes. Inspect the direct captures yourself and review automated failures and
+  intentional visual diffs before updating baselines. Escalate to direct
+  evidence when an automated result or shared fixture does not cover the risk.
 - Use [visual comparison](../design-system-definition/references/visual-comparison.md)
   to distinguish craft critique, task walkthroughs, accessibility, and visual
   regression. Review first-viewport captures at the intended scale.
