@@ -73,9 +73,11 @@ with a condition, or skip, with the reason.
 This skill selects. The skill it names does the work.
 
 - Look and screen behavior: the design skill in this catalog whose
-  description matches the request. Use `logo-construction` for a logo,
-  wordmark, app icon, or favicon. Use `control-room-design` only when the
-  user asks for that name.
+  description matches the request, including `design-system-definition`,
+  `reference-driven-design`, `user-experience-design`, and
+  `interface-redesign`. Use `logo-construction` for a logo, wordmark, app
+  icon, or favicon. Use `control-room-design` only when the user asks for
+  that name.
 - Native desktop evidence: `desktop-visual-qa`.
 - Frame time or latency: `performance-optimization`.
 - Proof the running product matches the request: `testing-standard`, plus
