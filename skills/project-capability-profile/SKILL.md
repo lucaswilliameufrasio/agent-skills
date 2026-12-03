@@ -62,28 +62,30 @@ Before adding a dependency, use `dependency-risk-review` and
 `dependency-freshness`. Before a build, buy, or adopt choice, use
 `build-vs-buy`.
 
-Do not install a skill, package, or MCP the user has not approved. Say which
-project file would receive an MCP and that the harness may need a new session
-before it loads. Do not score a tool with a number. A recommendation is
-adopt, adopt with a condition, or skip, with the reason.
+Do not install a skill, package, or MCP the user has not approved. When the
+repository already has a file for MCP servers, name that file in the proposal
+and say that the harness may need a new session before it loads. Do not invent
+a path. Do not score a tool with a number. A recommendation is adopt, adopt
+with a condition, or skip, with the reason.
 
 ## Route the work
 
 This skill selects. The skill it names does the work.
 
-- Look and screen behavior: `design-system-definition`,
-  `reference-driven-design`, `user-experience-design`, or
-  `interface-redesign`, using the catalog's design table to pick one.
+- Look and screen behavior: the design skill in this catalog whose
+  description matches the request. Use `logo-construction` for a logo,
+  wordmark, app icon, or favicon. Use `control-room-design` only when the
+  user asks for that name.
 - Native desktop evidence: `desktop-visual-qa`.
 - Frame time or latency: `performance-optimization`.
 - Proof the running product matches the request: `testing-standard`, plus
   `create-verification-skill` or `acceptance-traceability` when the evidence
   is a journey or a screenshot.
-- UI motion: the upstream motion skills in this catalog's third-party table.
-- A Remotion repository: the upstream Remotion skills in that table, and only
-  then.
-- A Three.js browser game: the Three.js skills already recommended in that
-  table.
+- UI motion: emilkowalski/skills. The install command stays in the catalog
+  README.
+- Remotion work: remotion-dev/skills, and only when this repository is a
+  Remotion project.
+- A Three.js browser game: majidmanzarpour/threejs-game-skills.
 
 Leave out a tool whose only reason is that another project used it.
 
@@ -106,13 +108,13 @@ language.
 Harbor Market is a 3D farming game. The repo has a Godot project file,
 stylized low-poly models, and a note that paid generators are off. The
 profile records Godot, desktop, stylized low-poly, and no paid services. For
-a new crop it recommends the mesh kit already in the repo, then a free asset
-with a compatible licence if the kit has no crop. It skips a paid
+a new crop it recommends the low-poly models already in the repo, then a free
+asset with a compatible licence if those models have no crop. It skips a paid
 text-to-3D service. It does not recommend a pixel-art tool.
 
 Paper Trail is a 2D RPG. The repo has sprite sheets and a tile map, and no
-3D scene. For a new character the profile recommends the sprite tool already
-in the repo. It does not recommend a 3D modeling MCP.
+3D scene. For a new character the profile recommends reusing those sprite
+sheets. It does not recommend a 3D modeling MCP.
 
 Ledger is an HTTP API. The repo has an OpenAPI file and no game assets. The
 profile recommends the API and testing skills in this catalog. It does not
