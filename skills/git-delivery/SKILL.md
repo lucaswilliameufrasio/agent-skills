@@ -105,10 +105,14 @@ must not depend on whether the repository deletes head branches on merge:
 
 1. `git fetch --prune <remote>`, then confirm the merged head is in the base
    with `git merge-base --is-ancestor <head-sha> <remote>/<base>`. If not, stop.
+   With squash or rebase merges the head never becomes an ancestor; there the
+   proof is the merge already verified for that PR plus a local and remote tip
+   that still equal `<head-sha>`.
 2. Remove the branch's own worktree with `git worktree remove` after checking
    that its `git status` is clean and nothing is unpushed; otherwise report it.
 3. Delete the local branch with `git branch -d`. Use `-D` only when the local
-   tip is exactly the merged head and step 1 passed.
+   tip is exactly the merged head and step 1 passed (squash and rebase merges
+   always need it).
 4. Check the remote with `git ls-remote --heads <remote> <branch>`. If it still
    exists at the merged head, delete it with
    `git push --force-with-lease=<branch>:<head-sha> <remote> --delete <branch>`;
@@ -173,8 +177,8 @@ without treating this as permission to bypass checks or protection.
 
 ## Final report
 
-State what was completed, the branch/commit/PR references, the post-merge cleanup result, which checks actually
-ran, what remains, and any blocker. Never say a PR is ready or a release is
+State what was completed, the branch/commit/PR references, the post-merge
+cleanup result, which checks actually ran, what remains, and any blocker. Never say a PR is ready or a release is
 published based on an unverified or cached result.
 
 ## Leftover conventions from deprecated aliases
