@@ -69,6 +69,20 @@ choosing a source of truth.
 - Reproduce the relevant failure mode before changing implementation when
   practical. Assert the actual contract or error, not a paraphrase.
 
+### Checks that can pass without exercising the contract
+
+- When a test requires an event, element, matching record, or interleaving,
+  first require positive evidence it was reached. A loop over zero records
+  or an implication with an unmet condition can pass while testing nothing.
+  If absence is the intended result, establish the setup and the completed
+  observation window before asserting absence.
+- Break the property in a controlled local variant while leaving the scenario
+  reachable. Check that it fails at the intended assertion, restore the
+  behavior, and rerun. This can be a small test-only fake or an existing
+  mutation tool; it does not require shipping the broken variant.
+- Use `concurrency-contracts` to specify required histories and progress
+  assumptions; the repository test policy still applies.
+
 ## Run the complete quality gate
 
 Before declaring a code change complete, run the applicable checks for the whole
