@@ -41,6 +41,41 @@ discard commits, or bypass protection automatically. This is a conditional
 workflow, not a universal requirement for projects that use different release
 or back-merge policies.
 
+## Clean up after each merge
+
+Once a PR is confirmed merged, remove what it leaves behind, using plain Git so
+the cleanup does not depend on the hosting API, its rate limit, or the
+repository's auto-delete setting:
+
+```sh
+git fetch --prune <remote>                               # fresh base, drop stale refs
+git merge-base --is-ancestor <head-sha> <remote>/<base>  # merged? stop if not
+git worktree remove <worktree-path>                      # if the branch had one
+git branch -d <branch>                                   # see below before any -D
+git ls-remote --heads <remote> <branch>                  # still there, at which SHA?
+git push --force-with-lease=<branch>:<head-sha> <remote> --delete <branch>
+git fetch --prune <remote>                               # drop the deleted ref
+```
+
+`<head-sha>` is the PR head that was merged. Delete the remote branch only if it
+still exists and `git ls-remote` shows exactly that SHA; the lease makes the push
+fail if someone pushed to it after the merge, and that is a blocker to report,
+not something to retry with a plain delete. `git branch -d` compares with the
+branch's upstream or the current `HEAD`, so it can refuse a merged branch when
+run from another checkout; use `-D` only when the local branch tip is exactly
+`<head-sha>` and the ancestry check above passed, otherwise keep it and report.
+
+Use the repository's real remote name, which is not always `origin`. Remove
+only the merged PR's own head branch and the worktree created for it: never the
+base, a release or protected branch, a branch checked out in another worktree,
+or a branch belonging to someone else. Check `git worktree list` and the
+worktree's `git status` first; a worktree with uncommitted or unpushed work is
+a blocker to report, not something to force-remove. If a check fails or the
+merge cannot be verified, keep the branch and report why. A head branch from a
+fork lives on the fork's remote; delete it there only when that remote is the
+user's own. Afterwards, `git worktree list`, `git branch --list <branch>`, and
+`git ls-remote --heads <remote> <branch>` should all show the branch gone.
+
 ## Stop conditions
 
 For explicitly confirmed billing-blocked Actions, use
@@ -52,4 +87,4 @@ Pause before merging if a required check fails or is still running, a new action
 
 ## Finish
 
-Verify each requested PR's merged state and merge commit, confirm all surviving branches include the latest base, and report the final heads/checks. If the work included merges, preserve the sequence in the project progress record when the user requested that record be maintained.
+Verify each requested PR's merged state and merge commit, confirm all surviving branches include the latest base, confirm every merged branch and its worktree are gone locally and on the remote, and report the final heads/checks. If the work included merges, preserve the sequence in the project progress record when the user requested that record be maintained.
