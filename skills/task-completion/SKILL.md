@@ -76,6 +76,16 @@ quality gate; do not maintain a second testing policy here. For other tasks,
 use the relevant domain checks, such as reading back a saved artifact or
 checking that a requested record exists. Do not claim that unrun checks passed.
 
+When the authorized delivery included merging a branch, the task is not
+complete until that branch's leftovers are gone: its worktree, its local branch,
+its remote branch, and stale remote-tracking refs. Clean them up with plain Git
+as `git-delivery` describes under "After the merge", without the hosting API and
+without counting on the host's auto-delete. Verify with `git worktree list`,
+`git branch -a`, and `git ls-remote`. A leftover the agent could remove keeps the
+task open; one it must not remove (unmerged commits, someone else's work, a
+branch that moved after the merge) makes the delivery partial, reported with
+the reason.
+
 Fix failures introduced by the work and rerun affected checks. Treat unrelated
 pre-existing failures according to the repository's policy: report them, retain
 an unverified status when they block a required gate, and do not silently turn

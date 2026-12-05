@@ -1,7 +1,7 @@
 # Evaluating task completion
 
 `evals.json` contains prompts **and grading data**. Do not give that file to an
-evaluated agent. Cases 1–5 test decisions and handoffs only; cases 6–8 use the
+evaluated agent. Cases 1–5 and 9 test decisions and handoffs only; cases 6–8 use the
 local fixtures below and require actual tools and artifact inspection.
 
 See [RESULTS.md](RESULTS.md) for the latest checked run and its limitations.
