@@ -17,10 +17,11 @@ data, and risk; do not copy thresholds that the project has no reason to use.
   match, which must return an empty result with a clear message,
   one end-to-end request against a regenerated catalog, p95 under modest
   concurrency with varied queries.
-- **Revised success criteria:** original tests pass; at least 8 of 10 held-out
-  queries return a relevant product in the top 5 (judged against a list written
-  before running them); the no-result queries return an empty, clear result;
-  p95 under the agreed budget with varied queries.
+- **Revised success criteria:** the original eight tests pass; each held-out
+  query that the prewritten list marks as having a match returns a relevant
+  product in the top 5; the three no-match queries return an empty, clear
+  result; the regenerated-catalog request does the same; p95 stays under the
+  agreed budget on varied queries, not only the median on the fixed catalog.
 
 ## Shopping cart totals
 
