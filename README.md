@@ -110,6 +110,7 @@ Each row also has the command to install just that skill globally.
 | [`build-vs-buy`](skills/build-vs-buy/SKILL.md) | Decide between building, buying, or adopting open source on fit, total cost, operational burden, lock-in, and exit. | `npx skills add lucaswilliameufrasio/agent-skills --skill build-vs-buy --global` |
 | [`dependency-risk-review`](skills/dependency-risk-review/SKILL.md) | Vet a dependency before adopting it: need, identity, maintenance, security, licence, transitive weight, and exit. | `npx skills add lucaswilliameufrasio/agent-skills --skill dependency-risk-review --global` |
 | [`project-capability-profile`](skills/project-capability-profile/SKILL.md) | Record a project's stack, constraints, and budget, then choose tools and skills for that project and refresh the profile from the diff. | `npx skills add lucaswilliameufrasio/agent-skills --skill project-capability-profile --global` |
+| [`whatsapp-template-categorization`](skills/whatsapp-template-categorization/SKILL.md) | Draft and audit WhatsApp Business templates using their real purpose, rendered variants, and current Meta category. | `npx skills add lucaswilliameufrasio/agent-skills --skill whatsapp-template-categorization --global` |
 
 Each locally maintained skill lives in its own directory and contains a `SKILL.md` with frontmatter. The [Skills CLI](https://github.com/vercel-labs/skills) installs selected skills into the agent directories it manages.
 
