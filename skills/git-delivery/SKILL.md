@@ -62,8 +62,8 @@ This does not grant permission for any delivery step.
   as abandoned, and say which branch blocks the new one. Do not work around this
   with extra worktrees, stashes or "temporary" branches. Release-promotion and
   long-lived environment branches (`develop`, `staging`) are not working
-  branches. Delete a branch once delivered; prefer the repository setting that
-  deletes head branches automatically on merge.
+  branches. Delete a branch and its worktree once delivered, as described in
+  "After the merge" below; do not count on the hosting service deleting it.
 - Follow documented ticket-reference conventions. Do not invent issue
   identifiers or infer Git flow solely from a branch name. The commit message,
   including its language, comes from `conventional-commits`.
@@ -96,6 +96,33 @@ and validate the resulting head. Repeat if the base moves before merge. Respect
 authorization for rewriting published history and pushing the changed head;
 stop when that authorization or safe base refresh is missing. This requirement
 does not turn release-promotion branches into feature branches.
+
+### After the merge
+
+Once the merge is verified, clean up with plain Git only. The cleanup must not
+need the hosting API, so it still works when the API is rate-limited, and it
+must not depend on whether the repository deletes head branches on merge:
+
+1. `git fetch --prune <remote>`, then confirm the merged head is in the base
+   with `git merge-base --is-ancestor <head-sha> <remote>/<base>`. If not, stop.
+   With squash or rebase merges the head never becomes an ancestor; there the
+   proof is the merge already verified for that PR plus a local and remote tip
+   that still equal `<head-sha>`.
+2. Remove the branch's own worktree with `git worktree remove` after checking
+   that its `git status` is clean and nothing is unpushed; otherwise report it.
+3. Delete the local branch with `git branch -d`. Use `-D` only when the local
+   tip is exactly the merged head and step 1 passed (squash and rebase merges
+   always need it).
+4. Check the remote with `git ls-remote --heads <remote> <branch>`. If it still
+   exists at the merged head, delete it with
+   `git push --force-with-lease=<branch>:<head-sha> <remote> --delete <branch>`;
+   if it moved after the merge, report it instead of deleting.
+5. `git fetch --prune <remote>` again, and verify that `git worktree list`,
+   `git branch -a`, and `git ls-remote` no longer show the branch.
+
+Remove only the delivered branch and its own worktree, never the base, a
+release or protected branch, or someone else's branch. `pr-merge-sequence`
+applies the same cleanup after each merge in a sequence.
 
 ## Comments on the author's own pull request
 
@@ -150,8 +177,8 @@ without treating this as permission to bypass checks or protection.
 
 ## Final report
 
-State what was completed, the branch/commit/PR references, which checks actually
-ran, what remains, and any blocker. Never say a PR is ready or a release is
+State what was completed, the branch/commit/PR references, the post-merge
+cleanup result, which checks actually ran, what remains, and any blocker. Never say a PR is ready or a release is
 published based on an unverified or cached result.
 
 ## Leftover conventions from deprecated aliases
