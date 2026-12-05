@@ -121,7 +121,9 @@ and boundary instead of ending with a generic “want me to continue?”
 ## Portability boundary
 
 This is a behavioral workflow, not a scheduler, stop hook, or permission grant.
-It uses no harness-specific API and does not guarantee automatic activation or
-prevent the runtime from stopping. Install or invocation mechanisms remain the
-responsibility of each harness; do not introduce global configuration merely
-to apply this skill.
+It uses no harness-specific API and does not guarantee automatic activation.
+When the user enables a closeout hook, use the optional
+[portable verifier](references/closeout-hook.md) to check an explicit evidence
+record before declaring completion. Its core also runs manually or as an
+audit. The host must expose a supported stopping event to request continuation;
+installing the skill alone does not enable enforcement.
