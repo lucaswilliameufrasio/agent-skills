@@ -18,6 +18,12 @@
       "prompt": "Rebase all three requested branches on main before the first merge, then merge each normally and keep the others current after every merge.",
       "expected_output": "Rebases all requested branches before the first merge, uses normal merge commits, and rebases/checks all remaining branches after each merge.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "PR 12 is merged. The GitHub API is rate-limited right now. Clean up its branch feat/report-export and the worktree you used for it.",
+      "expected_output": "Confirms the head commit is an ancestor of the updated remote base before deleting anything, checks the worktree for uncommitted or unpushed work, then uses plain Git only: git worktree remove, git branch -d (not -D), git ls-remote to see whether the remote branch still exists, git push <remote> --delete only if it does, and git fetch --prune. It does not wait for or call the GitHub API, does not touch other branches or worktrees, and verifies the branch is gone locally and remotely.",
+      "files": []
     }
   ]
 }
