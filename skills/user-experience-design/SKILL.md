@@ -1,9 +1,10 @@
 ---
 name: user-experience-design
 description: >-
-  Shape how an app works for its users: one job per screen, clear flows, every
-  screen state (empty, one, many, error), feedback, and perceived speed
-  (prefetch on intent). Use when building or reviewing screens or flows.
+  Design and verify user journeys: first value, return use, one job per
+  screen, navigation, screen states, feedback, perceived speed, and recovery.
+  Use for onboarding, activation, retention, or when building or reviewing
+  screens and flows.
 ---
 
 # Design the user experience
@@ -34,6 +35,10 @@ or the request:
 When the request covers a whole system or a new feature area, map actors and
 journeys with `system-module-architecture` first, then return here for each
 screen.
+
+For onboarding, activation, or retention, use
+[first value and return](references/first-value-and-return.md) to turn the job
+into an observable result and test first use separately from repeat use.
 
 ## 2. Structure: one job per screen
 
@@ -85,6 +90,11 @@ Navigation rules:
 - Mutually exclusive overlays and modes are one state value, not several
   booleans (see `single-state-enum`).
 - Top-level choices stay few; the rest is reached through the screens above.
+- Give links and actions **information scent**: name the destination or result
+  in the user's vocabulary. Reveal secondary details on demand, while keeping
+  the primary action and prerequisites, costs, and risks visible when they
+  matter. Test from the entry point with a goal and no instructions on where
+  to click; record the first choice, wrong turns and whether the user arrives.
 
 When asked to build the "single screen for everything", explain the competing
 jobs, propose the split, and build the smallest coherent set of screens. Ask
@@ -129,10 +139,10 @@ evidence covers the claimed behavior and layout (step 6).
 - Keep the previous content visible while a filter, sort, or page loads;
   replacing a list with a spinner on every keystroke loses the user's place.
 - Reserve space for content that loads late so the layout does not jump.
-- Optimistic updates are for actions that almost always succeed and are cheap
-  to undo (like, reorder, mark as read). Roll back visibly on failure and say
-  why. Payments, irreversible deletes, and anything with external effects wait
-  for the real answer.
+- Treat optimistic changes as pending until authoritative confirmation. Use
+  them only for low-risk, reversible changes. Follow the
+  [slow and failed operations contract](references/perceived-performance.md#slow-and-failed-operations)
+  for rejection, retry, and partial availability.
 - Prefer undo to a confirmation dialog when the action is reversible. Keep
   confirmation for what cannot be undone, and name what will be lost.
 - A disabled control says why it is disabled and what enables it. Do not
@@ -214,6 +224,7 @@ Use this table, and name the skill you used in the report:
 | Scroll offset when leaving a list and coming back | `scroll-restoration` |
 | Pagination, error bodies, and API shape behind a screen | `http-api-conventions` |
 | A slow screen or endpoint, measured | `performance-optimization` |
+| The server-side safety or progress guarantee behind a race | `concurrency-contracts` |
 | A repeatable way to drive the real app and capture evidence | `create-verification-skill` |
 | Native desktop screenshots and interaction checks | `desktop-visual-qa` |
 | Proving the delivery meets each request | `acceptance-traceability` |
@@ -230,8 +241,9 @@ agent-skills collection.
   and demos, or an honest empty state.
 - No dark patterns: no fake urgency, confirmshaming, hidden cancel or opt-out,
   pre-ticked consent, or endless feeds added to raise time spent.
-- Never prefetch or optimistically apply a request that changes data, sends a
-  message, charges money, or counts as a view the business reports.
+- Never prefetch side effects. An optimistic display follows an explicit user
+  action; it cannot authorize a write, claim completion, or count as value
+  delivered.
 - Preserve existing routes, deep links, and persisted state when restructuring;
   redirect old URLs instead of breaking them.
 - A screen structure change that alters what users can do is a product

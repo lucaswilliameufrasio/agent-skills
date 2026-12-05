@@ -1,9 +1,9 @@
 ---
 name: design-system-definition
 description: >-
-  Research, compare visual directions, and define a product's design system:
-  composition, identity, typography, tokens, and components. Use for first
-  screens, redesigns, or generic, cluttered, or inconsistent UI.
+  Research and compare visual directions. Define composition, identity, type,
+  tokens, and components for first screens, redesigns, standalone public landing
+  pages, or generic, cluttered, or inconsistent UI.
 ---
 
 # Define a product design system
@@ -22,6 +22,12 @@ This skill defines and documents. Repainting every screen is the companion
 For a critique or direction proposal, keep the output focused on the decision
 and the evidence still needed. Use the full design record when defining a
 system for implementation.
+
+For a single public landing page within the existing brand, or a standalone
+landing with no other screens inheriting its choices, use the compact
+[landing-page workflow](references/landing-page.md). If the brief changes
+shared components or establishes the system for other surfaces, use the full
+workflow below.
 
 If a relative link to a companion skill is missing in a project-local
 installation, load that skill by name and use the reference from its own base
@@ -77,7 +83,9 @@ specific critique:
 ## 3. Research with sources
 
 Research is evidence for decisions, not decoration. Keep a short source list
-(title, URL or document, date consulted) in the final record.
+(title or source label and date consulted) in the final record. For links
+and screenshots supplied by the user, retain only the label and design
+decision in repository files unless the user asks to cite the original.
 
 Visual references chosen by the owner take priority for their assigned roles.
 When screenshots or links exist, use `reference-driven-design` to extract those

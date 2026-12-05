@@ -66,6 +66,7 @@ Each row also has the command to install just that skill globally.
 | [`vps-deploy-executor`](skills/vps-deploy-executor/SKILL.md) | Safely execute an approved VPS deployment after inspecting shared-host services and protecting unrelated applications. | `npx skills add lucaswilliameufrasio/agent-skills --skill vps-deploy-executor --global` |
 | [`backpressure-and-admission-control`](skills/backpressure-and-admission-control/SKILL.md) | Bound accepted work and protect services with explicit overload, rate, concurrency, and fairness policies. | `npx skills add lucaswilliameufrasio/agent-skills --skill backpressure-and-admission-control --global` |
 | [`resilient-async-workflows`](skills/resilient-async-workflows/SKILL.md) | Make asynchronous work recoverable with deadlines, bounded retries, idempotency, and durable acceptance. | `npx skills add lucaswilliameufrasio/agent-skills --skill resilient-async-workflows --global` |
+| [`concurrency-contracts`](skills/concurrency-contracts/SKILL.md) | Choose caller-visible safety, ordering, and progress guarantees and test relevant interleavings. | `npx skills add lucaswilliameufrasio/agent-skills --skill concurrency-contracts --global` |
 | [`graceful-shutdown-drain`](skills/graceful-shutdown-drain/SKILL.md) | Stop intake and safely drain in-flight work during shutdown within an explicit deadline. | `npx skills add lucaswilliameufrasio/agent-skills --skill graceful-shutdown-drain --global` |
 | [`performance-optimization`](skills/performance-optimization/SKILL.md) | Find and remove measured bottlenecks, then verify gains and guardrails under comparable conditions. | `npx skills add lucaswilliameufrasio/agent-skills --skill performance-optimization --global` |
 | [`performance-benchmarking-and-load-testing`](skills/performance-benchmarking-and-load-testing/SKILL.md) | Build repeatable benchmarks and load tests for performance, saturation, and capacity. | `npx skills add lucaswilliameufrasio/agent-skills --skill performance-benchmarking-and-load-testing --global` |
@@ -74,7 +75,11 @@ Each row also has the command to install just that skill globally.
 | [`design-system-definition`](skills/design-system-definition/SKILL.md) | Choose a screen pattern by the job, compare meaningfully different compositions, and define the product's visual system from evidence. | `npx skills add lucaswilliameufrasio/agent-skills --skill design-system-definition --global` |
 | [`interface-redesign`](skills/interface-redesign/SKILL.md) | Redesign every screen of a web, mobile, desktop, or TUI app against one documented system, preserving contracts and proving it with real screenshots. | `npx skills add lucaswilliameufrasio/agent-skills --skill interface-redesign --global` |
 | [`reference-driven-design`](skills/reference-driven-design/SKILL.md) | Evaluate references, transfer what helps the intended task, and compare the result side by side while preserving the product's own identity. | `npx skills add lucaswilliameufrasio/agent-skills --skill reference-driven-design --global` |
-| [`user-experience-design`](skills/user-experience-design/SKILL.md) | Shape how an app works for its users: one job per screen, every screen state (empty, one, many, error, no permission), feedback, and perceived speed with prefetch on intent; routes to the right design and architecture skill. | `npx skills add lucaswilliameufrasio/agent-skills --skill user-experience-design --global` |
+| [`user-experience-design`](skills/user-experience-design/SKILL.md) | Design first value and return journeys, clear navigation, complete screen states, responsive feedback, and recovery. | `npx skills add lucaswilliameufrasio/agent-skills --skill user-experience-design --global` |
+| [`search-intent-and-comparison`](skills/search-intent-and-comparison/SKILL.md) | Map search intent to destinations and write fair, sourced product comparisons. | `npx skills add lucaswilliameufrasio/agent-skills --skill search-intent-and-comparison --global` |
+| [`technical-seo`](skills/technical-seo/SKILL.md) | Audit public URL discovery, crawler access, rendering, canonical signals, and indexing. | `npx skills add lucaswilliameufrasio/agent-skills --skill technical-seo --global` |
+| [`programmatic-seo-quality`](skills/programmatic-seo-quality/SKILL.md) | Review template-generated pages for distinct user value, then gate expansion on a pilot. | `npx skills add lucaswilliameufrasio/agent-skills --skill programmatic-seo-quality --global` |
+| [`ai-search-visibility`](skills/ai-search-visibility/SKILL.md) | Sample AI search discovery, brand mentions, and citations with comparable runs. | `npx skills add lucaswilliameufrasio/agent-skills --skill ai-search-visibility --global` |
 | [`scroll-restoration`](skills/scroll-restoration/SKILL.md) | Restore the list offset on back for Flutter, native iOS and Android, Expo, SvelteKit, Nuxt, Vue, and Laravel, and start a new link at the top. | `npx skills add lucaswilliameufrasio/agent-skills --skill scroll-restoration --global` |
 | [`control-room-design`](skills/control-room-design/SKILL.md) | Opt-in dark, arcade-flavoured admin style (navy canvas, brown panels, gold actions, cyan focus, pixel eyebrows); applied only when requested by name. | `npx skills add lucaswilliameufrasio/agent-skills --skill control-room-design --global` |
 | [`logo-construction`](skills/logo-construction/SKILL.md) | Construct or review a logo for the surfaces it must survive, and check geometry and whether the mark reads as trustworthy. | `npx skills add lucaswilliameufrasio/agent-skills --skill logo-construction --global` |
@@ -126,7 +131,10 @@ guides. Both skills include a lightweight procedure for standalone installs.
 `user-experience-design` owns how the product works rather than how it looks:
 one job per screen, the state matrix every screen must fill (first use, no
 results, one item, many, errors, no permission, completion), feedback, and
-perceived speed. The three visual skills link to its state matrix.
+perceived speed. It also covers
+[first value and return](skills/user-experience-design/references/first-value-and-return.md)
+and [recovery during slow or failed operations](skills/user-experience-design/references/perceived-performance.md#slow-and-failed-operations).
+The three visual skills link to its state matrix.
 See their [definition](skills/design-system-definition/evals/README.md) and
 [redesign](skills/interface-redesign/evals/README.md) evaluation scenarios.
 
@@ -136,6 +144,7 @@ See their [definition](skills/design-system-definition/evals/README.md) and
 | --- | --- | --- |
 | Screens that cram several jobs together, flows, missing empty/one/many/error states, or a slow-feeling app | `user-experience-design` | A visual skill below for the look |
 | New UI or restyle, and you have screenshots, links, or a component library you like | `reference-driven-design` | It records the result as the project's design system |
+| A standalone public landing page, with or without supplied references | [Landing-page workflow](skills/design-system-definition/references/landing-page.md) | Use `reference-driven-design` for the open visual decisions and review the rendered offer, proof, and action |
 | No references and no approved design document; product needs a full direction | `design-system-definition` | `interface-redesign` to apply it |
 | Approved design document exists; restyle every screen of an existing app | `interface-redesign` | `create-verification-skill` for journey proof |
 | You asked for the "Control Room" look by name | `control-room-design` | Never applied otherwise |
@@ -192,6 +201,8 @@ for the selection rationale, scenarios, and verification limits.
 
 `task-completion` owns the portable execution and handoff workflow;
 `testing-standard` is the canonical testing policy in this collection.
+`concurrency-contracts` defines the guarantees a concurrent operation should
+provide; `testing-standard` covers the test setup, negative controls, and gates.
 When persistent context is authorized, `context-checkpoint` owns saving and
 recovering the working plan at material boundaries where the user's selected
 store supports active-task records. It verifies writes and does not treat memory

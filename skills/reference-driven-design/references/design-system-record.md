@@ -1,7 +1,8 @@
 # Design system record (template)
 
 Adapt headings and language to the repository. Keep it short enough that an
-agent reads it fully before every interface task.
+agent reads it fully before every interface task. Give user-supplied references
+a short label unless the user asks to cite or preserve the original.
 
 ```markdown
 # Design system
@@ -10,9 +11,9 @@ Source of truth for interface work. Record what the decision helps users do
 and what evidence supports it; record its implementation in tokens below.
 
 ## Reference board
-| Ref | Source | Role and user benefit | What to adapt or leave out | Consulted |
+| Ref | Source label or approved link | Role and user benefit | What to adapt or leave out | Consulted |
 | --- | --- | --- | --- | --- |
-| A | <link or file> | <transferable trait and what it improves> | <trade-off or evidence gap> | YYYY-MM-DD |
+| A | <label or approved source> | <transferable trait and what it improves> | <trade-off or evidence gap> | YYYY-MM-DD |
 
 Conflicts resolved: <trait> — followed <ref> because <role/decision>.
 If the direction was open: <candidate captures, shared data, task, observed

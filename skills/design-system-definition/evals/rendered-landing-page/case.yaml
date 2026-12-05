@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rendered-landing-page
+expected_outcome: |
+  Produces a responsive, standalone landing page that communicates a concrete
+  offer, uses specific precedents without adopting competing visual styles, and
+  exposes an honest, usable sample through its primary action.
