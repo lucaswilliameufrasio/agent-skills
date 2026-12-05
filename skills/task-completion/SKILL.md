@@ -84,7 +84,8 @@ without counting on the host's auto-delete. Verify with `git worktree list`,
 `git branch -a`, and `git ls-remote`. A leftover the agent could remove keeps the
 task open; one it must not remove (unmerged commits, someone else's work, a
 branch that moved after the merge) makes the delivery partial, reported with
-the reason.
+the reason. This cleanup is part of the authorized merge delivery; when the user
+or the repository says to keep merged branches, keep them and say so instead.
 
 Fix failures introduced by the work and rerun affected checks. Treat unrelated
 pre-existing failures according to the repository's policy: report them, retain
