@@ -84,3 +84,40 @@ and the revised RSVP surfaced the form sooner. The reviewer preferred the
 previous editorial look slightly. This informed checks for intact labels,
 explicit stale data and a separate visual-character comparison when the
 layout already works. No participants tested these prototypes.
+
+## Rendered landing page
+
+Use [the Feira em Dia brief](rendered-landing-page/prompt.md) to compare two
+versions of `design-system-definition` and `reference-driven-design` together.
+Provide the same brief and each version's own companion references, without
+the graders or the other prototype. The reference notes are the same offline
+inputs in both runs; this case does not test finding live references.
+
+Open the selected HTML from disk at 1440×900 and 390×844. Capture the first
+viewport and the full page. Review offer clarity, visual character, and
+consistency between sections under neutral labels when practical. Name what
+leads the scan, which details could only belong to this product, and where
+typography, spacing, or action styling drifts. Separately, use pointer and
+keyboard to open the example map and identify booth B12.
+Check that the action stays local, the sample is labeled, and the page works
+without network requests or horizontal scrolling. Read the decision note to
+check what was transferred from each precedent and what was deliberately
+left out.
+
+### Paired landing-page run — 2026-12-05
+
+Compared one prototype generated with `c770764` against one with the
+revised landing-page workflow. Both passed all three scenario criteria. In
+Chromium 159 at 1440×900 and 390×844, both put the offer, price, and primary
+action in the first viewport. Pointer and keyboard opened the local example
+with booth B12 visible at phone width. Neither page requested network
+resources or overflowed horizontally at those sizes.
+
+Both used the supplied precedent notes for specific choices and kept a
+coherent visual direction. The revised version used a graph-paper grid and
+awning stripes that made the market identity visible in both map views. The
+baseline gave the booth codes more emphasis, got to the action earlier on
+mobile, and added an entrance marker. The captures support those trade-offs
+but show no clear overall improvement. This was one run per version with
+offline reference notes and an internal visual review; it did not test live
+discovery, automatic skill activation, participant preference, or conversion.

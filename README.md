@@ -140,6 +140,7 @@ See their [definition](skills/design-system-definition/evals/README.md) and
 | --- | --- | --- |
 | Screens that cram several jobs together, flows, missing empty/one/many/error states, or a slow-feeling app | `user-experience-design` | A visual skill below for the look |
 | New UI or restyle, and you have screenshots, links, or a component library you like | `reference-driven-design` | It records the result as the project's design system |
+| A standalone public landing page, with or without supplied references | [Landing-page workflow](skills/design-system-definition/references/landing-page.md) | Use `reference-driven-design` for the open visual decisions and review the rendered offer, proof, and action |
 | No references and no approved design document; product needs a full direction | `design-system-definition` | `interface-redesign` to apply it |
 | Approved design document exists; restyle every screen of an existing app | `interface-redesign` | `create-verification-skill` for journey proof |
 | You asked for the "Control Room" look by name | `control-room-design` | Never applied otherwise |
