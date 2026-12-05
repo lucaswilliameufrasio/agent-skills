@@ -48,13 +48,22 @@ the cleanup does not depend on the hosting API, its rate limit, or the
 repository's auto-delete setting:
 
 ```sh
+git fetch --prune <remote>                               # fresh base, drop stale refs
 git merge-base --is-ancestor <head-sha> <remote>/<base>  # merged? stop if not
 git worktree remove <worktree-path>                      # if the branch had one
-git branch -d <branch>                                   # never -D
-git ls-remote --heads <remote> <branch>                  # still on the remote?
-git push <remote> --delete <branch>                      # only if it still is
-git fetch --prune <remote>                               # drop stale <remote>/* refs
+git branch -d <branch>                                   # see below before any -D
+git ls-remote --heads <remote> <branch>                  # still there, at which SHA?
+git push --force-with-lease=<branch>:<head-sha> <remote> --delete <branch>
+git fetch --prune <remote>                               # drop the deleted ref
 ```
+
+`<head-sha>` is the PR head that was merged. Delete the remote branch only if it
+still exists and `git ls-remote` shows exactly that SHA; the lease makes the push
+fail if someone pushed to it after the merge, and that is a blocker to report,
+not something to retry with a plain delete. `git branch -d` compares with the
+branch's upstream or the current `HEAD`, so it can refuse a merged branch when
+run from another checkout; use `-D` only when the local branch tip is exactly
+`<head-sha>` and the ancestry check above passed, otherwise keep it and report.
 
 Use the repository's real remote name, which is not always `origin`. Remove
 only the merged PR's own head branch and the worktree created for it: never the
