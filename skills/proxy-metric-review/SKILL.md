@@ -59,9 +59,11 @@ fixtures, benchmark data, grader, and the diff that claims to satisfy them.
      that triggers each, instead of asked for approval.
    Size each check to the risk; a few targeted cases beat a large suite.
 5. **Revised success criteria.** A short list ready to paste into the issue,
-   spec, or prompt: the original proxies plus the new checks, each with a
-   threshold or expected result and the evidence that proves it. Mark which are
-   required and which are optional. Say what could not be verified and why.
+   spec, or prompt. Keep the original proxies. Add the new checks, each with a
+   threshold or expected result and the evidence that proves it. Every check
+   that defeats a gaming path you listed is required. Mark a check optional
+   only when it does not close one of those paths. Say what could not be
+   verified and why.
 
 ## Output
 
