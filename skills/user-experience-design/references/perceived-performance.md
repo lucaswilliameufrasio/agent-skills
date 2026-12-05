@@ -111,10 +111,9 @@ in place on refresh. Do not flash a placeholder during quick updates.
 **Reserve space.** Give images, embeds, and late content their final size up
 front so nothing shifts under the user's pointer.
 
-**Optimistic updates.** Apply cheap, reversible, almost-always-successful
-actions immediately (like, reorder, mark as read), send the request, and roll
-back visibly with a reason if it fails. Never for payments, irreversible
-deletes, or actions with external effects.
+**Optimistic updates.** Show a pending local change for cheap, reversible
+actions that normally succeed (like, reorder, mark as read). Follow the
+confirmation and recovery contract below.
 
 **Progressive rendering.** Render the dominant content first; load secondary
 panels, recommendations, and below-the-fold sections after it. Stream
@@ -131,3 +130,36 @@ let an older response overwrite a newer one.
 and can safely continue, keep its progress and result reachable after they
 leave the screen. Use determinate progress only when the amount remaining
 is known; notify the user if requested or expected for that task.
+
+## Slow and failed operations
+
+- Define two clocks from the user's input: first visible acknowledgement and
+  authoritative completion reflected in the UI. Measure both under the same
+  conditions. A pending indicator, queued job, or optimistic display is only
+  acknowledgement. Show accessible status without stealing focus.
+- Write the state transitions: show pending; on confirmation reconcile to the
+  server result; on definite rejection revert the affected change, explain
+  why, keep unrelated edits, and offer a valid retry. For overlapping actions
+  serialize them or reconcile by operation/revision so an older result cannot
+  overwrite newer intent. For a timeout with unknown outcome, check status or
+  use an idempotent retry per the API contract before reporting failure or
+  risking duplicate effects. Payments, irreversible changes, and external
+  effects can show progress immediately but require confirmation before success.
+- Decide what remains useful when the network or a dependency fails. Mark
+  stored results with freshness and clarify which actions are unavailable;
+  don't silently present stale data as current. If there is no usable cached
+  state, explain that and offer a recovery path. If offline writes are
+  supported, expose queued status and how conflicts are resolved on reconnect.
+- Verify slow success, explicit rejection and rollback, uncertain outcome,
+  retry without duplicate effects, and offline/reconnect where applicable.
+  Check visible state and persisted results separately. Require evidence that
+  the failure or delay was actually injected before accepting the result.
+
+**Synthetic walkthrough:** A lending app's “My saved tools” link should take
+the user directly to saved tools. Hide optional sorting details, but keep
+“Save tool” visible on a detail page. Delay a save and record the pending
+indicator separately from confirmation. Reject a save of a different tool,
+verify that just that tool disappears from the saved list and a reason is
+shown, and retry after restoring access. Offline, show the last synced list
+and its freshness with saving unavailable; refresh on reconnect without
+losing the user's place.

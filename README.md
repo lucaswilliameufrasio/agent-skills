@@ -75,7 +75,7 @@ Each row also has the command to install just that skill globally.
 | [`design-system-definition`](skills/design-system-definition/SKILL.md) | Choose a screen pattern by the job, compare meaningfully different compositions, and define the product's visual system from evidence. | `npx skills add lucaswilliameufrasio/agent-skills --skill design-system-definition --global` |
 | [`interface-redesign`](skills/interface-redesign/SKILL.md) | Redesign every screen of a web, mobile, desktop, or TUI app against one documented system, preserving contracts and proving it with real screenshots. | `npx skills add lucaswilliameufrasio/agent-skills --skill interface-redesign --global` |
 | [`reference-driven-design`](skills/reference-driven-design/SKILL.md) | Evaluate references, transfer what helps the intended task, and compare the result side by side while preserving the product's own identity. | `npx skills add lucaswilliameufrasio/agent-skills --skill reference-driven-design --global` |
-| [`user-experience-design`](skills/user-experience-design/SKILL.md) | Shape how an app works for its users: one job per screen, every screen state (empty, one, many, error, no permission), feedback, and perceived speed with prefetch on intent; routes to the right design and architecture skill. | `npx skills add lucaswilliameufrasio/agent-skills --skill user-experience-design --global` |
+| [`user-experience-design`](skills/user-experience-design/SKILL.md) | Design first value and return journeys, clear navigation, complete screen states, responsive feedback, and recovery. | `npx skills add lucaswilliameufrasio/agent-skills --skill user-experience-design --global` |
 | [`scroll-restoration`](skills/scroll-restoration/SKILL.md) | Restore the list offset on back for Flutter, native iOS and Android, Expo, SvelteKit, Nuxt, Vue, and Laravel, and start a new link at the top. | `npx skills add lucaswilliameufrasio/agent-skills --skill scroll-restoration --global` |
 | [`control-room-design`](skills/control-room-design/SKILL.md) | Opt-in dark, arcade-flavoured admin style (navy canvas, brown panels, gold actions, cyan focus, pixel eyebrows); applied only when requested by name. | `npx skills add lucaswilliameufrasio/agent-skills --skill control-room-design --global` |
 | [`logo-construction`](skills/logo-construction/SKILL.md) | Construct or review a logo for the surfaces it must survive, and check geometry and whether the mark reads as trustworthy. | `npx skills add lucaswilliameufrasio/agent-skills --skill logo-construction --global` |
@@ -127,7 +127,10 @@ guides. Both skills include a lightweight procedure for standalone installs.
 `user-experience-design` owns how the product works rather than how it looks:
 one job per screen, the state matrix every screen must fill (first use, no
 results, one item, many, errors, no permission, completion), feedback, and
-perceived speed. The three visual skills link to its state matrix.
+perceived speed. It also covers
+[first value and return](skills/user-experience-design/references/first-value-and-return.md)
+and [recovery during slow or failed operations](skills/user-experience-design/references/perceived-performance.md#slow-and-failed-operations).
+The three visual skills link to its state matrix.
 See their [definition](skills/design-system-definition/evals/README.md) and
 [redesign](skills/interface-redesign/evals/README.md) evaluation scenarios.
 
