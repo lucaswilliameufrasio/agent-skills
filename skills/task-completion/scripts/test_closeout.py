@@ -4,6 +4,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import closeout
 
 
 CLI = Path(__file__).with_name("closeout.py")
@@ -127,6 +130,19 @@ class CloseoutTest(unittest.TestCase):
                 self.record["artifacts"] = [path]
                 self.assertFalse(self.audit()[1]["complete_eligible"])
                 self.assertIsNotNone(self.audit()[1]["snapshot_error"])
+
+    def test_unresolvable_artifact_is_reported_as_a_snapshot_error(self):
+        with patch.object(Path, "resolve", side_effect=RuntimeError("symlink resolution failed")):
+            report = closeout.audit(self.record, self.root)
+        self.assertFalse(report["complete_eligible"])
+        self.assertEqual(report["snapshot_error"], "could not resolve a closeout path")
+
+    def test_json_decoder_depth_error_is_reported_as_an_invalid_record(self):
+        self.save()
+        event = {"hook_event_name": "Stop", "session_id": "session-1", "stop_hook_active": False}
+        with patch.object(json, "loads", side_effect=RecursionError):
+            output = closeout.stop_hook(event, self.root, self.root)
+        self.assertIn("invalid or unreadable task record", output["systemMessage"])
 
 
 if __name__ == "__main__":

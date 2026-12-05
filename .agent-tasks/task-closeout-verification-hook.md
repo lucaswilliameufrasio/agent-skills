@@ -34,14 +34,15 @@
 - [Verificador e instruções portáteis](../skills/task-completion/references/closeout-hook.md):
   núcleo de auditoria por JSON com evidência ligada ao escopo e aos arquivos;
   adaptadores de linha de comando para `SessionStart` e `Stop`.
-- Os sete testes locais executaram a CLI e cobriram omissão, falha, suposição,
+- Os testes locais cobriram omissão, falha, suposição,
   evidência desatualizada, alteração de escopo, cancelamento e retorno sem
   loop.
 - Em uma sessão isolada do Claude Code 2.1.337 com provedor local simulado,
   `SessionStart` indicou o registro, o primeiro `Stop` pediu continuidade
   pela verificação omitida, e o segundo devolveu apenas o aviso.
-- Codex 0.173.0 encontrou os dois hooks em configuração isolada. O ciclo de
-  execução com confiança aprovada não foi exercitado nesse host.
+- No Codex 0.173.0, com configuração isolada e provedor local simulado, os
+  dois hooks foram aprovados pela revisão normal da interface. O primeiro
+  `Stop` pediu uma continuação, e o segundo apenas avisou sobre a omissão.
 
 O modo manual funciona com qualquer harness que possa executar a CLI. O
 bloqueio automático depende do evento e da configuração de cada host.

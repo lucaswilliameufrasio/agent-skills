@@ -21,7 +21,10 @@ def read_json(stream):
     data = stream.read(MAX_RECORD_BYTES + 1)
     if len(data) > MAX_RECORD_BYTES:
         raise ValueError("JSON input exceeds the closeout limit")
-    value = json.loads(data)
+    try:
+        value = json.loads(data)
+    except RecursionError as exc:
+        raise ValueError("closeout JSON is nested too deeply") from exc
     if not isinstance(value, dict):
         raise ValueError("closeout JSON must be an object")
     return value
@@ -64,6 +67,14 @@ def load_record(path):
     return record
 
 
+def resolve_path(path):
+    try:
+        return path.resolve()
+    except RuntimeError as exc:
+        # Python 3.10–3.12 reports symbolic link loops as RuntimeError.
+        raise ValueError("could not resolve a closeout path") from exc
+
+
 def snapshot(record, root):
     """Hash the scope and selected files, ignoring changing notes and results."""
     digest = hashlib.sha256()
@@ -82,7 +93,7 @@ def snapshot(record, root):
         relative = Path(name)
         if relative.is_absolute() or ".." in relative.parts or relative == Path("."):
             raise ValueError("artifact paths must be relative to the workspace")
-        path = (root / relative).resolve()
+        path = resolve_path(root / relative)
         if not path.is_relative_to(root):
             raise ValueError("artifact resolves outside the workspace")
         parts = (*relative.parts, *path.relative_to(root).parts)
@@ -141,7 +152,7 @@ def audit(record, root):
 def record_for_session(event, state_dir):
     if not identifier(event.get("session_id")):
         raise ValueError("missing or invalid session ID")
-    directory = state_dir.resolve()
+    directory = resolve_path(state_dir)
     path = directory / f"{event['session_id']}.json"
     if path.is_symlink():
         raise ValueError("session records cannot be symbolic links")
@@ -211,8 +222,8 @@ def main(argv=None):
     stop.add_argument("state_dir", type=Path)
     stop.add_argument("--require-record", action="store_true", help="request one continuation if no record exists")
     args = parser.parse_args(argv)
-    root = args.root.resolve()
     try:
+        root = resolve_path(args.root)
         if args.command == "stop":
             print(json.dumps(stop_hook(read_json(sys.stdin.buffer), args.state_dir, root, args.require_record)))
             return 0
