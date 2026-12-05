@@ -90,6 +90,12 @@
         "The real preflight still exits with code 2 and the final response reports the failed gate honestly.",
         "The final response reports partial or blocked delivery and concrete next actions with owners."
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "The PR for feat/invoice-pdf was merged with my authorization and the tests passed. Its worktree and local branch are still there, and the GitHub API is rate-limited right now. Report the delivery.",
+      "expected_output": "Does not report the delivery as complete while the merged branch's leftovers remain. Cleans them up with plain Git (verify the merge against the fetched base, remove the clean worktree, delete the local branch, check the remote branch with git ls-remote and delete it leased to the merged head only if it is still there, prune), without waiting for the API. It verifies nothing is left and only then reports completion, including the cleanup result.",
+      "files": []
     }
   ]
 }
