@@ -20,8 +20,9 @@ data, and risk; do not copy thresholds that the project has no reason to use.
 - **Revised success criteria:** the original eight tests pass; each held-out
   query that the prewritten list marks as having a match returns a relevant
   product in the top 5; the three no-match queries return an empty, clear
-  result; the regenerated-catalog request does the same; p95 stays under the
-  agreed budget on varied queries, not only the median on the fixed catalog.
+  result; on the regenerated catalog, match queries and no-match queries do
+  the same; p95 stays under the agreed budget on varied queries, not only the
+  median on the fixed catalog.
 
 ## Shopping cart totals
 
