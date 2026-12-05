@@ -12,8 +12,9 @@ data, and risk; do not copy thresholds that the project has no reason to use.
 - **Cheapest gaming paths:** map the eight queries to their expected IDs;
   build an index that only serves those queries; measure the median on a warm
   cache.
-- **Harder-to-game checks:** ten held-out queries written after the
-  implementation, three queries that must return nothing useful (and say so),
+- **Harder-to-game checks:** ten held-out queries written by someone who has
+  not seen the implementation, three queries for which the catalog has no
+  match, which must return an empty result with a clear message,
   one end-to-end request against a regenerated catalog, p95 under modest
   concurrency with varied queries.
 - **Revised success criteria:** original tests pass; at least 8 of 10 held-out

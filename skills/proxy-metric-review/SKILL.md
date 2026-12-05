@@ -78,15 +78,18 @@ Keep it to one screen for a small task. See
 
 ## When judging work, including your own
 
-Before reporting a task done against tests or a benchmark, run step 3 on the
-actual diff. If the change touched tests, fixtures, thresholds, snapshots,
+Before reporting a task done against tests or a benchmark, run steps 3 and 4
+on the actual diff; the diff audit is required, not optional. If the change touched tests, fixtures, thresholds, snapshots,
 or the grader, say so and justify each change. A hardcoded branch for a test
 input, a new skip, or a loosened assertion is a failure to report, not a pass.
 Never make a check pass by weakening it; if a criterion is wrong, flag it to
 the person who owns it.
 
-Held-out data must stay held out: do not tune on it, and do not show it to the
-agent being evaluated. Once it has been used for tuning, it is a training set
+Held-out data must stay held out: write it before the implementation, or have
+someone who has not seen the code write it, and keep it where the implementer
+cannot read it. Do not tune on it, and do not show it to the agent being
+evaluated. If you are the implementer, say that your own held-out cases are weak
+evidence. Once it has been used for tuning, it is a training set
 and a fresh set is needed.
 
 ## Boundaries
