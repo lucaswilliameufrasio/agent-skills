@@ -1,9 +1,9 @@
 ---
 name: reference-driven-design
 description: >-
-  Extract useful design patterns from screenshots, shipped products, or
-  component references. Use when evaluating references or adapting them to a
-  new or rejected UI direction; compare against the user's task and context.
+  Find, evaluate, and adapt visual precedents for a new or rejected UI direction.
+  Use when the user supplies screenshots, products or components, or when a
+  landing page or interface needs relevant examples and none are supplied.
 ---
 
 # Reference-driven design
@@ -45,7 +45,8 @@ system does not cover, such as mobile structure. Report where you looked.
   extend it (a new component, a new screen type). If a reference contradicts it,
   ask whether the system should change; never mix both silently.
 - **Nothing exists, or the owner rejected the current look:** continue. The
-  outcome of this skill becomes the project's design system.
+  outcome can become the project's design system. Scope the record to the
+  page when the request is for an isolated public landing page.
 
 ## 2. Get references before choosing anything
 
@@ -57,11 +58,20 @@ from project decisions. Useful places to look:
 
 | Source | Good for | Caveat |
 | --- | --- | --- |
-| Mobbin | real shipped app flows, web and mobile | best signal for usability; screens are production work |
+| Mobbin, Page Flows | real shipped app flows, web and mobile | captures show what shipped; they do not prove users succeeded |
+| Land-book, Supahero, CTA Gallery | public sites, opening sections, page sequence, and calls to action | galleries do not establish conversion or whether the example works on mobile |
 | CollectUI, Unsection | a specific component or landing section by category | compare several before picking one |
 | Dribbble | visual direction, mood, color, type | many shots are concepts never shipped; check they survive real content |
 | 21st.dev and other component libraries | implementation of a single component | check license, dependencies, and accessibility before adopting |
 | Products the user already likes | overall feel | take patterns, not their identity |
+
+**When there are no usable visual references:** name the decisions the brief
+leaves open, then shortlist examples for those decisions. For a landing page
+these might be how the offer reads in the first viewport and how to show
+credible proof. Inspect a concrete page, section, or recording. Try two or three
+candidates for a consequential choice that is still open; stop when there is
+enough evidence to decide. If a source is unavailable, try a comparable example
+or mark the decision as a proposal.
 
 Accept anything concrete: screenshots, URLs, a Figma frame, an existing screen
 of the user's own product. Prefer shipped comparables for workflow, density,
@@ -82,11 +92,20 @@ without supplying a monitoring dashboard. Distinguish visible judgments from
 claims that need interaction, responsive, or accessibility evidence. A single
 strong reference is enough when its role is narrow.
 
+For a bounded job, keep a small map: **decision → direct link or capture →
+trait to transfer → trait to leave out → how to check the result**. For example,
+use a product demo as proof of the offer, leave out the source's carousel, and
+check whether the demo's purpose and next action are clear at phone width.
+Use one shared type scale, spacing rhythm, action treatment, and voice. A
+section reference can settle a local choice without bringing in its own visual
+system.
+
 ## 3. Extract measurable traits
 
-Look at each reference at full resolution and write observations as values, not
-adjectives. "Clean and modern" is not an observation; "body 14px/20px, 1px
-#E4E4E7 dividers instead of card shadows, 8px base spacing" is. Use the
+Look at each reference at full resolution, focusing on the traits in its role.
+Write observations as values, not adjectives. "Clean and modern" is not an
+observation; "body 14px/20px, 1px #E4E4E7 dividers instead of card shadows,
+8px base spacing" is. Use the
 [extraction sheet](references/extraction-sheet.md) and cover:
 
 - **Layout:** grid, columns, max content width, alignment, how sections are
@@ -151,11 +170,18 @@ approved direction for bounded changes without reopening the decision.
 
 ## 4. Record it as the project's design system
 
+For one isolated public landing page, use the compact record in
+[designing a landing page](../design-system-definition/references/landing-page.md).
+If the guide is unavailable locally, load `design-system-definition` by name.
+If the companion is unavailable, keep the reference map with the offer, proof,
+primary action, shared visual choices, and desktop/mobile preview. Use the
+full record below when defining a system other screens will inherit.
+
 Write the result where the repository keeps design or documentation (if nothing
 exists, propose `docs/design-system.md`) using the
 [design system record](references/design-system-record.md):
 
-- a reference board: each reference with link or file, role, and date;
+- a reference board: each reference with a source label, role, and date;
 - tokens with values and the reference (or identity) each came from;
 - component rules and states, and each screen's state matrix;
 - testable signature and identity moves with the screens or states they apply
@@ -169,9 +195,10 @@ platform theme) so components cannot drift from the record. Point the agent
 instructions file (for example `AGENTS.md`) to the record as the source of
 truth for interface work, so later sessions follow the same patterns.
 
-Store third-party screenshots only where the user approves; prefer links in
-public repositories. The user's own screenshots and assets can live with the
-project.
+Keep links and screenshots available during review. In repository files, use
+source labels and extracted decisions for user-supplied references. Include
+their original post, URL, or screenshot only when the user asks to preserve
+or cite it.
 
 ## 5. Build against the record
 
