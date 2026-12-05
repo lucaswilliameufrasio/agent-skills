@@ -66,6 +66,7 @@ Each row also has the command to install just that skill globally.
 | [`vps-deploy-executor`](skills/vps-deploy-executor/SKILL.md) | Safely execute an approved VPS deployment after inspecting shared-host services and protecting unrelated applications. | `npx skills add lucaswilliameufrasio/agent-skills --skill vps-deploy-executor --global` |
 | [`backpressure-and-admission-control`](skills/backpressure-and-admission-control/SKILL.md) | Bound accepted work and protect services with explicit overload, rate, concurrency, and fairness policies. | `npx skills add lucaswilliameufrasio/agent-skills --skill backpressure-and-admission-control --global` |
 | [`resilient-async-workflows`](skills/resilient-async-workflows/SKILL.md) | Make asynchronous work recoverable with deadlines, bounded retries, idempotency, and durable acceptance. | `npx skills add lucaswilliameufrasio/agent-skills --skill resilient-async-workflows --global` |
+| [`concurrency-contracts`](skills/concurrency-contracts/SKILL.md) | Choose caller-visible safety, ordering, and progress guarantees and test relevant interleavings. | `npx skills add lucaswilliameufrasio/agent-skills --skill concurrency-contracts --global` |
 | [`graceful-shutdown-drain`](skills/graceful-shutdown-drain/SKILL.md) | Stop intake and safely drain in-flight work during shutdown within an explicit deadline. | `npx skills add lucaswilliameufrasio/agent-skills --skill graceful-shutdown-drain --global` |
 | [`performance-optimization`](skills/performance-optimization/SKILL.md) | Find and remove measured bottlenecks, then verify gains and guardrails under comparable conditions. | `npx skills add lucaswilliameufrasio/agent-skills --skill performance-optimization --global` |
 | [`performance-benchmarking-and-load-testing`](skills/performance-benchmarking-and-load-testing/SKILL.md) | Build repeatable benchmarks and load tests for performance, saturation, and capacity. | `npx skills add lucaswilliameufrasio/agent-skills --skill performance-benchmarking-and-load-testing --global` |
@@ -192,6 +193,8 @@ for the selection rationale, scenarios, and verification limits.
 
 `task-completion` owns the portable execution and handoff workflow;
 `testing-standard` is the canonical testing policy in this collection.
+`concurrency-contracts` defines the guarantees a concurrent operation should
+provide; `testing-standard` covers the test setup, negative controls, and gates.
 When persistent context is authorized, `context-checkpoint` owns saving and
 recovering the working plan at material boundaries where the user's selected
 store supports active-task records. It verifies writes and does not treat memory
