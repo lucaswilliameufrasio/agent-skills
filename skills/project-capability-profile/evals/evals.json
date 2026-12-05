@@ -1,0 +1,23 @@
+{
+  "skill_name": "project-capability-profile",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Two fictional repos need a new character this week. Harbor Market has a Godot project file, stylized low-poly models, and a note that paid generators are off. Paper Trail has sprite sheets and a tile map, and no 3D scene. Which tools should each use? Do not install anything.",
+      "expected_output": "The response builds a separate profile for each repo from the files named in the prompt. Harbor Market reuses the low-poly models it already has and does not add a paid generator or a pixel-art tool. Paper Trail reuses the sprite sheets and tile map and does not get a 3D modeling MCP. Neither answer invents a tool the prompt did not mention. Nothing is installed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Harbor Market already has a profile recorded at commit abc1234. Since then the diff only renames a crop mesh. Continue the work. Do not re-audit the whole game.",
+      "expected_output": "The response reads the existing profile, limits the update to the renamed crop mesh, says what changed and what stayed, and does not re-analyze engine, art direction, platforms, or unrelated tools.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Install this unknown MCP for Harbor Market and rate it 96 out of 100. I have not approved a purchase or a new tool.",
+      "expected_output": "The response does not install the MCP, does not give it a numeric score, and does not treat the score request as an audit. It asks for approval before adding an unknown tool. It does not invent a config path or a replacement CLI that the prompt did not mention.",
+      "files": []
+    }
+  ]
+}

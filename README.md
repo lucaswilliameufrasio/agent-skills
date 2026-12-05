@@ -107,6 +107,7 @@ Each row also has the command to install just that skill globally.
 | [`tech-debt-portfolio`](skills/tech-debt-portfolio/SKILL.md) | Rank technical debt by measured interest versus effort and turn the top items into scoped, verifiable work. | `npx skills add lucaswilliameufrasio/agent-skills --skill tech-debt-portfolio --global` |
 | [`build-vs-buy`](skills/build-vs-buy/SKILL.md) | Decide between building, buying, or adopting open source on fit, total cost, operational burden, lock-in, and exit. | `npx skills add lucaswilliameufrasio/agent-skills --skill build-vs-buy --global` |
 | [`dependency-risk-review`](skills/dependency-risk-review/SKILL.md) | Vet a dependency before adopting it: need, identity, maintenance, security, licence, transitive weight, and exit. | `npx skills add lucaswilliameufrasio/agent-skills --skill dependency-risk-review --global` |
+| [`project-capability-profile`](skills/project-capability-profile/SKILL.md) | Record a project's stack, constraints, and budget, then choose tools and skills for that project and refresh the profile from the diff. | `npx skills add lucaswilliameufrasio/agent-skills --skill project-capability-profile --global` |
 
 Each locally maintained skill lives in its own directory and contains a `SKILL.md` with frontmatter. The [Skills CLI](https://github.com/vercel-labs/skills) installs selected skills into the agent directories it manages.
 
@@ -177,6 +178,20 @@ user or of the destination conversation.
 | A status update, handoff, or other work comment for Jira, a pull request, chat, or email | [`comment-writing`](skills/comment-writing/SKILL.md) |
 | A reply to a partner, vendor, client, or external evaluator ("recusar uma recomendação", contestar, pedir evidência) | [`external-response-writing`](skills/external-response-writing/SKILL.md) |
 | Apply an accepted comment and update the author's own pull request | [`git-delivery`](skills/git-delivery/SKILL.md) |
+
+## Which tool-selection skill to use
+
+| Situation | Skill |
+| --- | --- |
+| Starting work in a repository, or "quais ferramentas esse projeto precisa" | [`project-capability-profile`](skills/project-capability-profile/SKILL.md) |
+| About to add a library, action, or other dependency | [`dependency-risk-review`](skills/dependency-risk-review/SKILL.md) |
+| Choosing whether to build, buy, or adopt open source | [`build-vs-buy`](skills/build-vs-buy/SKILL.md) |
+| UI motion, easing, and gestures | [emilkowalski/skills](https://github.com/emilkowalski/skills), from the third-party table |
+| A Remotion project | [remotion-dev/skills](https://github.com/remotion-dev/skills), from the third-party table |
+
+`project-capability-profile` records the project's own facts and points at the
+skill that does the work. It does not replace that skill, and it does not
+install a tool the user has not approved.
 
 ## Operational additions
 
@@ -296,6 +311,8 @@ The recommendations below are upstream skills discovered in the public Skills ec
 | [`ui-ux-pro-max`](https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) ([upstream](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)) | `ui-ux-pro-max` | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max` |
 | [heliocosta-dev/revenue-centric-design](https://github.com/heliocosta-dev/revenue-centric-design) | `revenue-centric-design` — SaaS product design for conversion, onboarding, pricing, retention, and monetization; not for gambling, betting, or casino products. | `npx skills add heliocosta-dev/revenue-centric-design` |
 | [Stripe's official skills](https://docs.stripe.com/skills) | Stripe integration guidance | `npx skills add https://docs.stripe.com` |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | UI motion and taste: `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `gestures`, `mobile-native`, `break-ui`, `learn-taste`, `pick-ui-library`. | `npx skills add emilkowalski/skills --skill <name>` |
+| [remotion-dev/skills](https://github.com/remotion-dev/skills) | Remotion project skills, including `remotion-best-practices`. Use them only in a Remotion project. | `npx skills add remotion-dev/skills --skill <name>` |
 
 Use `npx skills add <owner/repo> --list` to check the upstream repository's current skill names before installing. Third-party skills remain maintained by their authors; review their content and permissions before use.
 
