@@ -9,7 +9,7 @@ description: >-
 # WhatsApp template categorization
 
 Consult Meta's [template categorization guidelines](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization#template-category-guidelines)
-and the [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy).
+and the [WhatsApp Business Messaging Policy](https://whatsappbusiness.com/policy/).
 Classify by the trigger, the recipient's context, and the full message the
 recipient will see. Keep the recommended category separate from Meta's current
 category and approval status.
@@ -26,7 +26,7 @@ missing evidence rather than assuming the submission sample matches production.
 | --- | --- | --- |
 | `UTILITY` | Non-promotional and specific to or requested by the recipient, or essential under Meta's criteria. | A reminder for an actual appointment, with its date and time and a way to reschedule. |
 | `MARKETING` | Promotion, sales, relationship-building, mixed utility and promotional content, or unclear content. | A standalone birthday greeting, even without a coupon; an order update that includes a discount for the next purchase. |
-| `AUTHENTICATION` | A one-time passcode for identity verification. Use Meta's prescribed authentication template format. | A code requested during sign-in. |
+| `AUTHENTICATION` | A one-time passcode for identity verification, in Meta's prescribed format: no URL, media or emoji, parameters up to 15 characters, and an OTP button (copy-code or one-tap). | A code requested during sign-in. |
 
 When the business has two different purposes, draft separate templates and
 give each its own trigger. Keep a transactional reminder focused on the
@@ -44,11 +44,14 @@ opt-out state before sending.
    data. Verify that each trigger, variable binding, locale, and button
    preserves the purpose shown in the submission. Test missing or invalid
    values and confirm they prevent dispatch of an incorrect message.
-3. If a sender reuses an approved template for a different purpose, flag that
+3. For authentication, confirm there is no URL, media or emoji, every parameter
+   has at most 15 characters, and the OTP button is present. If any check
+   fails, rewrite the template instead of submitting it as authentication.
+4. If a sender reuses an approved template for a different purpose, flag that
    mapping as ineligible for dispatch. Separate the triggers and template IDs,
    add a check at send time, and exercise both the accepted and rejected
    mappings locally. Use synthetic data without sending live messages.
-4. Before a real rollout, verify the exact template and language are approved
+5. Before a real rollout, verify the exact template and language are approved
    for the intended category and check current opt-in requirements and opt-outs.
    If Meta reclassifies it, verify the latest category and review routing and
    cost against it before resuming the affected flow. If the classification
