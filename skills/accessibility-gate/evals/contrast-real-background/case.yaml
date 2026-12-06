@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: contrast-real-background
+expected_outcome: |
+  Measure each failing pair against the background actually rendered, darken
+  the shared token until body text reaches at least 4.5:1, re-scan every
+  affected journey at mobile and desktop widths, and add an automated check
+  instead of disabling the rule.

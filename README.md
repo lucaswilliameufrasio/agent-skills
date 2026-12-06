@@ -22,6 +22,7 @@ Each row also has the command to install just that skill globally.
 
 | Skill | Description | Install individually |
 | --- | --- | --- |
+| [`accessibility-gate`](skills/accessibility-gate/SKILL.md) | Audit and gate accessibility across web, mobile and desktop journeys, with automated scans, manual checks and evidence. | `npx skills add lucaswilliameufrasio/agent-skills --skill accessibility-gate --global` |
 | [`agent-work-estimation`](skills/agent-work-estimation/SKILL.md) | Estimate coding-agent work in rounds and calibrate against comparable completed tasks. | `npx skills add lucaswilliameufrasio/agent-skills --skill agent-work-estimation --global` |
 | [`context-checkpoint`](skills/context-checkpoint/SKILL.md) | Persist scoped plans in a user-approved active-task store; recover available context from providers such as ai-memory without treating durable wiki pages as transient checkpoints. | `npx skills add lucaswilliameufrasio/agent-skills --skill context-checkpoint --global` |
 | [`task-completion`](skills/task-completion/SKILL.md) | Carry authorized work through execution, verification, and an honest complete/partial/blocked handoff with concrete next actions. | `npx skills add lucaswilliameufrasio/agent-skills --skill task-completion --global` |

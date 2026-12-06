@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: template-coverage-gap
+expected_outcome: |
+  Recognize that script-only linting does not cover templates, move the
+  verification to rendered journeys and compiler warnings, define blocking
+  severities, and state what remains unverified instead of claiming full
+  coverage.
