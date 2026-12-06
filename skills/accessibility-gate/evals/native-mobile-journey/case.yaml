@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: native-mobile-journey
+expected_outcome: |
+  Verify Android with TalkBack and iOS with VoiceOver, require accessible names
+  and 48dp/44pt targets, treat the custom canvas as a coverage gap with an
+  alternative path, and collect device-specific evidence instead of inventing
+  results.
