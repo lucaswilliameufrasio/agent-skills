@@ -46,7 +46,10 @@ Use the repository's or team's template if one exists.
 - Lead with the decision needed; readers may stop after the summary.
 - Separate facts (with sources), estimates (labelled), and opinions.
 - Mark one-way doors explicitly; they deserve the most detail.
-- Prefer diagrams or tables where they replace paragraphs.
+- Prefer diagrams or tables where they replace paragraphs. When a diagram
+  carries part of the decision, follow the diagram rules in
+  `system-module-architecture`: one question per diagram, edges traced to the
+  design, and a legibility check at the narrowest viewport.
 - Keep it as short as the decision allows.
 
 Before sharing, review it as a critic would (`technical-design-review`) and fix
