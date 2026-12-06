@@ -41,6 +41,10 @@ choice is unresolved, show the alternatives and ask the user before locking the
 architecture. Do not block routine implementation on questions whose answer is
 already documented or can safely follow established conventions.
 
+When the plan needs a picture, follow [diagram rules](references/diagrams.md):
+one question per diagram, every edge traced to code or contracts, a measured
+narrow-viewport check, and a blind read by someone without the source.
+
 ## Design journeys before screens
 
 For each important user or system journey, identify:
