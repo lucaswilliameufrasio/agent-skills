@@ -1,0 +1,78 @@
+# Fila — design de interfaces e comunicação visual
+
+**Status:** triagem concluída a partir das documentações públicas; pilotos
+pendentes. Cada item abaixo é uma hipótese de melhoria, sem dependência nova
+para as skills existentes.
+
+## Prioridade 1 — testar em trabalho real
+
+### Polimento de interface e microinterações
+
+- **Onde entra:** `interface-redesign` para a revisão e sua evidência;
+  `user-experience-design` para movimento que comunica mudança de estado.
+- **Ideias:** Jakub’s Skills oferece técnicas de tipografia, alinhamento óptico
+  e movimento. Hallmark separa falhas objetivas de padrões visuais repetitivos
+  que podem ser aceitáveis no contexto. Taste Skill e UI/UX Pro Max servem
+  como comparadores de decisões visuais; o acervo deste último já está
+  disponível como skill no ambiente.
+- **Piloto:** revisar um fluxo existente com erro, carregamento e confirmação.
+  Comparar antes e depois com o mesmo conteúdo, em desktop e mobile. Confirmar
+  os estados com o teclado e com movimento reduzido; medir quanto trabalho a
+  revisão exigiu e quantos apontamentos foram úteis. Uma preferência de estilo
+  precisa de justificativa no brief; falhas reproduzíveis como foco invisível
+  ou ação encoberta precisam de correção.
+
+### Diagramas que respondem a perguntas de arquitetura
+
+- **Onde entra:** `system-module-architecture` para limites e responsabilidades;
+  `rfc-writing` para comunicar a decisão.
+- **Ideias:** Archify para explorar dependências e fluxos de um repositório;
+  Diagram Design para entregar HTML/SVG autônomo. Tratar mapa exploratório
+  e diagrama estático como entregáveis com necessidades diferentes.
+- **Piloto:** representar uma jornada real com fronteiras, mudanças de estado
+  e um caminho de falha. Comparar uma versão versionável simples (por exemplo,
+  Mermaid ou SVG) com uma navegável. Conferir as relações no código ou nos
+  contratos, pedir a um leitor que identifique quem grava o estado e como o
+  erro volta, e medir o esforço para atualizar o diagrama após uma mudança.
+  Verificar os formatos prometidos ao destinatário, incluindo abertura offline
+  se for parte da entrega.
+
+## Prioridade 2 — comparar quando houver um brief adequado
+
+### Protótipo gerado sob um sistema de design existente
+
+- **Onde entra:** referência opcional em `design-system-definition` e
+  `reference-driven-design`.
+- **Ideias:** Stitch para explorar alternativas e levar regras de design ao
+  protótipo; do Website Cloner, reaproveitar a inspeção de referências em
+  múltiplos tamanhos e estados. Usar páginas próprias ou autorizadas para
+  reconstrução; de outras referências, extrair padrões sem copiar identidade.
+- **Piloto:** partir do mesmo brief, tokens e conteúdo em uma implementação
+  direta e em um protótipo via Stitch. Medir tempo até uma tela utilizável,
+  incluindo correções no código exportado. Comparar fidelidade aos componentes
+  do projeto, hierarquia, teclado, erro e viewport estreito. Avaliar o protótipo
+  como insumo de design; qualquer adoção depende do ganho no fluxo completo.
+
+### Apresentações web portáteis
+
+- **Onde entra:** candidata a referência própria, caso apresentações HTML sejam
+  um pedido recorrente com requisitos específicos de distribuição.
+- **Ideia:** Frontend Slides propõe apresentações que abrem direto do disco e
+  prévias de direções visuais antes de montar o conteúdo completo.
+- **Piloto:** usar um deck real com texto denso, gráfico e imagem. Comparar o
+  HTML com o formato que o destinatário já usa. Verificar abertura offline
+  por `file:`, setas e foco, legibilidade em tela pequena, movimento reduzido,
+  ordem e cortes na impressão; medir o esforço para distribuir e editar.
+
+### Narrativa 3D guiada pelo scroll
+
+- **Onde entra:** referência opcional de landing pages em
+  `design-system-definition`, para briefs que peçam navegação visual pelo
+  espaço ou uma sequência espacial difícil de explicar.
+- **Ideia:** Scroll World usa a rolagem para posicionar uma câmera contínua.
+- **Piloto:** uma única seção, com a mesma informação e chamada para ação numa
+  versão estática e na animada. Validar que a pessoa entende a sequência e
+  encontra a ação; testar touch, teclado e movimento reduzido, conteúdo
+  disponível sem WebGL e desempenho num dispositivo móvel representativo.
+  Só estender à página inteira se o movimento ajudar a entender o conteúdo
+  dentro do orçamento do projeto.
