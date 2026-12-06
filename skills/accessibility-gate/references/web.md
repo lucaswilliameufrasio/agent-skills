@@ -45,6 +45,7 @@ background from the failing node and compute the ratio. The bundled
 or lighter shade that reaches the target:
 
 ```sh
+# run from this skill's directory; the script ships with the skill, not with the project
 node scripts/contrast.mjs '#607a72' '#f6f7f2'
 ```
 
