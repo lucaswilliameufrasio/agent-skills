@@ -8,6 +8,10 @@ description: >-
 
 # Dependency freshness
 
+For an explicit partial or full stack upgrade, start with `stack-upgrade` to
+inventory the scope, evaluate major lines and supply-chain constraints, and
+verify the effective release. Use this skill for individual version selection.
+
 Agents tend to write the versions they remember from training data, or use
 whatever version is installed globally on the machine, which may be years old.
 Both silently start new work on stale, sometimes unsupported or vulnerable
