@@ -138,6 +138,9 @@ the change was authorized and is documented) or the redesign broke behavior
 - Review each screen against the design document's directives and checklist,
   the usability heuristics, and the hierarchy and craft gates in
   [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md).
+Use [review vocabulary](references/review-vocabulary.md) to name what the
+evidence shows and to give each finding a test, without turning the review into
+a style checklist.
   On a wide canvas, also apply the reading measure in that file.
   A capture that fails a gate, or that measure when the canvas is wide, is not
   done, even when the design document already names those principles. Fix and
