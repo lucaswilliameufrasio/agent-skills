@@ -26,8 +26,14 @@ para as skills existentes.
 
 - **Onde entra:** `design-system-definition` para nomear tipografia, superfície,
   componentes e estados; `interface-redesign` para a revisão;
-  `accessibility-gate` para os termos de acessibilidade. Termos de jogo, como
-  hitstop e coyote time, ficam nas skills de jogo.
+  `accessibility-gate` para os termos de acessibilidade. O rótulo de origem não
+  decide o destino: coyote time vira janela de graça temporal (a ação ainda é
+  aceita por alguns milissegundos depois que a oportunidade normal terminou,
+  como um botão que muda de estado), com teste que aceita dentro da janela e
+  rejeita depois; hitstop vira micro-pausa de confirmação; impact frame vira
+  flash ou pausa de um frame; perceived latency vira feedback antes do
+  resultado. Termos de jogo que descrevem mecânica
+  continuam nas skills de jogo; os que descrevem interação entram na revisão.
 - **Hipótese:** um vocabulário curto e acionável torna a revisão específica
   (“medida de 78 caracteres”, “numerais tabulares no preço”) em vez de “está
   genérico”. Uma lista longa não ajuda por si: cada termo precisa de um teste
@@ -36,9 +42,10 @@ para as skills existentes.
   mesmo viewport e conteúdo. Contar achados acionáveis, falsos positivos e
   tempo; exigir que cada achado aponte um teste (medir, comparar, capturar).
   Priorizar termos por alavancagem: o agente não os usa sem serem nomeados, a
-  falta custa caro e ninguém os pediria espontaneamente. Descartar termos que
-  só renomeiam o que as skills já cobrem ou que viram regra enganosa, como
-  tratar “Miller’s law” como um número fixo de itens.
+  falta custa caro e ninguém os pediria espontaneamente. Para termos de outra
+  área, escrever o análogo na interface e o teste correspondente antes de
+  descartar. Descartar termos que só renomeiam o que as skills já cobrem ou que
+  viram regra enganosa, como tratar “Miller’s law” como um número fixo de itens.
 - **Saída:** se houver ganho, uma referência curta em `design-system-definition`
   com os termos, o teste de cada um e o que eles substituem; não uma lista de
   centenas de itens.
