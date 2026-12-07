@@ -22,6 +22,27 @@ para as skills existentes.
   precisa de justificativa no brief; falhas reproduzíveis como foco invisível
   ou ação encoberta precisam de correção.
 
+### Vocabulário de interface para revisão e prompt
+
+- **Onde entra:** `design-system-definition` para nomear tipografia, superfície,
+  componentes e estados; `interface-redesign` para a revisão;
+  `accessibility-gate` para os termos de acessibilidade. Termos de jogo, como
+  hitstop e coyote time, ficam nas skills de jogo.
+- **Hipótese:** um vocabulário curto e acionável torna a revisão específica
+  (“medida de 78 caracteres”, “numerais tabulares no preço”) em vez de “está
+  genérico”. Uma lista longa não ajuda por si: cada termo precisa de um teste
+  observável e de uma decisão que ele muda.
+- **Piloto:** revisar a mesma tela duas vezes, com e sem o vocabulário, no
+  mesmo viewport e conteúdo. Contar achados acionáveis, falsos positivos e
+  tempo; exigir que cada achado aponte um teste (medir, comparar, capturar).
+  Priorizar termos por alavancagem: o agente não os usa sem serem nomeados, a
+  falta custa caro e ninguém os pediria espontaneamente. Descartar termos que
+  só renomeiam o que as skills já cobrem ou que viram regra enganosa, como
+  tratar “Miller’s law” como um número fixo de itens.
+- **Saída:** se houver ganho, uma referência curta em `design-system-definition`
+  com os termos, o teste de cada um e o que eles substituem; não uma lista de
+  centenas de itens.
+
 ### Diagramas que respondem a perguntas de arquitetura
 
 - **Onde entra:** `system-module-architecture` para limites e responsabilidades;
