@@ -157,7 +157,6 @@ See their [definition](skills/design-system-definition/evals/README.md) and
 | A logo, wordmark, app icon, or favicon | `logo-construction` | Asks what it is for and where it will be seen, then checks the construction |
 | Native desktop app (egui, GPUI, Slint), often over SSH | `desktop-visual-qa` | Pairs with any of the above for evidence |
 | Review existing web UI against accessibility and interface guidelines | `web-design-guidelines` (third party) | Fix findings within the project's design system |
-| Quick one-off frontend with no project system to respect | `frontend-design` (third party) | Prefer `reference-driven-design` once the project needs a consistent look |
 
 An approved project design system always wins over a skill's defaults. Only
 one skill should own the visual direction at a time: references or a design
@@ -294,7 +293,6 @@ The recommendations below are upstream skills discovered in the public Skills ec
 
 | Upstream | Recommended skills | Install |
 | --- | --- | --- |
-| [anthropics/skills](https://github.com/anthropics/skills) | `frontend-design` | `npx skills add anthropics/skills --skill frontend-design` |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `security-audit` — source-first security reviews with coverage tracking, independent finding verification, and evidence-based reporting. | `npx skills add cloudflare/security-audit-skill --skill security-audit` |
 | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | `threejs-gameplay-systems` | `npx skills add https://github.com/majidmanzarpour/threejs-game-skills --skill threejs-gameplay-systems` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `code-review`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `tdd` | `npx skills add mattpocock/skills --skill <name>` |
