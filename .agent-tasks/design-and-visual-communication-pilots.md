@@ -27,10 +27,12 @@ para as skills existentes.
 - **Onde entra:** `design-system-definition` para nomear tipografia, superfície,
   componentes e estados; `interface-redesign` para a revisão;
   `accessibility-gate` para os termos de acessibilidade. O rótulo de origem não
-  decide o destino: coyote time vira tolerância de entrada (clique um pouco
-  fora do alvo, janela de graça para desfazer), hitstop vira micro-pausa de
-  confirmação, impact frame vira flash ou pausa de um frame, perceived latency
-  vira feedback antes do resultado. Termos de jogo que descrevem mecânica
+  decide o destino: coyote time vira janela de graça temporal (a ação ainda é
+  aceita por alguns milissegundos depois que a oportunidade normal terminou,
+  como um botão que muda de estado), com teste que aceita dentro da janela e
+  rejeita depois; hitstop vira micro-pausa de confirmação; impact frame vira
+  flash ou pausa de um frame; perceived latency vira feedback antes do
+  resultado. Termos de jogo que descrevem mecânica
   continuam nas skills de jogo; os que descrevem interação entram na revisão.
 - **Hipótese:** um vocabulário curto e acionável torna a revisão específica
   (“medida de 78 caracteres”, “numerais tabulares no preço”) em vez de “está
