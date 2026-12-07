@@ -13,7 +13,7 @@ point to them instead.
 | Term | What to look at | Test |
 | --- | --- | --- |
 | Optical alignment | A round icon, glyph or uppercase label beside text can look off even when boxes are centered. | Compare the rendered edges at 1×, not the bounding boxes; capture before and after. |
-| Measure | Body text wider than about 75 characters tires the reader. | Count characters per line at the widest viewport; fail above ~75 for prose. |
+| Measure | Prose much wider than the project's reading measure tires the reader. | Compare characters per line at the widest viewport against that measure; treat a large deviation as a prompt to check, not an automatic failure. |
 | Tabular numerals | Counters, prices and timers change width and jitter. | Toggle values (0 → 1111) and check column alignment; `font-variant-numeric: tabular-nums`. |
 | Spacing rhythm | Arbitrary gaps break grouping. | Compare computed gaps against the project scale (for example 4/8 px); list off-scale values. |
 | Concentric radii | Nested corners look wrong when the inner radius ignores the padding. | Inner radius ≈ outer − padding; measure both. |
@@ -22,7 +22,7 @@ point to them instead.
 | Contrast | Low-contrast metadata or placeholder text is common. | Compute the ratio against the actual surface: ≥4.5:1 text, ≥3:1 large text and essential cues. |
 | Screen states | Empty, loading, error, success and overflow are often missing or share the wrong styling. | Reach each state; check it has its own copy, next step and semantics. |
 | Visible label | Placeholder-only fields lose their identity once filled. | Type into the field and confirm a persistent label remains; an accessible name alone does not help sighted users. |
-| Status semantics | A failure announced as a polite status can be missed. | Inspect `role`/`aria-live`; failures that need action should be assertive and visually marked. |
+| Status semantics | A polite status can be missed when the failure is urgent. | Inspect `role`/`aria-live`; reserve assertive announcements for urgent messages that justify interrupting, and associate field validation with the field. |
 | Destructive separation | Delete next to a frequent action, with the same shape, invites misclicks. | Measure the gap and compare styling; check whether a confirmation or undo actually exists. |
 | Truncation and overflow | Long names break rows or hide the action. | Fill with long and empty content; check wrapping, clamping and the action's visibility. |
 | Information scent | A label that names a control the screen does not have sends the reader searching. | Check every referenced control exists in that state, or give the action in the copy. |
@@ -34,7 +34,7 @@ analogue and test the behaviour it names:
 
 | Game term | Interface analogue | Test |
 | --- | --- | --- |
-| Coyote time | Temporal grace window after the normal opportunity ends (for example a control that changes state). | The action is accepted inside the window and rejected after it. |
+| Coyote time | Temporal grace window after the normal opportunity ends (for example a control that changes state). | When the design defines a window, verify the action is accepted inside it; do not require rejection afterwards as a rule. |
 | Hitstop | Brief pause that makes a confirmation land. | The response is perceivable without blocking the next action. |
 | Impact frame | One-frame flash or pause on a committed action. | Confirmation is noticeable at gameplay speed and respects reduced motion. |
 | Perceived latency | Feedback before the real result. | First visible signal within the agreed budget, completion indicated separately. |
