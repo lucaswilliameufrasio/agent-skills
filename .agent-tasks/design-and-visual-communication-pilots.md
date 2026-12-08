@@ -110,8 +110,9 @@ para as skills existentes.
 
 ### Apresentações web portáteis
 
-- **Onde entra:** candidata a referência própria, caso apresentações HTML sejam
-  um pedido recorrente com requisitos específicos de distribuição.
+- **Onde entra:** skill própria, [`html-deck`](../skills/html-deck/SKILL.md),
+  entregue nesta rodada: o piloto mostrou requisitos de distribuição que
+  nenhuma skill de tela cobria.
 - **Ideia:** Frontend Slides propõe apresentações que abrem direto do disco e
   prévias de direções visuais antes de montar o conteúdo completo.
 - **Piloto:** usar um deck real com texto denso, gráfico e imagem. Comparar o
@@ -139,6 +140,29 @@ para as skills existentes.
     imagem relativa e que a impressão precisa ser testada explicitamente. O
     corpo do slide denso mediu 14 px a 375 px de largura; se isso basta para
     leitura é hipótese a validar com pessoas, não resultado desta medição.
+
+- **Segunda passada com as barras de jogos e sistemas (08/12/2026):** o deck foi
+  refeito com as mesmas exigências da revisão de telas
+  (`design-system-definition`) e de HUD/art direction dos jogos.
+  - **Contraste medido nas cores renderizadas:** texto 17,17:1, apoio 7,04:1,
+    acento 8,61:1, rodapé de navegação 14,59:1, botão de navegação 10,61:1.
+    Todos acima de 4,5:1 e os de leitura acima de 7:1.
+  - **Medida de leitura:** 73 caracteres por linha no texto corrido, dentro de
+    45–75; o slide denso também ficou em 73, em duas colunas.
+  - **320 px e 200% de texto:** sem rolagem horizontal e sem elemento cortado
+    nos dois casos; o slide mais carregado mediu 671 px de altura a 320 px.
+  - **Escala de tipos reduzida a três passos** e paleta por papel; nenhum
+    valor solto fora dos tokens.
+  - **Impressão:** 7 páginas para 7 slides, navegação oculta, texto extraível.
+  - **Imagens com procedência:** a figura do atlas ganhou fonte, licença e
+    modificação no próprio slide; o gráfico diz que os valores são medidos no
+    próprio piloto. Antes disso a imagem não tinha crédito.
+  - **QR:** um código para `file:///…` decodifica corretamente e continua
+    inútil, porque o caminho só existe nesta máquina; um código para URL
+    pública é 21 módulos e cabe em ~20 mm. Fica condicionado a existir URL
+    estável, com o endereço em texto ao lado.
+  - Continua sem teste de leitura humana, sem projetor real e sem comparação
+    com o formato do destinatário.
 
 ### Narrativa 3D guiada pelo scroll
 
