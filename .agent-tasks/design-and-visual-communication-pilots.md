@@ -164,6 +164,24 @@ para as skills existentes.
   - Continua sem teste de leitura humana, sem projetor real e sem comparação
     com o formato do destinatário.
 
+- **Terceira aplicação: quatro pitches com marca real (08/12/2026).** TixNow,
+  TixLnk, Gaffer FC e HitOrbit, cada um com os tokens do próprio repositório.
+  - TixNow, do presskit: gradiente `#b24dff → #ff3ca4` na régua, símbolo
+    oficial a 56 px com crédito do caminho. **Como texto, o gradiente fica em
+    3,75:1 e 3,15:1** — abaixo de AA —, então o tipo usa `#6f1fa8`, variante
+    escura do mesmo matiz, em 8,32:1.
+  - TixLnk, do `design-system.css` do console: `#1456cf` (6,44:1 no branco),
+    tinta `#172b3a` (14,55:1), apoio `#536878` (5,8:1).
+  - Gaffer FC, da paleta usada no plano do projeto: emerald `#047857`
+    (5,29:1) com sky `#38bdf8` na régua.
+  - HitOrbit, do `docs/design-system.md`: tema escuro, superfície `#131316`,
+    tinta `#f4f4f5`, acento único lime `#d4ff3a` (16,04:1).
+  - Os quatro passaram nas mesmas checagens: sem erro de console, 73
+    caracteres por linha, sem rolagem a 320 px e a 200%, e 6 páginas de PDF
+    para 6 slides. Contraste de texto ficou entre 14,55:1 e 17,17:1.
+  - O que isso ensinou para a skill: a cor de marca precisa ser checada como
+    texto antes de virar tipo; régua e gráfico podem carregar o gradiente.
+
 ### Narrativa 3D guiada pelo scroll
 
 - **Onde entra:** referência opcional de landing pages em
