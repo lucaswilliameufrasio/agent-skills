@@ -8,9 +8,8 @@ description: >-
 
 # Portable HTML deck
 
-A deck is a document people forward, print and read without you. Build it as
-one self-contained file that opens from `file:`, then verify what the recipient
-will actually do with it. The visual bar is the one already used for screens
+A deck is a document people forward, print and read without you. Build it so it
+opens from `file:`, then verify what the recipient will actually do with it. The visual bar is the one already used for screens
 and games — hierarchy, measure, contrast, targets, reduced motion — not a
 "presentation style". See
 [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md)
@@ -32,9 +31,11 @@ for the principles cited below.
 
 ## Build
 
-- One file, no build step, no external font or script. Relative images only,
-  from the same folder, and give each `img` a `width` and `height` so the
-  layout does not jump.
+- No build step and no external font or script. Decide the delivery contract
+  first: either a **folder** (one HTML plus its images) that is forwarded
+  whole, or a **single file** with every image inlined as a data URI. State
+  which one the deck is; a folder sent as one HTML file loses its images.
+  Give each `img` a `width` and `height` so the layout does not jump.
 - Tokens first: palette roles, a three-step type scale (display, body,
   caption), spacing steps. Everything else uses them (`var(--…)`); no stray
   hex values or one-off font sizes.
@@ -45,9 +46,10 @@ for the principles cited below.
   fact. If everything is accented, nothing is.
 - Group by space before you add a border (Gestalt). Keep related values next
   to their labels.
-- Controls: arrow keys plus visible buttons, at least 44 px (24 px is the WCAG
-  floor), with a focus ring visible on the stage colour. Ship a skip link that
-  is the first tab stop.
+- Controls: arrow keys plus visible buttons, at least 44 px (project guidance
+  for frequent touch actions; WCAG 2.2 SC 2.5.8 asks for 24 × 24 CSS px with
+  stated exceptions such as spacing and inline links), with a focus ring
+  visible on the stage colour. Ship a skip link that is the first tab stop.
 - Motion: honour `prefers-reduced-motion`; nothing flashes more than three
   times per second.
 - Print: `break-after: page` per slide, navigation and skip link hidden, and
