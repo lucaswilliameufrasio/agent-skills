@@ -136,8 +136,9 @@ para as skills existentes.
   - O que o piloto não cobre: comparação com o formato que o destinatário usa,
     edição por outra pessoa e leitura por humanos. Uma passada não sustenta
     criar skill própria; o que se sabe é que o caminho `file:` funciona com
-    imagem relativa, que a impressão precisa ser testada explicitamente e que o
-    texto denso pede corpo maior que 14 px em tela estreita.
+    imagem relativa e que a impressão precisa ser testada explicitamente. O
+    corpo do slide denso mediu 14 px a 375 px de largura; se isso basta para
+    leitura é hipótese a validar com pessoas, não resultado desta medição.
 
 ### Narrativa 3D guiada pelo scroll
 
