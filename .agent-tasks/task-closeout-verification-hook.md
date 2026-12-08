@@ -47,3 +47,22 @@
 O modo manual funciona com qualquer harness que possa executar a CLI. O
 bloqueio automático depende do evento e da configuração de cada host.
 Nenhum hook foi instalado na configuração do usuário.
+
+## OpenCode 2.4.5: bloqueio automático não existe (08/12/2026)
+
+- A API de plugins V2 documenta ganchos de admissão de prompt, pedido ao
+  modelo, HTTP nativo, execução de ferramenta, retry e o stream de eventos.
+  **Nenhum** roda no encerramento da resposta antes de ela ser entregue.
+- No binário instalado (`~/.opencode/bin/opencode`, v2.4.5): o evento
+  `session.idle` existe, com `sessionID`, e **não há `stop_hook_active` nem
+  evento de turno**. Ou seja, não existe o contrato de `Stop` que Claude Code e
+  Codex usam para pedir continuação.
+- Consequência para o adaptador: `stop` não pode ser registrado como bloqueio
+  no OpenCode. O que existe é rodar `audit` ao receber `session.idle` e
+  apresentar o JSON como aviso depois da resposta, ou abrir um turno novo por
+  prompt — continuação, não bloqueio.
+- Por isso a linha da tabela em
+  [`closeout-hook.md`](../skills/task-completion/references/closeout-hook.md)
+  passou de "não é evento verificado de bloqueio" para a capacidade real
+  medida, com a versão. Continua valendo: não prometer bloqueio automático sem
+  evento anterior à resposta final.

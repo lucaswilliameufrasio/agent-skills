@@ -66,7 +66,8 @@ record produces an advisory, which also suits mixed chat-and-task sessions.
 | --- | --- |
 | Claude Code or local Codex command `Stop` | Invoke the `stop` adapter synchronously. It requests at most one continuation for an incomplete record with `intent: complete` and otherwise emits an advisory. |
 | A verified post-completion event | Run `audit` on the active record and surface the JSON as a post-task audit. It does not change an answer already delivered. |
-| Unknown or unavailable lifecycle event | Run `audit` before reporting completion, from the host's command/tool interface. OpenCode V2 documents a `session.idle` subscription; it can trigger an audit, but is not a verified pre-final blocking event. |
+| OpenCode 2.4.5 (checked) | No `Stop` contract: `stop_hook_active` is absent and no documented hook decides whether a finishing turn is delivered. Hooks that run during processing (prompt admission, outgoing model requests, native HTTP, tool execution, retry) can add requirements to a later model call, and `session.idle` fires after the turn. Run `audit` on `session.idle` and surface it as an advisory; continuing needs a new prompt, which is a follow-up turn rather than a block. |
+| Unknown or unavailable lifecycle event | Run `audit` before reporting completion, from the host's command/tool interface. Do not promise a blocking check without a documented pre-final event. |
 
 Example host command; point both directory arguments at explicit paths, and
 register it only in the intended workspace:
