@@ -178,7 +178,8 @@ para as skills existentes.
     tinta `#f4f4f5`, acento único lime `#d4ff3a` (16,04:1).
   - Os quatro passaram nas mesmas checagens: sem erro de console, 73
     caracteres por linha, sem rolagem a 320 px e a 200%, e 6 páginas de PDF
-    para 6 slides. Contraste de texto ficou entre 14,55:1 e 17,17:1.
+    para 6 slides. A tinta do texto corrido ficou entre 14,55:1 e 17,17:1; o
+    acento usado como tipo ficou entre 5,29:1 e 16,04:1.
   - O que isso ensinou para a skill: a cor de marca precisa ser checada como
     texto antes de virar tipo; régua e gráfico podem carregar o gradiente.
 
