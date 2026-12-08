@@ -18,8 +18,10 @@ branch decides whether anyone reads the second slide: visual appeal is judged in
 about 50 ms and stays consistent with longer viewing (Lindgaard et al. 2006), a
 sentence assertion with visual evidence beats a topic headline with bullets for
 comprehension and recall (Garner & Alley), and words plus relevant pictures beat
-words alone (Mayer's multimedia principle). Attractive presentation also raises
-perceived credibility (aesthetic-usability effect). See
+words alone (Mayer's multimedia principle). Attractive presentation raises
+perceived usability (aesthetic-usability effect), and in Fogg et al.'s study of
+2,684 credibility judgments the site's "design look" was the most frequently
+mentioned factor at 46.1%. See
 [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md)
 for the principles, and treat a text-only deck as unfinished, not restrained.
 
