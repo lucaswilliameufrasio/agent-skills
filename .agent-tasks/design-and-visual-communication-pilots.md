@@ -183,6 +183,34 @@ para as skills existentes.
   - O que isso ensinou para a skill: a cor de marca precisa ser checada como
     texto antes de virar tipo; régua e gráfico podem carregar o gradiente.
 
+- **Quarta aplicação: quatro pitches reprovados no olho (08/12/2026).** Os
+  decks de TixNow, TixLnk, Gaffer FC e HitOrbit passaram em contraste, medida,
+  320 px e impressão, e continuaram entediantes. Diagnóstico do próprio
+  artefato: **nenhuma imagem** (só o símbolo da TixNow), nenhum diagrama,
+  nenhum número grande, títulos de tópico ("O que a plataforma cobre"), todo
+  slide em lista ou tabela, seis quadros brancos iguais e um acento usado só
+  em um rótulo de 13 px.
+  - **Pesquisa aplicada:** aparência é julgada em ~50 ms e se mantém com mais
+    tempo de observação (Lindgaard et al., 2006); asserção em frase + evidência
+    visual supera título de tópico + bullets em compreensão e recordação
+    (Garner & Alley); palavras + imagens relevantes superam palavras sozinhas
+    (princípio multimídia de Mayer); atratividade eleva credibilidade
+    percebida (efeito estético-usabilidade).
+  - **Causa estrutural:** a lista de verificação da skill podia ser cumprida
+    por um deck sem uma única imagem. Uma checagem que um texto puro passa é
+    condição suficiente para feiúra.
+  - **Reconstrução da TixNow** (`tixnow-story.html`): capa com a foto do
+    presskit e asserção "O ingresso vende. A operação é que quebra.", diagrama
+    de três sistemas desconectados, diagrama do ledger compartilhado, painel
+    antes/depois, chips do que existe e slide de dois números grandes.
+  - **Medições do v2:** texto da capa **15,58:1** no pior pixel atrás do título
+    (fundo composto medido por amostragem), 17,17:1 no título de conteúdo,
+    7,04:1 no apoio, 54 caracteres por linha na capa, sem rolagem a 320 px e a
+    200%, 6 páginas de PDF, zero erro de console.
+  - **O que mudou na skill:** asserção em vez de tópico, uma evidência visual
+    por slide, contraste de escala, variedade de layouts, voz conversacional,
+    e duas checagens novas — primeiro segundo e "nenhum slide só de bullets".
+
 ### Narrativa 3D guiada pelo scroll
 
 - **Onde entra:** referência opcional de landing pages em
@@ -195,3 +223,25 @@ para as skills existentes.
   disponível sem WebGL e desempenho num dispositivo móvel representativo.
   Só estender à página inteira se o movimento ajudar a entender o conteúdo
   dentro do orçamento do projeto.
+
+### Técnicas de "software factory" (origem: post público de 07/12/2026)
+
+- **Origem:** https://x.com/poteto/status/2130046873268334977 — a autora
+  argumenta que "software factory" virou termo vazio e lista técnicas concretas:
+  forma do código (tipos, estados impossíveis, refatoração, codemods por AST,
+  apagar código morto), análise estática (lint, fronteiras de import,
+  dependências), testes (integração e e2e acima de unit, golden, property-based,
+  fuzzing, diferencial, mutação), métodos formais (TLA+, Lean/Coq, Z3), runtime
+  (verificação, simulação determinística, replay, flag, canário) e o loop de
+  feedback (gates de CI, builds herméticos, sandbox). Regras e skills ficam só
+  para o que nenhuma ferramenta decide — e precisam de eval.
+- **Por que entra na fila:** o critério é o mesmo que a família de skills já usa
+  (empurrar julgamento para o determinístico), mas falta inventário: quais
+  dessas técnicas já têm skill, quais são só prosa e quais não existem.
+- **Lacunas prováveis a conferir:** mutação e teste diferencial, verificação de
+  fronteira de import como gate, codemod por AST em vez de find-and-replace,
+  simulação determinística com replay, e eval obrigatório para skill com
+  julgamento.
+- **Piloto:** escolher um repositório, medir quantos desses gates existem hoje,
+  implementar os dois de maior retorno e registrar o que pegaram que a revisão
+  humana não pegou.

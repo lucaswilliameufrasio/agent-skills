@@ -9,11 +9,19 @@ description: >-
 # Portable HTML deck
 
 A deck is a document people forward, print and read without you. Build it so it
-opens from `file:`, then verify what the recipient will actually do with it. The visual bar is the one already used for screens
-and games — hierarchy, measure, contrast, targets, reduced motion — not a
-"presentation style". See
+opens from `file:`, then verify what the recipient will actually do with it.
+
+Two branches of the evidence apply, and a deck needs both. The **legibility**
+branch — hierarchy, measure, contrast, targets, reduced motion — keeps text
+readable; a deck can pass all of it and still be dull. The **persuasion**
+branch decides whether anyone reads the second slide: visual appeal is judged in
+about 50 ms and stays consistent with longer viewing (Lindgaard et al. 2006), a
+sentence assertion with visual evidence beats a topic headline with bullets for
+comprehension and recall (Garner & Alley), and words plus relevant pictures beat
+words alone (Mayer's multimedia principle). Attractive presentation also raises
+perceived credibility (aesthetic-usability effect). See
 [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md)
-for the principles cited below.
+for the principles, and treat a text-only deck as unfinished, not restrained.
 
 ## Plan before the markup
 
@@ -28,6 +36,34 @@ for the principles cited below.
    content. The shell never changes between slides; the content always does.
 4. **Name the delivery shape:** opened from disk, projected, printed, or all
    three. Printing is the path that breaks first.
+5. **Assertion, not topic.** Write the headline as a full sentence that states
+   the claim ("Ingresso e bar caem no mesmo ledger"), never a label ("O que a
+   plataforma cobre"). The sentence is what the audience remembers and what
+   the slide must prove.
+6. **One visual per slide that carries the claim.** A photo of the real thing,
+   a diagram of the flow, a chart of the measured values, or two large numbers
+   — not decoration and not a bullet list with a background image. The picture
+   is the evidence; the words are the caption. If you cannot draw the claim,
+   the claim is not ready.
+7. **Scale contrast.** One element must be much larger than everything else on
+   the slide — the headline, a number, or the image. Six identical frames with
+   equal-weight text read as a document, and a document is what people skim.
+8. **Variety across the deck.** Alternate a full-bleed image, a split with a
+   diagram, a comparison of two panels, and a big-number slide. Repetition of
+   the same layout is what makes a deck feel generated.
+9. **Write like a person.** Second person, short sentences, no policy voice
+   (Mayer's personalization principle). "Você vende o ingresso e descobre a
+   fila do bar na porta" beats "a fragmentação operacional é o problema".
+
+### What a legible but dull deck looks like
+
+It passes every mechanical check and nobody reads it. The signs, all seen in
+one real deck: headlines that label topics instead of stating claims; every
+slide a bullet list or a table; no image, diagram or chart anywhere; identical
+cards repeated; a single accent used only on a 12 px eyebrow; a type scale
+where nothing is much larger than anything else. Fix these before adding more
+polish — more shadow, gradient or motion does not replace evidence on the
+slide.
 
 ## Build
 
@@ -121,6 +157,15 @@ Run these against the built file and keep the numbers:
 9. Grayscale: hierarchy still leads the eye without colour.
 10. Print: one page per slide, navigation hidden, text extractable from the PDF.
 11. QR, if used: decode the printed code back to the exact URL.
+12. **First impression, one second:** look at the cover for about a second and
+    say what the deck promises and what the product is. If the honest answer is
+    "a document", the deck is unfinished.
+13. **No bullet wall:** count the slides whose only content is bullets or a
+    table. A deck made mostly of those fails the visual rule even when every
+    contrast and measure number passes.
 
 Record what could not be verified — a human reading test, the recipient's own
 format, and projection on a real projector usually cannot be checked here.
+Say plainly that the checklist is a floor: passing it does not make a deck
+interesting, and the first-impression and variety checks are the ones a person
+still has to judge.
