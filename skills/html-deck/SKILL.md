@@ -1,0 +1,104 @@
+---
+name: html-deck
+description: >-
+  Build and verify a portable HTML slide deck that opens from disk, keeps one
+  deciding fact per slide, credits every image, and prints one page per slide.
+  Use for a deck the recipient edits or forwards.
+---
+
+# Portable HTML deck
+
+A deck is a document people forward, print and read without you. Build it as
+one self-contained file that opens from `file:`, then verify what the recipient
+will actually do with it. The visual bar is the one already used for screens
+and games — hierarchy, measure, contrast, targets, reduced motion — not a
+"presentation style". See
+[psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md)
+for the principles cited below.
+
+## Plan before the markup
+
+1. **One deciding fact per slide.** Name it in one sentence. If a slide has two
+   facts, split it. People remember the first, the last and the peak
+   (serial position, peak-end), so the takeaway opens and the decision closes.
+2. **Three visual pillars, tied to the content.** For example: a restrained
+   palette, one type family per role, a single accent. Say what each pillar
+   does for the reader. Record them at the top of the stylesheet so a later
+   edit cannot drift. This is the art-direction pass, at deck scale.
+3. **Two layers:** the deck shell (stage, slide, navigation, counter) and the
+   content. The shell never changes between slides; the content always does.
+4. **Name the delivery shape:** opened from disk, projected, printed, or all
+   three. Printing is the path that breaks first.
+
+## Build
+
+- One file, no build step, no external font or script. Relative images only,
+  from the same folder, and give each `img` a `width` and `height` so the
+  layout does not jump.
+- Tokens first: palette roles, a three-step type scale (display, body,
+  caption), spacing steps. Everything else uses them (`var(--…)`); no stray
+  hex values or one-off font sizes.
+- Prose stops at a readable measure — roughly 45–75 characters for continuous
+  Latin-script text. Tables, charts and image stages may use the full width.
+  Say which regions are allowed to be wide.
+- One isolating cue per slide (Von Restorff): the accent marks the deciding
+  fact. If everything is accented, nothing is.
+- Group by space before you add a border (Gestalt). Keep related values next
+  to their labels.
+- Controls: arrow keys plus visible buttons, at least 44 px (24 px is the WCAG
+  floor), with a focus ring visible on the stage colour. Ship a skip link that
+  is the first tab stop.
+- Motion: honour `prefers-reduced-motion`; nothing flashes more than three
+  times per second.
+- Print: `break-after: page` per slide, navigation and skip link hidden, and
+  every slide forced visible. A4 or Letter, with margins in millimetres.
+
+## Images and other people's work
+
+Credit every image where it appears, not only in a colophon. For each one
+record **source, author or owner, licence, and the modification you made**.
+This is the same per-item provenance rule the game collection applies to
+assets: unknown rights do not ship, and attribution travels with the file
+because the file is what gets forwarded.
+
+- Author it yourself when you can, and say so.
+- Generated or painted material still needs the tool and the prompt or source
+  recorded.
+- Charts drawn from your own measurements say so, and name the measured values
+  in the caption or the accessible description.
+- Do not put a private product's screenshot, URL or name in a public deck.
+
+## QR codes
+
+A QR code is worth adding **only when the deck has a stable public URL**. A
+code holding a `file://` path decodes correctly and is still useless: the path
+exists on your machine, and a phone will not open it.
+
+When there is a URL: put the URL as visible text beside the code (the code is
+not readable by everyone, and a printed page cannot be tapped), keep the quiet
+zone, use dark modules on a light field, and print it at a size that scans from
+reading distance — about 20 mm for a short URL, larger for a long one. Count the
+modules: a 21-module code at 1 mm per module is 21 mm plus the quiet zone.
+
+## Verify before you hand it over
+
+Run these against the built file and keep the numbers:
+
+1. Open from `file:`: zero console errors, zero failed requests, images
+   loaded (`naturalWidth > 0`).
+2. Keyboard: arrows, Home and End change slide; counter and hash follow; the
+   page does not scroll unexpectedly.
+3. Focus: first tab is the skip link; buttons show a focus ring.
+4. Contrast, computed from the rendered colours: 4.5:1 body text, 3:1 large
+   text and essential cues. Aim higher for captions you want read.
+5. Measure: characters per line inside 45–75 for prose.
+6. Narrow and zoom: 320 CSS px and 200% text with no horizontal overflow and
+   no clipped element.
+7. Busiest slide at the smallest supported size and the largest supported
+   text — the deck equivalent of the game HUD check.
+8. Grayscale: hierarchy still leads the eye without colour.
+9. Print: one page per slide, navigation hidden, text extractable from the PDF.
+10. QR, if used: decode the printed code back to the exact URL.
+
+Record what could not be verified — a human reading test, the recipient's own
+format, and projection on a real projector usually cannot be checked here.
