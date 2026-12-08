@@ -118,6 +118,26 @@ para as skills existentes.
   HTML com o formato que o destinatário já usa. Verificar abertura offline
   por `file:`, setas e foco, legibilidade em tela pequena, movimento reduzido,
   ordem e cortes na impressão; medir o esforço para distribuir e editar.
+- **Resultado do primeiro deck (08/12/2026):** seis slides, um deles com texto
+  denso em duas colunas, uma tabela, um SVG de barras e uma imagem relativa,
+  montados em um arquivo de 11,5 KB sem dependência externa.
+  - Abriu direto do disco: **zero erros de console e zero requisições
+    falhadas**; a imagem relativa carregou (768×96).
+  - Teclado: setas, Home e End trocam de slide, o contador acompanha, a âncora
+    muda e **o scroll não salta** (`scrollY` ficou em 0).
+  - Foco: o link de pular conteúdo é o **primeiro** Tab de um carregamento
+    limpo; os botões de navegação têm anel de foco de 3 px.
+  - Movimento: `scroll-behavior` é `smooth` no padrão e **`auto` com
+    `prefers-reduced-motion: reduce`**.
+  - Tela pequena (375×667): **sem rolagem horizontal**; o slide denso cai para
+    uma coluna e cabe em 569 px de altura. O corpo desse slide fica em 14 px.
+  - Impressão: **6 páginas para 6 slides**, navegação oculta, quebra de página
+    por slide e texto extraível do PDF.
+  - O que o piloto não cobre: comparação com o formato que o destinatário usa,
+    edição por outra pessoa e leitura por humanos. Uma passada não sustenta
+    criar skill própria; o que se sabe é que o caminho `file:` funciona com
+    imagem relativa, que a impressão precisa ser testada explicitamente e que o
+    texto denso pede corpo maior que 14 px em tela estreita.
 
 ### Narrativa 3D guiada pelo scroll
 
