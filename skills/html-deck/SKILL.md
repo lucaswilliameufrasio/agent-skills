@@ -20,8 +20,8 @@ sentence assertion with visual evidence beats a topic headline with bullets for
 comprehension and recall (Garner & Alley), and words plus relevant pictures beat
 words alone (Mayer's multimedia principle). Attractive presentation raises
 perceived usability (aesthetic-usability effect), and in Fogg et al.'s study of
-2,684 credibility judgments the site's "design look" was the most frequently
-mentioned factor at 46.1%. See
+2,684 participants, "design look" was the most frequently mentioned factor,
+appearing in 46.1% of the 2,440 comments analysed. See
 [psychology and heuristics](../design-system-definition/references/psychology-and-heuristics.md)
 for the principles, and treat a text-only deck as unfinished, not restrained.
 
