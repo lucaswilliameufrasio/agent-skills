@@ -65,6 +65,33 @@ para as skills existentes.
   Verificar os formatos prometidos ao destinatário, incluindo abertura offline
   se for parte da entrega.
 
+### Rastro de interface genérica ("cara de IA")
+
+- **Onde entra:** `interface-redesign` para a revisão e seu registro;
+  `design-system-definition` para as decisões que evitam o padrão;
+  `reference-driven-design`, que já nomeia a assinatura genérica (hero
+  centralizado, acento em gradiente, três cartões de ícone).
+- **Origem:** post público de um fundador de produto, 07/12/2026
+  (https://x.com/gabrielbuzziv/status/2129925422628442139). Sete passos: design
+  system antes do código, referência de telas reais (Mobbin), 3 a 10 variações
+  por tela, usar o próprio produto, partir de componentes prontos e melhorá-los,
+  desconfiar de "skill mágica" e reservar tempo de pensamento visual. O autor
+  insiste que design exige gosto, não só receita.
+- **O que investigar:** uma lista curta de **traços observáveis** — pilha de
+  fontes padrão, paleta sem motivo, espaçamento uniforme em tudo, estados vazio,
+  erro e carregamento genéricos, texto de catálogo em vez de texto do produto,
+  contêiner de cartões repetido em todas as telas. Cada traço é uma pergunta com
+  justificativa no brief, não um item de pontuação: o próprio autor alerta que a
+  skill vira outro padrão quando todo mundo usa a mesma.
+- **Piloto:** pegar uma tela real e gerar 3 variações com o mesmo conteúdo.
+  Rodar a lista nas 3 e na versão atual; contar quantos apontamentos eram
+  verdadeiros e acionáveis, quantos eram escolha legítima da marca e quanto
+  trabalho a correção custou. Pedir a um segundo leitor que descreva o que
+  mudou sem ver a lista mede **percepção**, não valor: ajustes em erro,
+  carregamento ou adequação à marca podem passar despercebidos e ainda valer.
+  Julgar esses ajustes pelo objetivo e pelo custo, separadamente. Sem testes
+  com pessoas, o máximo que a lista prova é consistência, não qualidade.
+
 ## Prioridade 2 — comparar quando houver um brief adequado
 
 ### Protótipo gerado sob um sistema de design existente
