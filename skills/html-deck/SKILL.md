@@ -55,6 +55,24 @@ for the principles cited below.
 - Print: `break-after: page` per slide, navigation and skip link hidden, and
   every slide forced visible. A4 or Letter, with margins in millimetres.
 
+## Brand tokens
+
+Take the palette, the type and the logo from the project itself — its design
+system, its theme file, its presskit — and record the path you took them from.
+Do not invent a palette for a real product, and do not recolour the logo.
+
+- **Check the brand accent as text before using it.** A saturated brand colour
+  often passes as a graphic cue and fails as type. If it is below 4.5:1 on the
+  slide surface, keep it in the cue (rule, chart, logo) and use a variant of
+  the same hue for text that measures 4.5:1 **against that surface** — darker
+  on a light slide, lighter on a dark one. Check the colour you actually use,
+  not the one you started from, and state which is which in the deck's notes.
+- **A dark product gets a dark deck.** Map the slide surface to the product's
+  surface token and the ink to its text token, instead of forcing a light
+  theme onto it.
+- **One accent per deck.** If the product's system already names a single
+  action colour, use that one and nothing else.
+
 ## Images and other people's work
 
 Credit every image where it appears, not only in a colophon. For each one
@@ -98,9 +116,11 @@ Run these against the built file and keep the numbers:
    no clipped element.
 7. Busiest slide at the smallest supported size and the largest supported
    text — the deck equivalent of the game HUD check.
-8. Grayscale: hierarchy still leads the eye without colour.
-9. Print: one page per slide, navigation hidden, text extractable from the PDF.
-10. QR, if used: decode the printed code back to the exact URL.
+8. Brand accent as text meets 4.5:1 on the slide surface, or a same-hue
+   variant that does is used for type while the brand colour stays in the cue.
+9. Grayscale: hierarchy still leads the eye without colour.
+10. Print: one page per slide, navigation hidden, text extractable from the PDF.
+11. QR, if used: decode the printed code back to the exact URL.
 
 Record what could not be verified — a human reading test, the recipient's own
 format, and projection on a real projector usually cannot be checked here.
