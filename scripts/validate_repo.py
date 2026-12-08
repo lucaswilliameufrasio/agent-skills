@@ -173,6 +173,7 @@ def check_privacy():
 # word is not meant to be a skill.
 NON_SKILL_TOKENS = {
     "aarch64-unknown-linux-gnu", "agent-workspace-linux", "aria-describedby",
+    "aria-live",
     "cargo-zigbuild", "computer-use-linux", "continue-on-error", "data-label",
     "dbus-run-session", "font-display", "kscreen-doctor", "omarchy-apple-dev",
     "data-sveltekit-noscroll", "data-sveltekit-reset",
