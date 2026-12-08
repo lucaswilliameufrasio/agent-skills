@@ -87,8 +87,10 @@ para as skills existentes.
   Rodar a lista nas 3 e na versão atual; contar quantos apontamentos eram
   verdadeiros e acionáveis, quantos eram escolha legítima da marca e quanto
   trabalho a correção custou. Pedir a um segundo leitor que descreva o que
-  mudou sem ver a lista; se ele não conseguir, a variação não se pagou. Sem
-  testes com pessoas, o máximo que a lista prova é consistência, não qualidade.
+  mudou sem ver a lista mede **percepção**, não valor: ajustes em erro,
+  carregamento ou adequação à marca podem passar despercebidos e ainda valer.
+  Julgar esses ajustes pelo objetivo e pelo custo, separadamente. Sem testes
+  com pessoas, o máximo que a lista prova é consistência, não qualidade.
 
 ## Prioridade 2 — comparar quando houver um brief adequado
 
