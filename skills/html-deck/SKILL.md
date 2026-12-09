@@ -67,6 +67,40 @@ where nothing is much larger than anything else. Fix these before adding more
 polish — more shadow, gradient or motion does not replace evidence on the
 slide.
 
+## Match the deck to who receives it
+
+The same product needs different decks for different rooms, and the evidence
+says why. Under the Elaboration Likelihood Model (Petty & Cacioppo, 1986),
+people with high involvement and ability process the argument (central route);
+with low involvement they rely on peripheral cues — the person, the visual, the
+number. Mayer's principles carry the same boundary condition: their effect
+shrinks for audiences with high prior knowledge. And appearance is judged in
+about 50 ms (Lindgaard et al., 2006) before any argument is read.
+
+So decide the route before the outline:
+
+- **Central route** — engineers, a technical buyer, a review board: the claim,
+  the evidence, the limit, the decision. Diagrams and measured numbers carry it.
+- **Peripheral route** — marketing, a launch audience, a first meeting: the
+  product on screen, one number, one action, a short argument. The visual is
+  the argument; the text is the caption.
+
+Do not average the two: a deck that explains everything to everybody reads as a
+document to both.
+
+## Evidence before structure
+
+Two rules come from getting this wrong:
+
+1. **Never mock up a product you could not see.** If there is no real capture
+   and no running instance, say so on the slide and use a diagram. A fake
+   screenshot of an interface that does not exist misleads the room and the
+   author.
+2. **Read the product's own material before running it.** Its README, ADRs and
+   plan state what already exists and how to start it. Diagnosing a missing
+   capability without them produces a confident, wrong finding — and a deck
+   built on it.
+
 ## Build
 
 - No build step and no external font or script. Decide the delivery contract
