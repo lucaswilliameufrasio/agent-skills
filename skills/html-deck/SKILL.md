@@ -69,37 +69,44 @@ slide.
 
 ## Match the deck to who receives it
 
-The same product needs different decks for different rooms, and the evidence
-says why. Under the Elaboration Likelihood Model (Petty & Cacioppo, 1986),
-people with high involvement and ability process the argument (central route);
-with low involvement they rely on peripheral cues — the person, the visual, the
-number. Mayer's principles carry the same boundary condition: their effect
-shrinks for audiences with high prior knowledge. And appearance is judged in
-about 50 ms (Lindgaard et al., 2006) before any argument is read.
+The same product needs different decks for different rooms. The variable is not
+the job title, it is **how much this specific room will engage with the argument**
+(Elaboration Likelihood Model, Petty & Cacioppo, 1986): with high involvement and
+ability people process the argument; with low involvement they lean on cues —
+the person, the visual, the number. Mayer's boundary conditions point the same
+way, for the principles where expertise moderation was observed (modality,
+redundancy): the effect shrinks for an audience that already knows the material.
+And appearance is judged in about 50 ms (Lindgaard et al., 2006), so it decides
+whether anyone reads the argument at all — it does not replace it.
 
-So decide the route before the outline:
+Ask before the outline: **can this room reject the proposal?** If yes, it is a
+central audience whatever the title says — a technical buyer in a first meeting
+still wants the claim, the evidence and the limit.
 
-- **Central route** — engineers, a technical buyer, a review board: the claim,
-  the evidence, the limit, the decision. Diagrams and measured numbers carry it.
-- **Peripheral route** — marketing, a launch audience, a first meeting: the
-  product on screen, one number, one action, a short argument. The visual is
-  the argument; the text is the caption.
+- **Central** — a room that can say no: claim, evidence, limit, decision.
+  Diagrams and measured numbers carry it.
+- **Peripheral** — a room that can only say "not now": the product on screen, one
+  number, one action, a short argument. The visual opens the door; the text
+  closes it.
 
-Do not average the two: a deck that explains everything to everybody reads as a
-document to both.
+Mixed rooms are the normal case, so **sequence** instead of averaging: open with
+the framing everyone needs (product, number, action), then deepen the evidence
+for the people who will evaluate. Each group finds its route; the deck still has
+one spine.
 
 ## Evidence before structure
 
 Two rules come from getting this wrong:
 
-1. **Never mock up a product you could not see.** If there is no real capture
-   and no running instance, say so on the slide and use a diagram. A fake
-   screenshot of an interface that does not exist misleads the room and the
-   author.
-2. **Read the product's own material before running it.** Its README, ADRs and
-   plan state what already exists and how to start it. Diagnosing a missing
-   capability without them produces a confident, wrong finding — and a deck
-   built on it.
+1. **Documents tell intent, not state.** A README, an ADR or a plan says what the
+   project means to do and how to start it; it does not prove a capability exists.
+   For that, run the product or use a real capture. When the document and the
+   product disagree, the product wins and the divergence is a finding to report.
+2. **Label a mockup or do not show it.** A concept mockup is legitimate when it is
+   visibly marked as a proposal. A fabricated screenshot presented as the real
+   product is not, and neither is a capture that was never taken. If the product
+   cannot be shown, cut the slide or use a diagram; do not put an
+   "evidence unavailable" note on an external deck.
 
 ## Build
 
