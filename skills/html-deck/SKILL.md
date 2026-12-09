@@ -76,18 +76,24 @@ ability people process the argument; with low involvement they lean on cues —
 the person, the visual, the number. Mayer's boundary conditions point the same
 way, for the principles where expertise moderation was observed (modality,
 redundancy): the effect shrinks for an audience that already knows the material.
-And appearance is judged in about 50 ms (Lindgaard et al., 2006), so it decides
-whether anyone reads the argument at all — it does not replace it.
+And a first impression of visual appeal forms within about 50 ms (Lindgaard et
+al., 2006), before any argument is read, so appearance sets the terms on which
+the argument is received — it does not replace the argument.
 
-Ask before the outline: **can this room reject the proposal?** If yes, it is a
-central audience whatever the title says — a technical buyer in a first meeting
-still wants the claim, the evidence and the limit.
+Ask two questions before the outline:
 
-- **Central** — a room that can say no: claim, evidence, limit, decision.
-  Diagrams and measured numbers carry it.
-- **Peripheral** — a room that can only say "not now": the product on screen, one
-  number, one action, a short argument. The visual opens the door; the text
-  closes it.
+1. **Can this room reject the proposal?** (authority)
+2. **Will they evaluate the argument in the time we have?** (involvement and
+   ability)
+
+- **Both** — claim, evidence, limit, decision. Diagrams and measured numbers
+  carry it.
+- **Can reject, cannot evaluate** (a board approving a technical choice in ten
+  minutes): open with the cue, then a short decision-ready block — the claim, the
+  number that matters, the limit, the ask. Do not hand them the full argument.
+- **Can evaluate, cannot reject** (a first meeting with a technical buyer): give
+  the claim and the evidence anyway. They are the highest-elaboration reader in
+  the chain, and they will be asked later.
 
 Mixed rooms are the normal case, so **sequence** instead of averaging: open with
 the framing everyone needs (product, number, action), then deepen the evidence
