@@ -2,8 +2,9 @@
 name: reference-driven-design
 description: >-
   Find, evaluate, and adapt visual precedents for a new or rejected UI direction.
-  Use when the user supplies screenshots, products or components, or when a
-  landing page or interface needs relevant examples and none are supplied.
+  A new product needs external references and two compared directions before a
+  palette. Another product's look applies only when the user names that existing
+  brand.
 ---
 
 # Reference-driven design
@@ -33,28 +34,36 @@ Read the repository's agent instructions and look for an existing design
 document, token files (CSS variables, Tailwind/theme config, design tokens JSON,
 platform theme files), and a component library already in use.
 
-The look of a product often lives outside the repository being changed. A
-mobile app, back office, or widget usually follows a web app or brand that
-already exists. Before concluding that nothing exists, look for the product's
-other surfaces: sibling repositories, the README's links, the backend
-repository's docs, and the running product. If another surface has an approved
-design system, it governs this one too. References then shape only what that
-system does not cover, such as mobile structure. Report where you looked.
+The look of one product often lives on another of its surfaces. Before
+concluding that nothing exists, look for this product's other surfaces: sibling
+repositories, the README's links, the backend repository's docs, and the
+running product. Report where you looked.
 
-- **An approved design system exists:** follow it. New references may only
-  extend it (a new component, a new screen type). If a reference contradicts it,
-  ask whether the system should change; never mix both silently.
-- **Nothing exists, or the owner rejected the current look:** continue. The
-  outcome can become the project's design system. Scope the record to the
-  page when the request is for an isolated public landing page.
+Those surfaces govern color, type, and components only when the user says this
+work belongs to that existing brand. A neighboring product, a company house
+style, or a theme used on a previous product does not qualify. References then
+fill only what the approved system does not cover.
+
+When the user has not said this product belongs to an existing brand, treat the
+brief as a new product. Do not import a palette or a component kit from the
+other surfaces. Research external references before choosing a direction.
+
+- **Existing brand.** The user said this work belongs to that brand, and an
+  approved system exists. Follow it. New references may only extend it (a new
+  component, a new screen type). If a reference contradicts it, ask whether the
+  system should change; never mix both silently.
+- **New product, or the owner rejected the current look:** continue. The
+  outcome can become this product's design system. Scope the record to the
+  page when the request is for an isolated public landing page. Do not treat a
+  rejected look, or another product's system, as the palette to fall back to.
 
 ## 2. Get references before choosing anything
 
-Start with the job and screen pattern. If an unresolved preference matters,
-ask for references or present a short set of relevant candidates. If direction
-is delegated, select and explain the precedents yourself. When no visual
-reference fits, use `design-system-definition` and distinguish research inputs
-from project decisions. Useful places to look:
+Start with the job and screen pattern. If an unresolved preference matters and
+the user has not delegated direction, ask. If direction is delegated, research
+the precedents yourself. When no visual reference fits the job, use
+`design-system-definition` and distinguish research inputs from project
+decisions. Useful places to look:
 
 | Source | Good for | Caveat |
 | --- | --- | --- |
@@ -62,16 +71,20 @@ from project decisions. Useful places to look:
 | Land-book, Supahero, CTA Gallery | public sites, opening sections, page sequence, and calls to action | galleries do not establish conversion or whether the example works on mobile |
 | CollectUI, Unsection | a specific component or landing section by category | compare several before picking one |
 | Dribbble | visual direction, mood, color, type | many shots are concepts never shipped; check they survive real content |
-| 21st.dev and other component libraries | implementation of a single component | check license, dependencies, and accessibility before adopting |
+| Pinterest | mood, color, and type gathered for a job like this one | boards mix unrelated tastes; extract traits from specific pins, and do not copy a pin's identity |
+| 21st.dev and other component libraries | implementation of a single component | not a visual direction; check license, dependencies, and accessibility, and do not adopt the kit as the system |
 | Products the user already likes | overall feel | take patterns, not their identity |
 
-**When there are no usable visual references:** name the decisions the brief
-leaves open, then shortlist examples for those decisions. For a landing page
-these might be how the offer reads in the first viewport and how to show
-credible proof. Inspect a concrete page, section, or recording. Try two or three
-candidates for a consequential choice that is still open; stop when there is
-enough evidence to decide. If a source is unavailable, try a comparable example
-or mark the decision as a proposal.
+**When the user supplies no references:** that is not permission to skip the
+search or to fall back to a house palette. For a new product, find external
+references first, including Dribbble and Pinterest when they have work for this
+job, and compare at least two distinct directions before choosing palette or
+type. Justify both from this product and this audience. Inspect a concrete
+page, section, or recording for each direction. If a source is unavailable, try
+another and say which one failed. If you cannot consult any external source,
+stop and name the ungrounded decision. Do not fill it with a stock theme, a
+sibling product's tokens, or a ready-made component kit, and do not switch the
+framework already in the repository.
 
 Accept anything concrete: screenshots, URLs, a Figma frame, an existing screen
 of the user's own product. Prefer shipped comparables for workflow, density,
@@ -90,7 +103,8 @@ avoid or adapt. A compact board can inform scan density without supplying a
 palette; a workflow detail can inform the sequence state → cause → action
 without supplying a monitoring dashboard. Distinguish visible judgments from
 claims that need interaction, responsive, or accessibility evidence. A single
-strong reference is enough when its role is narrow.
+strong reference is enough when its role is narrow. That does not reduce the
+two directions a new product compares before its palette and type are chosen.
 
 For a bounded job, keep a small map: **decision → direct link or capture →
 trait to transfer → trait to leave out → how to check the result**. For example,
@@ -160,11 +174,11 @@ with the same data using
 [visual comparison](../design-system-definition/references/visual-comparison.md).
 If a guide from `design-system-definition` is missing locally, load that
 skill by name and read the guide from its skill directory. If the companion
-is unavailable, choose the layout by what users need to find, compare, or act
-on. Render two different layouts at the same viewport with the same content
-and actions. Compare which fact and action users see first, including at narrow
-widths, and record the trade-off. If rendering is unavailable, report the
-comparison as a proposal.
+is unavailable, render two different layouts at the same viewport with the same
+content and actions. Compare which fact and action users see first, including
+at narrow widths, and record the trade-off. If rendering is unavailable, report
+both directions as proposals. Do not replace them with a stock layout or a
+house palette.
 Present role, transfer, and trade-off with the evidence. Use an already
 approved direction for bounded changes without reopening the decision.
 
@@ -203,7 +217,8 @@ or cite it.
 ## 5. Build against the record
 
 - Use the project's existing component library and restyle it through tokens; do
-  not hand-tune values inside components.
+  not hand-tune values inside components. On a new product, do not add a
+  component library in order to have one.
 - Start at the foundation: when screens already use shared tokens or theme
   names, re-point those names to the new values first, so every screen moves
   at once; keep legacy names as aliases until usages are migrated. Then fix the
@@ -285,8 +300,13 @@ matching a reference that was not visually compared.
 
 - Never apply a style from memory or from another skill when the user provided
   references; references win.
+- On a new product, never apply a house palette, a sibling product's tokens, or
+  a style from another skill, including an opt-in theme the user did not name.
 - Take patterns and measurements, not identity. Do not recreate a specific
   product's brand, artwork, or layout signature, even if asked to make it
   "identical"; explain the boundary and offer the pattern-level version.
-- Do not install design tools or component libraries without approval.
+- Do not install design tools or component libraries without approval. A
+  ready-made component kit is not the visual system of a new product. If the
+  user approves one library component, restyle it to tokens that came from the
+  research.
 - Preserve behavior, data, routes, and public contracts when restyling.

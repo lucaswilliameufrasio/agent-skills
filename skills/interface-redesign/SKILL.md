@@ -39,6 +39,10 @@ A redesign implements a design system; it does not invent one screen by screen.
   across the app unless the owner explicitly delegated that decision.
   If that skill is not installed, follow the same order and record the result in
   the repository's documentation before touching every screen.
+  A missing or rejected document is not a house style. Do not seed tokens from
+  another product, an opt-in theme the user did not name, or a ready-made
+  component kit. Keep the framework the repository already uses. The new-product
+  rule in `design-system-definition` says when another brand's system may apply.
 
 If a relative link to a companion skill is missing in a project-local
 installation, load that skill by name and read the reference from its base

@@ -1,8 +1,11 @@
 # Design one public landing page
 
 Use this short path when the deliverable is one landing page and its choices
-do not redefine the design system for other screens. Follow any existing brand
-and shared components. Keep local decisions in the brief or existing design
+do not redefine the design system for other screens. Follow an existing brand
+and its shared components only when the user says this page belongs to that
+existing brand. For a new product, follow the new-product rule in
+[the skill](../SKILL.md) before choosing color, type, or a component kit. Keep
+local decisions in the brief or existing design
 record; a standalone page does not need a new system document.
 
 ## Make the offer, proof, and action agree

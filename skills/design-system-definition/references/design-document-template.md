@@ -10,6 +10,7 @@ Status: <draft | approved on YYYY-MM-DD by …> · Decision: <link to decision r
 
 ## 1. Purpose and audience
 What the product is for, who uses it, where, and the first job to understand.
+Brand relation: existing brand the user named, or new product. For a new product, name the external references and the two directions compared.
 
 ## 2. Audit summary
 What is kept, what is removed, and why the previous direction failed.
