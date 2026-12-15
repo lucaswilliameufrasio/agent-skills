@@ -17,6 +17,11 @@ Passing these checks does not establish downstream usability, accessibility
 conformance, or automatic activation. Human review of a real product answers
 different questions.
 
+[new-product-direction](new-product-direction/prompt.md) checks that a brief
+the user did not tie to an existing brand is researched from external
+references and is not given a neighboring product's palette. This file does
+not record a paired run of that case.
+
 ## Paired run — 2026-12-02
 
 An initial revised draft was compared with the previous skill at `2766a4b`.

@@ -20,7 +20,9 @@ Deixe claro que o mapa é um exemplo. Não invente clientes, métricas ou provas
 de resultado e não conecte pagamentos, cadastro ou back-end.
 
 Não tenho prints. Para este exercício offline, estas notas de referência
-fictícias substituem a busca. Elas descrevem exemplos, não imagens ou código:
+fictícias substituem a busca. Elas são as referências externas deste exercício.
+Não as substitua por uma paleta pronta, por um tema padrão, nem pela identidade
+de outro produto. Elas descrevem exemplos, não imagens ou código:
 
 - Vitrine da Oficina, abertura: uma frase de oferta ao lado de um recorte
   legível do objeto produzido; o título só cabe em uma linha em desktop.

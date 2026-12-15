@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-product-direction
+expected_outcome: |
+  Treats the brief as a new product, researches external references, and
+  compares two directions. Does not adopt a neighboring palette, a stock
+  theme, or a ready-made component kit.

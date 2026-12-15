@@ -75,10 +75,10 @@ Each row also has the command to install just that skill globally.
 | [`performance-benchmarking-and-load-testing`](skills/performance-benchmarking-and-load-testing/SKILL.md) | Build repeatable benchmarks and load tests for performance, saturation, and capacity. | `npx skills add lucaswilliameufrasio/agent-skills --skill performance-benchmarking-and-load-testing --global` |
 | [`performance-profiling-ebpf`](skills/performance-profiling-ebpf/SKILL.md) | Profile measured bottlenecks with runtime tools and optional, safely scoped eBPF/perf diagnostics. | `npx skills add lucaswilliameufrasio/agent-skills --skill performance-profiling-ebpf --global` |
 | [`rust-cross-platform-builds`](skills/rust-cross-platform-builds/SKILL.md) | Accelerate and validate Rust cross-platform release builds with Zig/cargo-zigbuild and controlled benchmarks. | `npx skills add lucaswilliameufrasio/agent-skills --skill rust-cross-platform-builds --global` |
-| [`design-system-definition`](skills/design-system-definition/SKILL.md) | Choose a screen pattern by the job, compare meaningfully different compositions, and define the product's visual system from evidence. | `npx skills add lucaswilliameufrasio/agent-skills --skill design-system-definition --global` |
+| [`design-system-definition`](skills/design-system-definition/SKILL.md) | Research external references, compare at least two directions, and define the visual system from the product and audience. Another product's palette applies only when the user says it is that brand. | `npx skills add lucaswilliameufrasio/agent-skills --skill design-system-definition --global` |
 | [`html-deck`](skills/html-deck/SKILL.md) | Build and verify a portable HTML slide deck that opens from disk, keeps one deciding fact per slide, credits every image, and prints one page per slide. | `npx skills add lucaswilliameufrasio/agent-skills --skill html-deck --global` |
 | [`interface-redesign`](skills/interface-redesign/SKILL.md) | Redesign every screen of a web, mobile, desktop, or TUI app against one documented system, preserving contracts and proving it with real screenshots. | `npx skills add lucaswilliameufrasio/agent-skills --skill interface-redesign --global` |
-| [`reference-driven-design`](skills/reference-driven-design/SKILL.md) | Evaluate references, transfer what helps the intended task, and compare the result side by side while preserving the product's own identity. | `npx skills add lucaswilliameufrasio/agent-skills --skill reference-driven-design --global` |
+| [`reference-driven-design`](skills/reference-driven-design/SKILL.md) | Research external references for a new product, compare two directions, and transfer what helps the task. House style applies only when the user says it is an existing brand. | `npx skills add lucaswilliameufrasio/agent-skills --skill reference-driven-design --global` |
 | [`user-experience-design`](skills/user-experience-design/SKILL.md) | Design first value and return journeys, clear navigation, complete screen states, responsive feedback, and recovery. | `npx skills add lucaswilliameufrasio/agent-skills --skill user-experience-design --global` |
 | [`search-intent-and-comparison`](skills/search-intent-and-comparison/SKILL.md) | Map search intent to destinations and write fair, sourced product comparisons. | `npx skills add lucaswilliameufrasio/agent-skills --skill search-intent-and-comparison --global` |
 | [`technical-seo`](skills/technical-seo/SKILL.md) | Audit public URL discovery, crawler access, rendering, canonical signals, and indexing. | `npx skills add lucaswilliameufrasio/agent-skills --skill technical-seo --global` |
@@ -129,9 +129,11 @@ definition workflow when no approved design document exists, so install both.
 It uses `create-verification-skill` for repeatable journey proof when available.
 Its [evidence plan](skills/interface-redesign/references/evidence-plan.md) maps
 every in-scope state to direct, shared, or automated verification.
-`reference-driven-design` carries no style of its own: it anchors interface work
-on references the user picks and turns them into the project's design system;
-`design-system-definition` uses it whenever references exist.
+`reference-driven-design` carries no style of its own. For a new product it
+researches external references and compares directions before a palette is
+chosen. Another product's system applies only when the user says this product
+belongs to that existing brand. `design-system-definition` uses it for that
+research.
 Install `design-system-definition` alongside `reference-driven-design` or
 `user-experience-design` to get the full screen-pattern and task-based review
 guides. Both skills include a lightweight procedure for standalone installs.
@@ -153,16 +155,18 @@ See their [definition](skills/design-system-definition/evals/README.md) and
 | Screens that cram several jobs together, flows, missing empty/one/many/error states, or a slow-feeling app | `user-experience-design` | A visual skill below for the look |
 | New UI or restyle, and you have screenshots, links, or a component library you like | `reference-driven-design` | It records the result as the project's design system |
 | A standalone public landing page, with or without supplied references | [Landing-page workflow](skills/design-system-definition/references/landing-page.md) | Use `reference-driven-design` for the open visual decisions and review the rendered offer, proof, and action |
-| No references and no approved design document; product needs a full direction | `design-system-definition` | `interface-redesign` to apply it |
+| New product, no references supplied, and no brand the user has named | `design-system-definition` | Research external references and compare two directions before a palette; then `interface-redesign` to apply the chosen direction |
 | Approved design document exists; restyle every screen of an existing app | `interface-redesign` | `create-verification-skill` for journey proof |
 | You asked for the "Control Room" look by name | `control-room-design` | Never applied otherwise |
 | A logo, wordmark, app icon, or favicon | `logo-construction` | Asks what it is for and where it will be seen, then checks the construction |
 | Native desktop app (egui, GPUI, Slint), often over SSH | `desktop-visual-qa` | Pairs with any of the above for evidence |
 | Review existing web UI against accessibility and interface guidelines | `web-design-guidelines` (third party) | Fix findings within the project's design system |
 
-An approved project design system always wins over a skill's defaults. Only
-one skill should own the visual direction at a time: references or a design
-document, never both inventing in parallel.
+An approved design system for this product wins when the user has said the work
+belongs to that brand. A skill still does not invent a second palette beside it.
+A neighboring product's system is not that approval. A ready-made component kit
+is not a starting direction. Only one skill should own the visual direction at
+a time: references or a design document, never both inventing in parallel.
 
 For native Rust apps accessed over SSH, see the [desktop visual QA workflow](docs/desktop-visual-qa.md).
 The skill guides real screenshot/interaction checks; graphical sessions, MCP tools

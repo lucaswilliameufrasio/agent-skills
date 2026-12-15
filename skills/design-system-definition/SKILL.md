@@ -1,9 +1,10 @@
 ---
 name: design-system-definition
 description: >-
-  Research and compare visual directions. Define composition, identity, type,
-  tokens, and components for first screens, redesigns, standalone public landing
-  pages, or generic, cluttered, or inconsistent UI.
+  Research external references and compare directions before defining
+  composition, identity, type, tokens, and components for a new product or a
+  redesign. Another product's palette applies only when the user says this is
+  that existing brand.
 ---
 
 # Define a product design system
@@ -55,9 +56,36 @@ Record, from evidence:
   licenses, or testimonials), persisted data and public contracts that must
   survive, legal and privacy limits, and delivery rules.
 
-Ask only about decisions the evidence cannot settle and that change the outcome
-(for example, whether an established brand color is mandatory). Otherwise choose
-a sensible default and state it.
+Classify the brief before choosing color, type, layout, or a component kit.
+
+- **Existing brand.** Use another product's palette, type, and components only
+  when the user says this product belongs to that existing brand, or that this
+  surface is part of it. Then that approved system governs. References may fill
+  only what it does not cover.
+- **New product.** The user did not say that. A sibling repository, a company
+  house style, a previous product, and a named opt-in theme the user did not
+  ask for are not palettes you may use. Never fall back to a house palette.
+
+For a new product, research external references before any palette, type scale,
+or layout is chosen. Consult current sources of real visual work for a similar
+job and audience. Dribbble, Pinterest, Mobbin, Page Flows, and shipped products
+in the category are fit sources. Record each source label and the date. If a
+source is unreachable, say so and use another. Do not skip the search.
+
+Compare at least two distinct directions on the same content before committing.
+The directions differ in composition or in palette and type, not by swapping
+tokens on one layout. Justify the chosen palette and type from this product and
+this audience: what those choices help a person see or do. "It looks modern" and
+"it matches our other products" are not justifications.
+
+If that research is blocked, stop and name the decision that is still
+ungrounded. Do not fill the gap with a memorized palette, a stock theme, or a
+ready-made component kit, and do not switch the framework the repository or the
+user already uses.
+
+Ask only about a decision the evidence cannot settle and that would change the
+outcome, and only when the user has not delegated the direction. Delegation
+still requires the research and the comparison above.
 
 ## 2. Audit the current state before proposing anything
 
@@ -96,7 +124,8 @@ change the direction and is not already delegated.
 - **Category patterns:** how respected products in the same category structure
   discovery, browsing, playback, editing, or whatever the core job is. Extract
   patterns and conventions; never copy another product's identity, artwork,
-  layout signature, or wording.
+  layout signature, or wording. For a new product this is the external-reference
+  step above, not a recalled layout and not a house palette.
 - **Platform guidance:** current WCAG for contrast and interaction, plus the
   native conventions of each target surface (see
   [platform foundations](references/platform-foundations.md)).
@@ -108,8 +137,9 @@ change the direction and is not already delegated.
   Verify every suggestion against the product and the evidence; never persist an
   unverified suggestion as a decision. Do not install tools to do this.
 
-When live research is unavailable, say so and label which guidance comes from
-general knowledge rather than a consulted source.
+When a live source is unavailable, name it and try another. General knowledge
+may explain a principle. It cannot supply the palette, the type, or the layout
+of a new product.
 
 ## 4. Compare and decide: composition, concept, and foundations
 
@@ -133,9 +163,11 @@ Make the decisions in this order, each with a one-line rationale.
 3. **Color.** Semantic tokens, not raw values in components: background and
    surface steps, text (primary, secondary, subtle), border, one action/accent
    color, status colors (success, warning, error, info), and any category colors
-   with their meaning. Verify the rendered text and essential UI color pairs
-   against the applicable contrast criteria. Keep brand/action, selection, and
-   severity distinguishable. Use a label, icon, or shape with meaningful color.
+   with their meaning. On a new product, the values come from the directions
+   compared above and from the audience, not from a house palette. Verify the
+   rendered text and essential UI color pairs against the applicable contrast
+   criteria. Keep brand/action, selection, and severity distinguishable. Use a
+   label, icon, or shape with meaningful color.
 4. **Typography.** Prefer one family with a clear weight range (a second only
    with a specific job). Define the scale (sizes, line heights, weights,
    tracking) and numeral style. Record what leads the scan and how the
@@ -249,3 +281,6 @@ evidence), what was not researched or not verified, and open questions.
   required copy; a design change is not a reason to break them.
 - Keep private brand material, credentials, and internal references out of
   public repositories.
+- On a new product, do not reuse a house palette, a sibling product's tokens,
+  an opt-in theme the user did not name, or a ready-made component kit. Do not
+  switch frameworks to match a kit or a reference.

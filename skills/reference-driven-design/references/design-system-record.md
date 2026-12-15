@@ -11,6 +11,8 @@ Source of truth for interface work. Record what the decision helps users do
 and what evidence supports it; record its implementation in tokens below.
 
 ## Reference board
+Brand relation: existing brand the user named, or new product. A new product lists external references and the two directions compared. Tokens do not come from another product's palette.
+
 | Ref | Source label or approved link | Role and user benefit | What to adapt or leave out | Consulted |
 | --- | --- | --- | --- | --- |
 | A | <label or approved source> | <transferable trait and what it improves> | <trade-off or evidence gap> | YYYY-MM-DD |

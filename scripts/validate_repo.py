@@ -210,12 +210,136 @@ def check_skill_references():
                                "use its replacement (see docs/deprecations.md)")
 
 
+# Generic design skills must not ship a house palette. Named opt-in styles such
+# as control-room-design may. One measured example (a single hex in prose) is
+# not a palette.
+GENERIC_DESIGN_SKILLS = (
+    "design-system-definition",
+    "reference-driven-design",
+    "interface-redesign",
+    "user-experience-design",
+    "html-deck",
+)
+NEW_PRODUCT_SKILLS = (
+    "design-system-definition",
+    "reference-driven-design",
+)
+NEW_PRODUCT_MARKERS = (
+    "existing brand",
+    "Dribbble",
+    "Pinterest",
+    "at least two distinct directions",
+)
+CONTROL_ROOM_PALETTE = frozenset({
+    "172338",
+    "241c19",
+    "33251b",
+    "f2c230",
+    "315582",
+    "6fc3ff",
+    "21180d",
+})
+HEX_COLOR = re.compile(r"#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b")
+TOKEN_HEX = re.compile(r"--[A-Za-z0-9-]+:\s*#[0-9A-Fa-f]{3,8}\b")
+DEFAULT_FONT = re.compile(r'Inter,\s*"Segoe UI"')
+PALETTE_HEX_LIMIT = 4
+TEXT_SUFFIXES = {".md", ".json", ".css", ".yaml", ".yml"}
+
+
+def normalized_hex(value):
+    text = value.lower()
+    if len(text) == 3:
+        expanded = []
+        for character in text:
+            expanded.append(character)
+            expanded.append(character)
+        return "".join(expanded)
+    if len(text) == 8:
+        return text[:6]
+    return text
+
+
+def generic_palette_issues(text):
+    issues = []
+    found = []
+    for match in HEX_COLOR.finditer(text):
+        found.append(normalized_hex(match.group(1)))
+    reported = set()
+    for value in found:
+        if value in CONTROL_ROOM_PALETTE and value not in reported:
+            issues.append(f"control-room palette color #{value}")
+            reported.add(value)
+    distinct = set(found)
+    if len(distinct) >= PALETTE_HEX_LIMIT:
+        issues.append(f"prescribed palette ({len(distinct)} distinct hex colors)")
+    if TOKEN_HEX.search(text):
+        issues.append("hex color assigned to a design token")
+    if DEFAULT_FONT.search(text):
+        issues.append('default font stack Inter, "Segoe UI"')
+    return issues
+
+
+def new_product_rule_issues(text):
+    issues = []
+    for marker in NEW_PRODUCT_MARKERS:
+        if marker not in text:
+            issues.append(f"missing new-product rule {marker!r}")
+    if "choose a sensible default" in text:
+        issues.append("still tells the agent to choose a sensible default")
+    if "it governs this one too" in text:
+        issues.append("still lets another surface govern without an existing brand")
+    return issues
+
+
+def assert_design_default_detector():
+    script = ROOT / "scripts" / "validate_repo.py"
+    palette = "\n".join([
+        "--canvas: #172338;",
+        "--panel: #241c19;",
+        "--accent: #f2c230;",
+        "--cyan: #6fc3ff;",
+    ])
+    if not generic_palette_issues(palette):
+        fail(script, "detector missed a hardcoded default palette")
+    example = "1px #E4E4E7 dividers instead of card shadows"
+    if generic_palette_issues(example):
+        fail(script, "detector flagged a single measurement example")
+    if not new_product_rule_issues("Research Dribbble before choosing."):
+        fail(script, "detector accepted text with no new-product rule")
+    complete = (
+        "existing brand. Dribbble. Pinterest. "
+        "at least two distinct directions."
+    )
+    if new_product_rule_issues(complete):
+        fail(script, "detector rejected a complete new-product rule")
+
+
+def check_generic_design_defaults():
+    assert_design_default_detector()
+    for skill in GENERIC_DESIGN_SKILLS:
+        skill_dir = SKILLS / skill
+        for path in sorted(skill_dir.rglob("*")):
+            if not path.is_file():
+                continue
+            if path.suffix not in TEXT_SUFFIXES:
+                continue
+            text = path.read_text(encoding="utf-8")
+            for issue in generic_palette_issues(text):
+                fail(path, issue)
+    for skill in NEW_PRODUCT_SKILLS:
+        path = SKILLS / skill / "SKILL.md"
+        text = path.read_text(encoding="utf-8")
+        for issue in new_product_rule_issues(text):
+            fail(path, issue)
+
+
 def main():
     check_skills()
     check_evals()
     check_links()
     check_privacy()
     check_skill_references()
+    check_generic_design_defaults()
     if errors:
         print("\n".join(errors))
         print(f"\n{len(errors)} problem(s) found")

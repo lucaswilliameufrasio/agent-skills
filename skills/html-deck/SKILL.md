@@ -142,9 +142,13 @@ Two rules come from getting this wrong:
 
 ## Brand tokens
 
-Take the palette, the type and the logo from the project itself — its design
-system, its theme file, its presskit — and record the path you took them from.
-Do not invent a palette for a real product, and do not recolour the logo.
+Take the palette, the type, and the logo from this product's own design
+system, theme file, or press kit, and record the path. Do not invent a palette
+for a product that already has one, and do not recolour the logo. Do not borrow
+those tokens from a different product. If the user has not said this deck
+belongs to an existing brand and the product has no approved system, follow the
+new-product rule in `design-system-definition` instead of a house or stock
+palette.
 
 - **Check the brand accent as text before using it.** A saturated brand colour
   often passes as a graphic cue and fails as type. If it is below 4.5:1 on the

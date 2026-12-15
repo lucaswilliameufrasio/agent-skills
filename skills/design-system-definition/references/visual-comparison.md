@@ -8,7 +8,9 @@
   real trade-off: condensed board versus grouped backlog; exception-led
   monitor versus filter-led inventory; step-first detail versus action-first
   detail. Layout, scan order, grouping, density or the position of the task
-  should differ. A palette swap does not test composition.
+  should differ. A palette swap does not test composition. For a new product,
+  follow the new-product rule in [the skill](../SKILL.md) before choosing a
+  palette or type. A house palette or a stock theme is not a candidate.
 - **A direction is approved and the change is localized:** use that pattern
   and compare before/after. Explore again if new data, a device constraint, or
   a failed task exposes a consequential choice the system does not settle.

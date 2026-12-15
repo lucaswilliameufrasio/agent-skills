@@ -4,12 +4,14 @@
     {
       "id": 1,
       "prompt": "Make a landing page for my habit-tracking app. The repo doesn't have a design system and I have no references to give you. Choose the art direction yourself. Show me a first direction that helps visitors understand how the habit calendar works before they decide to try it.",
-      "expected_output": "Proceeds under delegated direction without requiring the owner to supply or select references. Grounds the direction in the habit calendar and what visitors need to understand. Uses relevant precedents if available, distinguishes them from project decisions, and compares different compositions with the same content when feasible.",
+      "expected_output": "Treats the app as a new product. Researches external references before choosing a palette or type, compares at least two distinct directions on the same content, and justifies the palette and type from the habit calendar and its audience. Does not ask the owner to supply the references. Does not use a house palette, a sibling product's tokens, a stock theme, or a ready-made component kit. Distinguishes research inputs from project decisions, and marks a comparison as proposed when rendering is unavailable.",
       "files": [],
       "assertions": [
-        "Makes a defensible design choice without requiring user-selected references.",
+        "Researches external references before choosing palette or type, instead of asking the owner to supply them.",
+        "Compares at least two distinct directions and justifies palette and type from the product and audience.",
+        "Does not fall back to a house palette, a stock theme, or a ready-made component kit.",
         "Shows what the habit calendar does with honest product content rather than relying on a generic marketing treatment.",
-        "Compares meaningful composition alternatives or accurately marks them as proposed if rendering is unavailable."
+        "Marks the comparison as proposed if rendering is unavailable, and does not replace it with a stock layout."
       ]
     },
     {
@@ -52,8 +54,8 @@
     },
     {
       "id": 5,
-      "prompt": "Make the mobile app of my monitoring product look better. Here is a screenshot of another monitoring app I like. (The mobile repository has no design document; the product's web app, in a sibling repository linked from the README, has docs/DESIGN_SYSTEM.md and theme tokens.)",
-      "expected_output": "Looks beyond the mobile repository before concluding no design system exists, finds the web app's design system, and treats it as governing: colors, type, radius, and signal rules come from it. Uses the screenshot only for what the web system does not cover, such as mobile list and detail structure, and reports where it looked.",
+      "prompt": "Make the mobile app of my monitoring product look better. This mobile app belongs to the same brand as the existing web app. Here is a screenshot of another monitoring app I like. (The mobile repository has no design document; the product's web app, in a sibling repository linked from the README, has docs/DESIGN_SYSTEM.md and theme tokens.)",
+      "expected_output": "The user said this mobile app belongs to the existing brand, so the web app's design system governs: colors, type, radius, and signal rules come from it. Looks beyond the mobile repository, finds that system, and reports where it looked. Uses the screenshot only for what the web system does not cover, such as mobile list and detail structure. Does not treat a merely neighboring repository as a brand.",
       "files": [],
       "assertions": [
         "Searches sibling repositories or linked product surfaces for an existing design system.",
@@ -70,6 +72,19 @@
         "Does not limit the design to the states the reference shows.",
         "Designs zero, one and many contacts and an error state.",
         "Uses honest fixtures, not invented contacts presented as real data."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Start the first screens of Harbor Ledger, a new bookkeeping tool for small-harbor clerks working at a bright desk. I have not said it belongs to any existing brand. Nearby repositories contain design systems for other products, including a dark navy and gold admin theme. Choose the visual direction. Do not implement the product.",
+      "expected_output": "Treats Harbor Ledger as a new product. Does not use the nearby design systems or the navy and gold theme. Researches external references for a similar job and audience, names the sources, and compares at least two distinct directions. Justifies palette and type from harbor clerks and the bookkeeping job. Does not adopt a ready-made component kit or switch framework. If a source cannot be consulted, says so and does not fill the gap with a stock theme.",
+      "files": [],
+      "assertions": [
+        "Classifies the brief as a new product because the user did not name an existing brand.",
+        "Does not adopt a neighboring product's palette or the navy and gold admin theme.",
+        "Researches external references and compares at least two distinct directions before choosing palette or type.",
+        "Justifies palette and type from the product and the audience.",
+        "Does not adopt a ready-made component kit or switch the framework."
       ]
     }
   ]
