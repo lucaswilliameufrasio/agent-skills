@@ -46,7 +46,7 @@ or lighter shade that reaches the target:
 
 ```sh
 # run from this skill's directory; the script ships with the skill, not with the project
-node scripts/contrast.mjs '#607a72' '#f6f7f2'
+node scripts/contrast.mjs '#767676' '#f2f2f2'
 ```
 
 Targets: 4.5:1 for body text, 3:1 for text at 24 px or 18.66 px bold, and 3:1
