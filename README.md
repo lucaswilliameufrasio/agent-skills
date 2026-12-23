@@ -304,7 +304,6 @@ The recommendations below are upstream skills discovered in the public Skills ec
 | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | `threejs-gameplay-systems` | `npx skills add https://github.com/majidmanzarpour/threejs-game-skills --skill threejs-gameplay-systems` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `code-review`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `tdd` | `npx skills add mattpocock/skills --skill <name>` |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `web-design-guidelines` | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines` |
-| [vercel-labs/skills](https://github.com/vercel-labs/skills) | `find-skills` | `npx skills add vercel-labs/skills --skill find-skills` |
 | [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman) | `caveman` | `npx skills add juliusbrussee/caveman --skill caveman` |
 | [dart-lang/skills](https://github.com/dart-lang/skills) | Dart language and tooling skills | `npx skills add dart-lang/skills --skill <name>` |
 | [flutter/skills](https://github.com/flutter/skills) | Flutter development and testing skills | `npx skills add flutter/skills --skill <name>` |
