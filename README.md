@@ -133,7 +133,10 @@ Each skill works independently. Use `lean-implementation` when the rule may alre
 exist somewhere you have not read, `redundancy-review` on the diff and
 `verified-simplification` only for a cleanup someone asked for. In a small project
 the first and last cost more tokens without a clear gain; see the
-[measured results](docs/workflow-skill-evaluations.md#lean-implementation-and-verified-simplification-over-23-rounds). Installation makes them discoverable. To require a step, name it in
+[measured results](docs/workflow-skill-evaluations.md#lean-implementation-and-verified-simplification-over-23-rounds).
+In a larger codebase, `lean-implementation` and `redundancy-review` cut copied rules
+but did not reliably save tokens; see the
+[larger codebase results](docs/workflow-skill-evaluations.md#reusing-distant-rules-in-a-larger-codebase). Installation makes them discoverable. To require a step, name it in
 the task or project instructions. A review leaves the checkout and PR unchanged.
 
 The [payout preview](skills/lean-implementation/evals/payout-preview/prompt.md)

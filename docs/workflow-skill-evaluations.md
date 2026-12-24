@@ -309,4 +309,33 @@ single regression does not establish a quality gain. After this result
 `lean-implementation` was shortened and limited to large or unfamiliar codebases,
 and `verified-simplification` to explicit requests. The table measures the
 versions before that change. Loading was explicit, so trigger behaviour is not
-measured, and large repositories remain untested.
+measured. The next section tests the shorter version in a larger codebase.
+
+## Reusing distant rules in a larger codebase
+
+Seventy-five runs on isolated copies of a private Go service with about 52,000
+production lines, December 2026, using DeepSeek V4.1 Flash. Five scenarios ran five
+times per arm. Step 1 asked for a function whose rule already existed in another
+package, without saying so. Step 2 changed that rule "across the system". Hidden
+tests checked both places, and repairs counted toward the cost. Every step 1 diff
+was checked for a copied rule.
+
+| Per arm, 25 runs | No skill | `lean-implementation` | `redundancy-review` after step 1 |
+| --- | --- | --- | --- |
+| Rule copied after step 1 | 20 | 3 | 20 before review, 0 after fixes |
+| Mean tokens, including cache | 1.33M | 1.18M | 2.18M |
+| Median paired token ratio | 1.00 | 1.19 | 1.69 |
+| Mean estimated cost | US$0.024 | US$0.025 | US$0.044 |
+| Failed first hidden check | 1 | 0 | 0 |
+
+Both skills reduced duplication; neither reliably saved tokens.
+`lean-implementation` used more tokens in 15 of 25 pairs and the review in 23 of 25.
+Copies did not cause a missed update here, because the request said the change was
+system-wide. The login rule was reused in every arm; it was the only one already
+exported from its own package, which suggests, from one scenario, that discoverable
+owners also help.
+
+The first review arm was discarded and rerun: its repair prompt omitted the original
+request, so agents deleted the requested function in five runs. Limits: one model, one
+repository, one-function tasks, explicit skill loading, and cost estimated from list
+prices.
