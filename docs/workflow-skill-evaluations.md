@@ -285,3 +285,28 @@ grader was told not to reward length, but the gap may still help. Borderline
 calls: measuring first and reporting the slow call in the prefetch scenario,
 and the delete button's placement. One sample per scenario; explicit loading,
 so trigger behaviour is not measured.
+
+## Lean implementation and verified simplification over 23 rounds
+
+Six paired runs on a synthetic Python rental service, December 2026. Each run
+applied the same 23 tasks in sequence to one evolving project: 10 features, 5
+rule changes, 5 bug fixes and 3 simplifications. The model was DeepSeek V4.1 Flash.
+One arm was told to load the matching skill; the other had every skill denied. A
+differential check hidden from the agents ran after each round, and repairing a
+regression counted toward the cost.
+
+| Mean per project | Without | With |
+| --- | --- | --- |
+| Tokens processed, including cache | 4.45M | 6.34M |
+| Tokens in rounds 17 to 23 | 1.64M | 2.66M |
+| Tokens in the 3 simplification rounds | 0.82M | 1.63M |
+| Final production lines | 275 | 267 |
+| Rounds with a regression, all projects | 1 of 138 | 0 of 138 |
+
+The skills used more tokens in all six pairs, and later rounds did not recover
+the cost. The baseline rarely duplicated a rule in a project this small, so the
+single regression does not establish a quality gain. After this result
+`lean-implementation` was shortened and limited to large or unfamiliar codebases,
+and `verified-simplification` to explicit requests. The table measures the
+versions before that change. Loading was explicit, so trigger behaviour is not
+measured, and large repositories remain untested.

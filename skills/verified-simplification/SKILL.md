@@ -1,9 +1,10 @@
 ---
 name: verified-simplification
 description: >-
-  Use to shrink existing code, remove redundant paths or simplify a project
-  while preserving specified behavior. Compare before and after on fixed
-  examples. Covers “enxuga esse código” and “simplifica sem mudar o resultado”.
+  Simplify existing code with before and after behavior checks. Use only when
+  the user explicitly asks to simplify, shrink or deduplicate code, such as
+  “enxuga esse código” or “simplifica sem mudar o resultado”. Not for features,
+  fixes or reviews.
 ---
 
 # Verified simplification
