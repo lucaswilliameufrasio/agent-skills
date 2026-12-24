@@ -33,9 +33,9 @@ Each row also has the command to install just that skill globally.
 | [`pr-merge-sequence`](skills/pr-merge-sequence/SKILL.md) | Safely sequence normal GitHub PR merges while rebasing and revalidating remaining branches after each merge. | `npx skills add lucaswilliameufrasio/agent-skills --skill pr-merge-sequence --global` |
 | [`single-state-enum`](skills/single-state-enum/SKILL.md) | Model mutually-exclusive UI overlays and modes with one discriminated-union state. | `npx skills add lucaswilliameufrasio/agent-skills --skill single-state-enum --global` |
 | [`explicit-code-style`](skills/explicit-code-style/SKILL.md) | Prefer multiline conditionals, explicit loops, and clear absence values. | `npx skills add lucaswilliameufrasio/agent-skills --skill explicit-code-style --global` |
-| [`lean-implementation`](skills/lean-implementation/SKILL.md) | Build a new feature or fix around existing rules and avoid speculative layers. | `npx skills add lucaswilliameufrasio/agent-skills --skill lean-implementation --global` |
+| [`lean-implementation`](skills/lean-implementation/SKILL.md) | In a large or unfamiliar codebase, find who already owns a rule before adding a feature or fix. | `npx skills add lucaswilliameufrasio/agent-skills --skill lean-implementation --global` |
 | [`redundancy-review`](skills/redundancy-review/SKILL.md) | Review a diff for duplicated rules, repeated effects and needless layers. Cite both locations and rank by impact. | `npx skills add lucaswilliameufrasio/agent-skills --skill redundancy-review --global` |
-| [`verified-simplification`](skills/verified-simplification/SKILL.md) | Remove redundant code and replay fixed behavior checks before accepting each change. | `npx skills add lucaswilliameufrasio/agent-skills --skill verified-simplification --global` |
+| [`verified-simplification`](skills/verified-simplification/SKILL.md) | On explicit request, remove redundant code and replay fixed behavior checks before accepting each change. | `npx skills add lucaswilliameufrasio/agent-skills --skill verified-simplification --global` |
 | [`conventional-commits`](skills/conventional-commits/SKILL.md) | Draft and review Conventional Commit messages without committing without authorization. | `npx skills add lucaswilliameufrasio/agent-skills --skill conventional-commits --global` |
 | [`semantic-versioning`](skills/semantic-versioning/SKILL.md) | Choose and validate version changes against SemVer 2.0.0 and project release rules. | `npx skills add lucaswilliameufrasio/agent-skills --skill semantic-versioning --global` |
 | [`http-api-conventions`](skills/http-api-conventions/SKILL.md) | Standardize JSON contracts, error bodies/statuses, pagination, and safe API boundaries. | `npx skills add lucaswilliameufrasio/agent-skills --skill http-api-conventions --global` |
@@ -129,9 +129,14 @@ Choose by the change you want:
 - `verified-simplification`: “Merge the two export paths and prove that the same rows reach each account, in the same order.”
 - `untangle-codebase`: “Separate export policy from storage so either can change independently.”
 
-Each skill works independently. Use `lean-implementation` before writing code,
-`redundancy-review` on the diff and `verified-simplification` for an authorized
-cleanup. Installation makes them discoverable. To require a step, name it in
+Each skill works independently. Use `lean-implementation` when the rule may already
+exist somewhere you have not read, `redundancy-review` on the diff and
+`verified-simplification` only for a cleanup someone asked for. In a small project
+the first and last cost more tokens without a clear gain; see the
+[measured results](docs/workflow-skill-evaluations.md#lean-implementation-and-verified-simplification-over-23-rounds).
+In a larger codebase, `lean-implementation` and `redundancy-review` cut copied rules
+but did not reliably save tokens; see the
+[larger codebase results](docs/workflow-skill-evaluations.md#reusing-distant-rules-in-a-larger-codebase). Installation makes them discoverable. To require a step, name it in
 the task or project instructions. A review leaves the checkout and PR unchanged.
 
 The [payout preview](skills/lean-implementation/evals/payout-preview/prompt.md)

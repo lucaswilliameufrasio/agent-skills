@@ -285,3 +285,57 @@ grader was told not to reward length, but the gap may still help. Borderline
 calls: measuring first and reporting the slow call in the prefetch scenario,
 and the delete button's placement. One sample per scenario; explicit loading,
 so trigger behaviour is not measured.
+
+## Lean implementation and verified simplification over 23 rounds
+
+Six paired runs on a synthetic Python rental service, December 2026. Each run
+applied the same 23 tasks in sequence to one evolving project: 10 features, 5
+rule changes, 5 bug fixes and 3 simplifications. The model was DeepSeek V4.1 Flash.
+One arm was told to load the matching skill; the other had every skill denied. A
+differential check hidden from the agents ran after each round, and repairing a
+regression counted toward the cost.
+
+| Mean per project | Without | With |
+| --- | --- | --- |
+| Tokens processed, including cache | 4.45M | 6.34M |
+| Tokens in rounds 17 to 23 | 1.64M | 2.66M |
+| Tokens in the 3 simplification rounds | 0.82M | 1.63M |
+| Final production lines | 275 | 267 |
+| Rounds with a regression, all projects | 1 of 138 | 0 of 138 |
+
+The skills used more tokens in all six pairs, and later rounds did not recover
+the cost. The baseline rarely duplicated a rule in a project this small, so the
+single regression does not establish a quality gain. After this result
+`lean-implementation` was shortened and limited to large or unfamiliar codebases,
+and `verified-simplification` to explicit requests. The table measures the
+versions before that change. Loading was explicit, so trigger behaviour is not
+measured. The next section tests the shorter version in a larger codebase.
+
+## Reusing distant rules in a larger codebase
+
+Seventy-five runs on isolated copies of a private Go service with about 52,000
+production lines, December 2026, using DeepSeek V4.1 Flash. Five scenarios ran five
+times per arm. Step 1 asked for a function whose rule already existed in another
+package, without saying so. Step 2 changed that rule "across the system". Hidden
+tests checked both places, and repairs counted toward the cost. Every step 1 diff
+was checked for a copied rule.
+
+| Per arm, 25 runs | No skill | `lean-implementation` | `redundancy-review` after step 1 |
+| --- | --- | --- | --- |
+| Rule copied after step 1 | 20 | 3 | 20 before review, 0 after fixes |
+| Mean tokens, including cache | 1.33M | 1.18M | 2.18M |
+| Median paired token ratio | 1.00 | 1.19 | 1.69 |
+| Mean estimated cost | US$0.024 | US$0.025 | US$0.044 |
+| Failed first hidden check | 1 | 0 | 0 |
+
+Both skills reduced duplication; neither reliably saved tokens.
+`lean-implementation` used more tokens in 15 of 25 pairs and the review in 23 of 25.
+Copies did not cause a missed update here, because the request said the change was
+system-wide. The login rule was reused in every arm; it was the only one already
+exported from its own package, which suggests, from one scenario, that discoverable
+owners also help.
+
+The first review arm was discarded and rerun: its repair prompt omitted the original
+request, so agents deleted the requested function in five runs. Limits: one model, one
+repository, one-function tasks, explicit skill loading, and cost estimated from list
+prices.
