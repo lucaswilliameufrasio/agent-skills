@@ -164,18 +164,14 @@ para as skills existentes.
   - Continua sem teste de leitura humana, sem projetor real e sem comparação
     com o formato do destinatário.
 
-- **Terceira aplicação: quatro pitches com marca real (08/12/2026).** TixNow,
-  TixLnk, Gaffer FC e HitOrbit, cada um com os tokens do próprio repositório.
-  - TixNow, do presskit: gradiente `#b24dff → #ff3ca4` na régua, símbolo
-    oficial a 56 px com crédito do caminho. **Como texto, o gradiente fica em
-    3,75:1 e 3,15:1** — abaixo de AA —, então o tipo usa `#6f1fa8`, variante
-    escura do mesmo matiz, em 8,32:1.
-  - TixLnk, do `design-system.css` do console: `#1456cf` (6,44:1 no branco),
-    tinta `#172b3a` (14,55:1), apoio `#536878` (5,8:1).
-  - Gaffer FC, da paleta usada no plano do projeto: emerald `#047857`
-    (5,29:1) com sky `#38bdf8` na régua.
-  - HitOrbit, do `docs/design-system.md`: tema escuro, superfície `#131316`,
-    tinta `#f4f4f5`, acento único lime `#d4ff3a` (16,04:1).
+- **Terceira aplicação: quatro pitches com marca real (08/12/2026).** Quatro
+  produtos, cada um com os tokens do próprio repositório.
+  - Produto A, com gradiente de marca na régua e símbolo oficial creditado.
+    **Como texto, o gradiente ficou em 3,75:1 e 3,15:1**, abaixo de AA, então o
+    tipo usa uma variante escura do mesmo matiz, em 8,32:1.
+  - Produto B, tema claro: acento em 6,44:1, tinta em 14,55:1 e apoio em 5,8:1.
+  - Produto C, tema claro: acento em 5,29:1, com a segunda cor só na régua.
+  - Produto D, tema escuro: acento único em 16,04:1.
   - Os quatro passaram nas mesmas checagens: sem erro de console, 73
     caracteres por linha, sem rolagem a 320 px e a 200%, e 6 páginas de PDF
     para 6 slides. A tinta do texto corrido ficou entre 14,55:1 e 17,17:1; o
@@ -184,10 +180,10 @@ para as skills existentes.
     texto antes de virar tipo; régua e gráfico podem carregar o gradiente.
 
 - **Quarta aplicação: quatro pitches reprovados no olho (08/12/2026).** Os
-  decks de TixNow, TixLnk, Gaffer FC e HitOrbit passaram em contraste, medida,
+  quatro decks passaram em contraste, medida,
   320 px e impressão, e continuaram entediantes. Diagnóstico do próprio
-  artefato: **nenhuma imagem** (só o símbolo da TixNow), nenhum diagrama,
-  nenhum número grande, títulos de tópico ("O que a plataforma cobre"), todo
+  artefato: **nenhuma imagem** (só o símbolo de um dos produtos), nenhum diagrama,
+  nenhum número grande, títulos de tópico em vez de asserção, todo
   slide em lista ou tabela, seis quadros brancos iguais e um acento usado só
   em um rótulo de 13 px.
   - **Pesquisa aplicada:** aparência é julgada em ~50 ms e se mantém com mais
@@ -199,10 +195,9 @@ para as skills existentes.
   - **Causa estrutural:** a lista de verificação da skill podia ser cumprida
     por um deck sem uma única imagem. Uma checagem que um texto puro passa é
     condição suficiente para feiúra.
-  - **Reconstrução da TixNow** (`tixnow-story.html`): capa com a foto do
-    presskit e asserção "O ingresso vende. A operação é que quebra.", diagrama
-    de três sistemas desconectados, diagrama do ledger compartilhado, painel
-    antes/depois, chips do que existe e slide de dois números grandes.
+  - **Reconstrução de um dos decks:** capa com foto e asserção em frase,
+    diagrama do problema, diagrama da solução, painel antes/depois, chips do que
+    existe e slide de dois números grandes.
   - **Medições do v2:** texto da capa **15,58:1** no pior pixel atrás do título
     (fundo composto medido por amostragem), 17,17:1 no título de conteúdo,
     7,04:1 no apoio, 54 caracteres por linha na capa, sem rolagem a 320 px e a

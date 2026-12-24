@@ -39,8 +39,8 @@ for the principles, and treat a text-only deck as unfinished, not restrained.
 4. **Name the delivery shape:** opened from disk, projected, printed, or all
    three. Printing is the path that breaks first.
 5. **Assertion, not topic.** Write the headline as a full sentence that states
-   the claim ("Ingresso e bar caem no mesmo ledger"), never a label ("O que a
-   plataforma cobre"). The sentence is what the audience remembers and what
+   the claim ("Pedido e estoque usam o mesmo registro"), never a label ("Recursos
+   da plataforma"). The sentence is what the audience remembers and what
    the slide must prove.
 6. **One visual per slide that carries the claim.** A photo of the real thing,
    a diagram of the flow, a chart of the measured values, or two large numbers
@@ -54,8 +54,8 @@ for the principles, and treat a text-only deck as unfinished, not restrained.
    diagram, a comparison of two panels, and a big-number slide. Repetition of
    the same layout is what makes a deck feel generated.
 9. **Write like a person.** Second person, short sentences, no policy voice
-   (Mayer's personalization principle). "Você vende o ingresso e descobre a
-   fila do bar na porta" beats "a fragmentação operacional é o problema".
+   (Mayer's personalization principle). "Você confirma o pedido e só depois
+   descobre que faltou estoque" beats "a fragmentação operacional é o problema".
 
 ### What a legible but dull deck looks like
 
