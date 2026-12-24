@@ -33,6 +33,9 @@ Each row also has the command to install just that skill globally.
 | [`pr-merge-sequence`](skills/pr-merge-sequence/SKILL.md) | Safely sequence normal GitHub PR merges while rebasing and revalidating remaining branches after each merge. | `npx skills add lucaswilliameufrasio/agent-skills --skill pr-merge-sequence --global` |
 | [`single-state-enum`](skills/single-state-enum/SKILL.md) | Model mutually-exclusive UI overlays and modes with one discriminated-union state. | `npx skills add lucaswilliameufrasio/agent-skills --skill single-state-enum --global` |
 | [`explicit-code-style`](skills/explicit-code-style/SKILL.md) | Prefer multiline conditionals, explicit loops, and clear absence values. | `npx skills add lucaswilliameufrasio/agent-skills --skill explicit-code-style --global` |
+| [`lean-implementation`](skills/lean-implementation/SKILL.md) | Build a new feature or fix around existing rules and avoid speculative layers. | `npx skills add lucaswilliameufrasio/agent-skills --skill lean-implementation --global` |
+| [`redundancy-review`](skills/redundancy-review/SKILL.md) | Review a diff for duplicated rules, repeated effects and needless layers. Cite both locations and rank by impact. | `npx skills add lucaswilliameufrasio/agent-skills --skill redundancy-review --global` |
+| [`verified-simplification`](skills/verified-simplification/SKILL.md) | Remove redundant code and replay fixed behavior checks before accepting each change. | `npx skills add lucaswilliameufrasio/agent-skills --skill verified-simplification --global` |
 | [`conventional-commits`](skills/conventional-commits/SKILL.md) | Draft and review Conventional Commit messages without committing without authorization. | `npx skills add lucaswilliameufrasio/agent-skills --skill conventional-commits --global` |
 | [`semantic-versioning`](skills/semantic-versioning/SKILL.md) | Choose and validate version changes against SemVer 2.0.0 and project release rules. | `npx skills add lucaswilliameufrasio/agent-skills --skill semantic-versioning --global` |
 | [`http-api-conventions`](skills/http-api-conventions/SKILL.md) | Standardize JSON contracts, error bodies/statuses, pagination, and safe API boundaries. | `npx skills add lucaswilliameufrasio/agent-skills --skill http-api-conventions --global` |
@@ -117,6 +120,33 @@ Each row also has the command to install just that skill globally.
 | [`whatsapp-template-categorization`](skills/whatsapp-template-categorization/SKILL.md) | Draft and audit WhatsApp Business templates using their real purpose, rendered variants, and current Meta category. | `npx skills add lucaswilliameufrasio/agent-skills --skill whatsapp-template-categorization --global` |
 
 Each locally maintained skill lives in its own directory and contains a `SKILL.md` with frontmatter. The [Skills CLI](https://github.com/vercel-labs/skills) installs selected skills into the agent directories it manages.
+
+Choose by the change you want:
+
+- `lean-implementation`: “Add CSV export using the filters we already have.”
+- `redundancy-review`: “Check this PR for repeated queries and copies of the account filter. Show me both locations.”
+- `verified-simplification`: “Merge the two export paths and prove that the same rows reach each account, in the same order.”
+- `untangle-codebase`: “Separate export policy from storage so either can change independently.”
+
+Each skill works independently. Use `lean-implementation` before writing code,
+`redundancy-review` on the diff and `verified-simplification` for an authorized
+cleanup. Installation makes them discoverable. To require a step, name it in
+the task or project instructions. A review leaves the checkout and PR unchanged.
+
+The [payout preview](skills/lean-implementation/evals/payout-preview/prompt.md)
+and [stock import](skills/verified-simplification/evals/stock-import/prompt.md)
+exercises include small Python projects. To evaluate a change locally, copy
+only the case's `files/` contents into an empty directory. Give the agent the
+prompt and that directory. Keep `check.py` outside its workspace. From each
+trusted candidate directory, run `python3 -B -m unittest` and then
+`python3 -I -B /absolute/path/to/the/case/check.py`. The preview check expects
+the new function; the stock check also runs on the original implementation.
+
+For a comparison, start each run from a fresh copy. Keep the model, prompt,
+tools and budget fixed. Record whether the skill actually loaded, both test
+results, production and test diff sizes separately, independent rule definitions,
+new layers and reported token usage. Inspect the trace for discovery before
+editing. A passing example alone cannot establish reuse or lower cost.
 
 `untangle-codebase` is adapted from `caldoai/skills` under MIT, with upstream
 attribution and license in its directory. It discovers each project's actual

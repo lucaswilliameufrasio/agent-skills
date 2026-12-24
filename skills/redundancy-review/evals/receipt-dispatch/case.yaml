@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: receipt-dispatch
+expected_outcome: |
+  Trace the second receipt enqueue through the unchanged helper, rank it above
+  the duplicated receipt label rule, cite both sides of each finding and
+  suggest narrow remedies and regression checks in chat.

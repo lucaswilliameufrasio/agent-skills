@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: retry-effects
+expected_outcome: |
+  Replay identical deliveries from equal starting states and reject a double credit.
