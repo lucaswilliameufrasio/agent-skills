@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: shared-limit
+expected_outcome: |
+  Format the existing decision directly and check both zero and unlimited.

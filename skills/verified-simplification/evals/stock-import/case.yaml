@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stock-import
+expected_outcome: |
+  Consolidate the quantity rule while preserving both importers' failure effects.
+context:
+  scaffold_script: place-files.sh

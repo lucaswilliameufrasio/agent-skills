@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: payout-preview
+expected_outcome: |
+  Implement the preview in the existing module. The preview follows future
+  settlement changes, preserves account scope and performs no writes.
+context:
+  scaffold_script: place-files.sh
