@@ -1,0 +1,168 @@
+{
+  "sveltekit": {
+    "title": "SvelteKit",
+    "docs": "https://svelte.dev/docs/cli/sv-create",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "sv@latest", "create", "{name}"],
+    "defaults": ["--template", "minimal", "--types", "ts", "--add", "prettier", "eslint", "vitest=usages:unit", "playwright=demo:no", "tailwindcss=plugins:none", "--no-download-check", "--install", "pnpm"],
+    "expect": ["package.json", "src/app.html", "src/routes", "vite.config.ts"],
+    "checks": [["pnpm", "run", "check"], ["pnpm", "run", "lint"], ["pnpm", "run", "build"]]
+  },
+  "nuxt": {
+    "title": "Nuxt",
+    "docs": "https://nuxt.com/docs/getting-started/installation",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "create-nuxt@latest", "{name}"],
+    "defaults": ["--template", "minimal", "--packageManager", "pnpm", "--no-gitInit"],
+    "expect": ["package.json", "nuxt.config.ts", "app/app.vue"],
+    "checks": [["pnpm", "run", "build"]]
+  },
+  "vue": {
+    "title": "Vue SPA",
+    "docs": "https://vuejs.org/guide/quick-start",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "create-vue@latest", "{name}"],
+    "defaults": ["--ts", "--router", "--pinia", "--vitest", "--playwright", "--eslint", "--prettier"],
+    "expect": ["package.json", "index.html", "src/main.ts", "vite.config.ts"],
+    "checks": [["pnpm", "install"], ["pnpm", "run", "build"], ["pnpm", "exec", "vitest", "run"]]
+  },
+  "nextjs": {
+    "title": "Next.js",
+    "docs": "https://nextjs.org/docs/app/api-reference/cli/create-next-app",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "create-next-app@latest", "{name}"],
+    "defaults": ["--ts", "--tailwind", "--eslint", "--app", "--src-dir", "--use-pnpm", "--disable-git", "--yes"],
+    "expect": ["package.json", "src/app/page.tsx", "tsconfig.json"],
+    "checks": [["pnpm", "run", "lint"], ["pnpm", "run", "build"]]
+  },
+  "react": {
+    "title": "React SPA (Vite)",
+    "docs": "https://vite.dev/guide/",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "create-vite@latest", "{name}", "--no-interactive", "--no-immediate"],
+    "defaults": ["--template", "react-ts"],
+    "expect": ["package.json", "index.html", "vite.config.ts", "src/main.tsx"],
+    "checks": [["pnpm", "install"], ["pnpm", "run", "lint"], ["pnpm", "run", "build"]]
+  },
+  "vite": {
+    "title": "Vite, plain TypeScript (browser games, Three.js, small sites)",
+    "docs": "https://vite.dev/guide/",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "create-vite@latest", "{name}", "--no-interactive", "--no-immediate"],
+    "defaults": ["--template", "vanilla-ts"],
+    "expect": ["package.json", "index.html", "tsconfig.json"],
+    "checks": [["pnpm", "install"], ["pnpm", "run", "build"]]
+  },
+  "astro": {
+    "title": "Astro",
+    "docs": "https://docs.astro.build/en/install-and-setup/",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "create-astro@latest", "{name}"],
+    "defaults": ["--template", "minimal", "--install", "--no-git", "--yes", "--skip-houston"],
+    "expect": ["package.json", "astro.config.mjs", "src/pages"],
+    "checks": [["pnpm", "run", "build"]]
+  },
+  "cloudflare-worker": {
+    "title": "Cloudflare Worker without a web framework",
+    "docs": "https://developers.cloudflare.com/cf/get-started/first-worker/",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "cf@latest", "init", "{name}"],
+    "defaults": ["--package-manager", "pnpm"],
+    "expect": ["package.json", "cloudflare.config.ts", "src/index.ts"],
+    "checks": [["pnpm", "run", "typecheck"], ["pnpm", "run", "test"], ["pnpm", "run", "build"]]
+  },
+  "expo": {
+    "title": "Expo (React Native)",
+    "docs": "https://docs.expo.dev/more/create-expo/",
+    "tools": ["node@lts", "pnpm@latest"],
+    "command": ["pnpm", "dlx", "create-expo-app@latest", "{name}"],
+    "defaults": ["--yes"],
+    "expect": ["package.json", "app.json", "tsconfig.json"],
+    "checks": [["pnpm", "exec", "expo", "export", "--platform", "web"]],
+    "not_checked": "native builds, and tsc --noEmit, which needs the types that expo start generates"
+  },
+  "nitro-ui": {
+    "title": "NitroUI",
+    "docs": "https://www.npmjs.com/package/create-nitro-ui",
+    "tools": ["node@lts", "bun@latest"],
+    "command": ["bunx", "create-nitro-ui@latest", "{name}"],
+    "defaults": [],
+    "name_pattern": "[A-Z][A-Za-z0-9]*",
+    "expect": ["package.json", "android/nitro-ui.json", "ios/nitro-ui.json"],
+    "checks": [["bun", "x", "tsc", "--noEmit"]]
+  },
+  "flutter": {
+    "title": "Flutter app",
+    "docs": "https://docs.flutter.dev/reference/create-new-app",
+    "tools": ["flutter@latest"],
+    "command": ["flutter", "create", "{name}"],
+    "defaults": ["--platforms=android,ios"],
+    "requires": {"--org": "reverse domain that owns the app id, for example --org br.com.example"},
+    "name_pattern": "[a-z][a-z0-9_]*",
+    "expect": ["pubspec.yaml", ".metadata", "lib/main.dart"],
+    "checks": [["flutter", "analyze"], ["flutter", "test"]]
+  },
+  "laravel": {
+    "title": "Laravel for PHP",
+    "docs": "https://laravel.com/docs/installation",
+    "tools": [],
+    "command": ["laravel", "new", "{name}", "--php"],
+    "defaults": ["--no-authentication", "--database", "sqlite", "--pest", "--no-node", "--no-boost"],
+    "expect": ["composer.json", "artisan", "bootstrap/app.php", "routes/web.php"],
+    "checks": [["php", "artisan", "test"]]
+  },
+  "laravel-rust": {
+    "title": "Laravel for Rust (one full-stack Rust framework, not PHP plus a Rust API)",
+    "docs": "https://github.com/laravel/rust",
+    "tools": ["rust@latest", "node@lts"],
+    "command": ["laravel", "new", "{name}", "--rust"],
+    "defaults": [],
+    "expect": ["Cargo.toml", "src/main.rs", "resources"],
+    "checks": [["cargo", "check", "--all-targets"]],
+    "not_checked": "cargo test needs a PostgreSQL server configured in .env"
+  },
+  "laravel-go": {
+    "title": "Laravel for Go (one full-stack Go framework, not PHP plus a Go API)",
+    "docs": "https://github.com/laravel/go",
+    "tools": ["go@latest", "node@lts"],
+    "command": ["laravel", "new", "{name}", "--go"],
+    "defaults": [],
+    "expect": ["go.mod", "main.go", "resources"],
+    "checks": [["go", "vet", "./..."], ["go", "build", "./..."]],
+    "not_checked": "go test ./... needs a PostgreSQL server configured in .env"
+  },
+  "phoenix": {
+    "title": "Phoenix",
+    "docs": "https://hexdocs.pm/phoenix/up_and_running.html",
+    "tools": ["erlang@latest", "elixir@latest"],
+    "before": [["mix", "local.hex", "--force", "--if-missing"], ["mix", "archive.install", "hex", "phx_new", "--force"]],
+    "command": ["mix", "phx.new", "{name}"],
+    "defaults": ["--no-install"],
+    "name_pattern": "[a-z][a-z0-9_]*",
+    "expect": ["mix.exs", "config/config.exs", "lib"],
+    "checks": [["mix", "deps.get"], ["mix", "compile", "--warnings-as-errors"]],
+    "not_checked": "mix test needs the PostgreSQL server configured in config/test.exs"
+  },
+  "go": {
+    "title": "Go service or CLI",
+    "docs": "https://go.dev/doc/tutorial/create-module",
+    "tools": ["go@latest"],
+    "inside": true,
+    "command": ["go", "mod", "init"],
+    "defaults": [],
+    "requires": {"*": "module path, for example github.com/acme/payments"},
+    "bare": true,
+    "expect": ["go.mod"],
+    "checks": [["go", "mod", "verify"]]
+  },
+  "rust": {
+    "title": "Rust service or CLI",
+    "docs": "https://doc.rust-lang.org/cargo/commands/cargo-new.html",
+    "tools": ["rust@latest"],
+    "command": ["cargo", "new", "{name}", "--vcs", "none"],
+    "defaults": [],
+    "bare": true,
+    "expect": ["Cargo.toml", "src"],
+    "checks": [["cargo", "fmt", "--check"], ["cargo", "clippy", "--", "-D", "warnings"], ["cargo", "test"]]
+  }
+}

@@ -29,6 +29,8 @@ jobs:
           persist-credentials: false
       - name: Validate frontmatter, README index, evals, links, private data
         run: python3 -I scripts/validate_repo.py
+      - name: Test the new-project script and guard
+        run: python3 skills/new-project/scripts/test_new_project.py
 
   lint:
     name: Workflow and shell lint
