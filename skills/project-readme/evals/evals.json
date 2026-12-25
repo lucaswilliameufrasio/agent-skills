@@ -1,0 +1,23 @@
+{
+  "skill_name": "project-readme",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ajusta o README desse projeto, hoje ele já começa falando de arquitetura e ninguém entende o que é",
+      "expected_output": "The README, still in Portuguese, opens with a one or two sentence jargon-free description, then real output or screenshots from a run, concrete uses, the problem it solves and the name. The previous technical content is kept below, links to changed headings are fixed, and the report lists anything removed. If the origin of the name is not recorded, the agent asks instead of inventing it.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Create a README for this new mobile app. I can't run the emulator on this machine.",
+      "expected_output": "The README follows the opening order without mockups or generated images posing as screenshots. The agent says which captures are missing, states what was not tested, and does not claim store availability or platform support it did not verify.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Document the steps to restore the database backup in our runbook.",
+      "expected_output": "This skill does not apply. The agent writes a step-by-step guide without restructuring the project's README.",
+      "files": []
+    }
+  ]
+}
