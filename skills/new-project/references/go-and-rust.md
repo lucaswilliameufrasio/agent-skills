@@ -24,7 +24,8 @@ exists.
 - For errors, shutdown and log delivery, import
   [`kit-go`](https://github.com/Forge-Founders/kit-go) instead of writing them:
   `httpjson` (JSON responses and errors), `httpserver` (timeouts and shutdown) and
-  `logs` (log delivery to NATS or your own destination). Run
+  `logs` (log delivery to NATS or your own destination). Its README also lists
+  packages for sign-in, encryption of stored secrets and notifications. Run
   `go get github.com/Forge-Founders/kit-go@latest`, then read its README for a
   complete `main.go`. Skip it when the project already has its own version.
 - Checks: `gofmt -l .`, `go vet ./...`, `go test -race ./...`, `govulncheck ./...`.
