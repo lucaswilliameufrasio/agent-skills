@@ -175,7 +175,7 @@ NON_SKILL_TOKENS = {
     "aarch64-unknown-linux-gnu", "agent-workspace-linux", "aria-describedby",
     "aria-live",
     "cargo-zigbuild", "computer-use-linux", "continue-on-error", "data-label",
-    "dbus-run-session", "font-display", "kscreen-doctor", "omarchy-apple-dev",
+    "dbus-run-session", "font-display", "kit-go", "kscreen-doctor", "omarchy-apple-dev",
     "data-sveltekit-noscroll", "data-sveltekit-reset",
     "payment-service", "pending-legal", "pkg-config", "prefers-color-scheme", "svelte-check",
     "prefers-reduced-motion", "react-native-screens", "scroll-region",
