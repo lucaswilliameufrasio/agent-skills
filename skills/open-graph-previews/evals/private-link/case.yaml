@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: private-link
+expected_outcome: |
+  Protect the invite token and personal data across metadata and caches.

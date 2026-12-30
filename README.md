@@ -91,6 +91,8 @@ Each row also has the command to install just that skill globally.
 | [`scroll-restoration`](skills/scroll-restoration/SKILL.md) | Restore the list offset on back for Flutter, native iOS and Android, Expo, SvelteKit, Nuxt, Vue, and Laravel, and start a new link at the top. | `npx skills add lucaswilliameufrasio/agent-skills --skill scroll-restoration --global` |
 | [`control-room-design`](skills/control-room-design/SKILL.md) | Opt-in dark, arcade-flavoured admin style (navy canvas, brown panels, gold actions, cyan focus, pixel eyebrows); applied only when requested by name. | `npx skills add lucaswilliameufrasio/agent-skills --skill control-room-design --global` |
 | [`logo-construction`](skills/logo-construction/SKILL.md) | Construct or review a logo for the surfaces it must survive, and check geometry and whether the mark reads as trustworthy. | `npx skills add lucaswilliameufrasio/agent-skills --skill logo-construction --global` |
+| [`brand-favicon`](skills/brand-favicon/SKILL.md) | Ship an optimized favicon from the approved logo, creating a mark first when missing. | `npx skills add lucaswilliameufrasio/agent-skills --skill brand-favicon --global` |
+| [`open-graph-previews`](skills/open-graph-previews/SKILL.md) | Add public sharing previews and verify raw metadata, images, canonical URLs and private routes. | `npx skills add lucaswilliameufrasio/agent-skills --skill open-graph-previews --global` |
 | [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Create a project-local, harness-native skill to drive real app workflows and preserve observable verification evidence. | `npx skills add lucaswilliameufrasio/agent-skills --skill create-verification-skill --global` |
 | [`desktop-visual-qa`](skills/desktop-visual-qa/SKILL.md) | Verify native desktop UI/UX over SSH with real screenshots, interaction evidence, safe Linux sessions, and egui/Slint/GPUI guidance. | `npx skills add lucaswilliameufrasio/agent-skills --skill desktop-visual-qa --global` |
 | [`linux-apple-development`](skills/linux-apple-development/SKILL.md) | Orchestrate Apple app development from CachyOS/Arch, Debian or Ubuntu with upstream xtool tooling and optional Mac build/test stages, explicit compatibility and release gates. | `npx skills add lucaswilliameufrasio/agent-skills --skill linux-apple-development --global` |
@@ -197,7 +199,8 @@ See their [definition](skills/design-system-definition/evals/README.md) and
 | New product, no references supplied, and no brand the user has named | `design-system-definition` | Research external references and compare two directions before a palette; then `interface-redesign` to apply the chosen direction |
 | Approved design document exists; restyle every screen of an existing app | `interface-redesign` | `create-verification-skill` for journey proof |
 | You asked for the "Control Room" look by name | `control-room-design` | Never applied otherwise |
-| A logo, wordmark, app icon, or favicon | `logo-construction` | Asks what it is for and where it will be seen, then checks the construction |
+| A logo, wordmark, or app icon | `logo-construction` | Asks what it is for and where it will be seen, then checks the construction |
+| A new website or brand change | `brand-favicon` and `open-graph-previews` | Verify the tab icon and link previews in the built site |
 | Native desktop app (egui, GPUI, Slint), often over SSH | `desktop-visual-qa` | Pairs with any of the above for evidence |
 | Review existing web UI against accessibility and interface guidelines | `web-design-guidelines` (third party) | Fix findings within the project's design system |
 

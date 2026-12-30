@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: client-only
+expected_outcome: |
+  Diagnose initial HTML and image delivery separately from platform caching.
