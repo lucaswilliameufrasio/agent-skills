@@ -12,10 +12,9 @@ and that record allows setup.
 
 Required invariants:
 
-1. **Per-operator single-use code.** Generate a high-entropy code with a vetted
-   random source, show it once through a secure channel, and store only a
-   cryptographic hash with a slow/appropriate verifier. Never store or log the
-   plaintext code.
+1. **One active code per installation.** Generate a high-entropy single-use
+   code with a vetted random source, show it once to the operator through a
+   private channel, and persist only its digest. Never log the code.
 2. **Expiry and rotation.** Codes expire after a short, configured window.
    Rotating a code invalidates the previous hash immediately. Rate-limit
    redemption attempts and record failures without the submitted code.
