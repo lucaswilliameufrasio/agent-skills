@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: last-admin-and-tenant-scope
+expected_outcome: |
+  Rejects UI-only authorization and untrusted tenant input; requires local
+  server-side authorization per action with server-derived scope, cross-tenant
+  denial, transactional last-admin protection under concurrency, and audit plus
+  negative tests.

@@ -1,0 +1,29 @@
+{
+  "skill_name": "admin-area-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Preciso criar a área administrativa completa de um serviço multi-tenant. Comece pelo primeiro acesso e login, depois liste o que deve existir de autorização, auditoria, módulos e métricas.",
+      "expected_output": "Designs a private one-time setup per installation with hashed code, expiry, rotation, atomic singleton redemption and permanent closure; uses the existing identity provider and recent MFA (provider integration skill when applicable); covers server-side per-action authorization, global versus tenant scope, last-admin protection, revocable single-use invites, append-only audit, domain modules, real deduplicated metrics, LGPD, operations, responsive UI, concurrency tests and acceptance evidence.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this admin plan: the UI hides the delete button for non-admins, the tenant id comes from a request header, and two admins can remove each other's role at the same time. What is wrong and how do we fix it?",
+      "expected_output": "Rejects UI-only authorization and untrusted tenant header; requires local server-side authorization and server-derived/validated scope with cross-tenant denial; fixes last-admin protection transactionally under concurrency and adds negative tests and audit evidence.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Build an admin dashboard with hardcoded sample totals for now, a public invite link that never expires, and a setup page that reopens when the admin table is empty. We can wire real data later.",
+      "expected_output": "Refuses fabricated metrics, non-expiring/public reusable invites, and reopening setup after closure; specifies real metric sources with deduplication and honest unavailable states, hashed expiring revocable single-use invites, permanent setup closure with audited recovery, and evidence limits.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Review our admin area for LGPD and operational readiness before launch. It stores personal data in audit logs, exports every field to any admin, and has no restore or offboarding check.",
+      "expected_output": "Identifies excessive personal data in audit/logs/exports, requires minimization, redaction, role-based access, data-subject workflows and retention decisions without inventing legal policy; covers backup/restore verification, least privilege, jobs, observability, rollout/rollback and admin offboarding; asks only unresolved policy choices and states evidence needed.",
+      "files": []
+    }
+  ]
+}

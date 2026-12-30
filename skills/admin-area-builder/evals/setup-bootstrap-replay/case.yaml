@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: setup-bootstrap-replay
+expected_outcome: |
+  Designs a private one-time bootstrap per installation with hashed codes, expiry,
+  rotation, atomic singleton redemption, and permanent closure; uses the
+  existing identity provider with recent MFA (provider integration skill when
+  applicable); covers per-action authorization, scopes, audit, and negative
+  tests for replay, expiry, and concurrency.

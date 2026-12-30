@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: metrics-and-evidence
+expected_outcome: |
+  Refuses fabricated metrics, non-expiring public invites, and reopening closed
+  setup; requires real deduplicated metric sources with honest unavailable
+  states, domain modules, privacy-aware operations and responsive UI, and
+  evidence mapped to negative and concurrency tests.
